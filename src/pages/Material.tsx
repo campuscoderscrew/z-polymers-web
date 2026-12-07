@@ -30,7 +30,7 @@ export default function Material() {
       <Band tone="alt">
         <SpecRail />
       </Band>
-      <Band>
+      <Band heading={{ label: 'Specifications', title: 'At a glance' }}>
         <SpecTable />
       </Band>
       <Band tone="alt" heading={{
@@ -40,7 +40,7 @@ export default function Material() {
         }}>
         <WhyReplaceMetals />
       </Band>
-      <Band>
+      <Band heading={{ label: 'Downloads', title: 'Data sheet and print files' }}>
         <DownloadsList />
       </Band>
       <Band tone="alt" heading={{
