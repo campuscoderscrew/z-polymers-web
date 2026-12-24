@@ -1,9 +1,3 @@
-/**
- * #17 Spec table · Sprint 49, task 1
- * Used on: Material (heading "At a glance" comes from <Band heading>)
- * Three groups of label | value rows, all read from tullomer.json via @/lib/specs.
- * A dash means the value is not filled in yet; "Unconfirmed" marks concept v2 numbers.
- */
 import { getSpec, spec, specMethod } from '@/lib/specs';
 
 const groups: { title: string; rows: { label: string; path: string }[] }[] = [
@@ -13,6 +7,7 @@ const groups: { title: string; rows: { label: string; path: string }[] }[] = [
       { label: 'Tensile strength', path: 'filament.tensileStrength' },
       { label: 'Tensile modulus', path: 'filament.tensileModulus' },
       { label: 'Flexural strength', path: 'filament.flexuralStrength' },
+      { label: 'Flexural modulus', path: 'filament.flexuralModulus' },
       { label: 'Elongation at break', path: 'filament.elongationAtBreak' },
       { label: 'Density', path: 'filament.density' },
       { label: 'Weight vs steel', path: 'filament.weightVsSteel' },
@@ -23,15 +18,15 @@ const groups: { title: string; rows: { label: string; path: string }[] }[] = [
     rows: [
       { label: 'Dielectric constant (Dk)', path: 'filament.dielectricConstant' },
       { label: 'Loss tangent', path: 'filament.lossTangent' },
-      { label: 'Dielectric stability up to', path: 'filament.frequencyStability' },
     ],
   },
   {
     title: 'Environmental',
     rows: [
-      { label: 'Flammability', path: 'filament.flammability' },
+      { label: 'Flammability (expected rating)', path: 'filament.flammability' },
+      { label: 'Melting point', path: 'filament.meltingPoint' },
       { label: 'Heat deflection temperature', path: 'filament.heatDeflectionTemp' },
-      { label: 'Outgassing', path: 'filament.outgassing' },
+      { label: 'Outgassing among commercially available 3D printed polymers', path: 'filament.outgassing' },
     ],
   },
 ];
@@ -62,7 +57,7 @@ export default function SpecTable() {
         </article>
       ))}
       <p className="type-caption lg:col-span-3">
-        A dash means the value is not published yet. Full values and test methods are in the data sheet.
+        Mechanical values are minimums measured on printed specimens. Full test conditions are in the data sheet.
       </p>
     </div>
   );

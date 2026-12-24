@@ -1,9 +1,3 @@
-/**
- * #11 Strength bar chart · Sprint 47, task 5
- * Used on: Home
- * Text column + bar chart: Tullomer (highlighted) vs comparison filaments, all from tullomer.json.
- * Note: Blocked: tensile number + OK to name competitors. Caption says so while "source" is set.
- */
 import { comparison, getSpec, specMethod } from '@/lib/specs';
 
 const TICKS = 5;
@@ -17,17 +11,16 @@ export default function StrengthBarChart() {
   ];
   const max = Math.max(...rows.map((r) => r.value)) || 1;
   const pct = (v: number) => `${(v / max) * 100}%`;
-  const method = specMethod('filament.tensileStrength') ?? others.method;
-  const unconfirmed = ours.source || others.source;
+  const method = specMethod('filament.tensileStrength');
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
       <div className="flex flex-col gap-5">
         <p className="type-label flex items-center gap-3 before:h-px before:w-6 before:bg-current">Tensile strength</p>
-        <h2 className="type-section text-left">Three times the filaments it replaces</h2>
+        <h2 className="type-section text-left">Stronger than the filaments it replaces</h2>
         <p className="type-lede">
-          Tullomer prints at a lower temperature than PEEK, needs no annealing, and comes off the bed with more than three
-          times the tensile strength of glass- and carbon-filled engineering filaments.
+          Tullomer prints at a lower temperature than PEEK, needs no annealing, and comes off the bed with a higher
+          tensile strength than glass- and carbon-filled engineering filaments.
         </p>
       </div>
 
@@ -61,7 +54,7 @@ export default function StrengthBarChart() {
             {Array.from({ length: TICKS + 1 }, (_, i) => (
               <span
                 key={i}
-                className={`absolute ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
+                className={`absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
                 style={{ left: `${(i / TICKS) * 100}%` }}
               >
                 {Math.round((max / TICKS) * i)}
@@ -71,8 +64,8 @@ export default function StrengthBarChart() {
           </div>
         </div>
         <figcaption className="type-caption mt-4">
-          Tensile strength, {others.unit}. {method ? `Tested to ${method}.` : 'Test method to be confirmed.'}
-          {unconfirmed && ' Values from design concept v2, not yet confirmed by Z-Polymers.'}
+          Tensile strength, {others.unit}. {method ? `Tullomer: minimum value measured, tested to ${method}.` : 'Test method to be confirmed.'}
+          {' '}Others: manufacturer data sheets, ISO 527. The test methods differ, so treat this as a guide.
         </figcaption>
       </figure>
     </div>

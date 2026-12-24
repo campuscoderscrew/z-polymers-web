@@ -2,7 +2,6 @@ import { NavLink } from 'react-router';
 import { mainNav } from '@/components/nav';
 import { cx } from '@/lib/cx';
 
-/** #3 Navbar: main page links, accent underline on the active page. Inside #2 Header, 1000px and wider. */
 export default function Navbar() {
   return (
     <nav aria-label="Main">
@@ -11,6 +10,7 @@ export default function Navbar() {
           <li key={to}>
             <NavLink
               to={to}
+              end
               className={({ isActive }) =>
                 cx(
                   'font-display font-semibold',

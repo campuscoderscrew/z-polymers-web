@@ -1,21 +1,8 @@
-/**
- * News posts from src/content/news/*.md, bundled at build time.
- * Each file starts with frontmatter:
- *   ---
- *   title: Post title
- *   date: 2026-11-08
- *   summary: One sentence.
- *   draft: false
- *   ---
- * The body is returned as raw Markdown. Add a Markdown renderer when the
- * News section is built.
- */
-export type NewsPost = {
+type NewsPost = {
   slug: string;
   title: string;
   date: Date;
   summary: string;
-  draft: boolean;
   body: string;
 };
 
@@ -35,18 +22,22 @@ function parse(path: string, raw: string): NewsPost {
   for (const key of ['title', 'date', 'summary']) {
     if (!meta[key]) throw new Error(`News post ${path} is missing "${key}"`);
   }
+  if (Number.isNaN(new Date(meta.date).getTime())) {
+    throw new Error(`News post ${path} has an invalid date "${meta.date}" (use YYYY-MM-DD)`);
+  }
   return {
     slug: path.split('/').pop()!.replace(/\.md$/, ''),
     title: meta.title,
     date: new Date(meta.date),
     summary: meta.summary,
-    draft: meta.draft === 'true',
     body: match[2].trim(),
   };
 }
 
-/** Published posts, newest first. Drafts are hidden in production builds only. */
+// UTC because "2026-11-08" parses as UTC midnight; local time would show the day before in the US.
+const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export const formatDate = (d: Date) => dateFormat.format(d);
+
 export const news: NewsPost[] = Object.entries(files)
   .map(([path, raw]) => parse(path, raw))
-  .filter((p) => import.meta.env.DEV || !p.draft)
   .sort((a, b) => b.date.getTime() - a.date.getTime());

@@ -1,10 +1,5 @@
 import ChecklistCard from '../shared/ChecklistCard';
 
-/**
- * #16 Pure vs MMP cards · Sprint 48, task 3
- * Used on: Home
- * Two #10 Checklist cards side by side. Copy from concept v2.
- */
 export default function PureVsMmpCards() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -14,7 +9,7 @@ export default function PureVsMmpCards() {
         items={[
           'Ultra-low outgassing for vacuum and space',
           'RF-transparent and non-conductive',
-          'UL 94 V-0, halogen-free',
+          'Halogen-free, UL 94 V-0 expected',
           'Resists acids, caustics and autoclave sterilization',
         ]}
         bestFor="Best for UHV fixtures, flight hardware, drone and RF housings, gears."

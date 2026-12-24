@@ -1,12 +1,7 @@
-/**
- * #12 Home hero · Sprint 47, task 6
- * Used on: Home
- * Copy left (label, two-line headline, lede, steel buttons, printer chips), #13 Z-CAD Lite on the right.
- * Note: Hero buttons are steel; cream is only Where to buy
- */
 import { ArrowRight } from 'lucide-react';
 import Button from '@/components/shared/Button';
-import ZcadLiteWidget from '@/components/home/ZcadLiteWidget';
+import ZcadPreview from '@/components/home/ZcadPreview';
+import { spec } from '@/lib/specs';
 
 const chips = ['Dual-nozzle or tool changer', '300 °C nozzle', 'No dry box needed'];
 const rise = 'block motion-safe:animate-[rise_0.8s_cubic-bezier(.2,.7,.2,1)_both]';
@@ -25,11 +20,11 @@ export default function HomeHero() {
           </span>
         </h1>
         <p className="type-lede">
-          Tullomer is a liquid crystal polymer with up to 6 times the strength of steel at 1/6 the weight. Print it pure to
-          replace PEEK and ULTEM, or use Z-CAD to reinforce the parts you already make.
+          Tullomer is a liquid crystal polymer with {spec('filament.tensileStrength')} tensile strength at{' '}
+          {spec('filament.weightVsSteel')} the weight of steel. Print it pure to replace PEEK and ULTEM, or use Z-CAD to reinforce the parts you already make.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button href="#zcad-lite">
+          <Button href="https://z-cad.com">
             Reinforce a part, free <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
           </Button>
           <Button variant="outline" href="/material" className="max-sm:hidden">
@@ -44,7 +39,7 @@ export default function HomeHero() {
           ))}
         </ul>
       </div>
-      <ZcadLiteWidget />
+      <ZcadPreview />
     </div>
   );
 }

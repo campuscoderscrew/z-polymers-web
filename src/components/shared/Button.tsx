@@ -1,12 +1,3 @@
-/**
- * #8 Button / link-button.
- *  - primary: steel, white text (default)
- *  - outline: transparent with border-border-control
- *  - cream: "Where to buy" only, nowhere else
- *  - download: primary look with a download icon; with href it downloads the file
- * Internal paths render a router <Link>, external URLs an <a>, otherwise a <button>.
- * Always at least 48px tall.
- */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Download } from 'lucide-react';
@@ -21,7 +12,7 @@ type Props = {
   children: ReactNode;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>;
 
-export const buttonBase =
+const buttonBase =
   'btn inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-6 font-display font-semibold no-underline transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50';
 
 const primary = 'bg-steel text-white hover:bg-btn-hover hover:text-white';

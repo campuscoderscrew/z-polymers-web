@@ -5,11 +5,6 @@ import { mainNav, whereToBuy } from '@/components/nav';
 import { cx } from '@/lib/cx';
 import Button from './Button';
 
-/**
- * #4 Mobile menu: hamburger + dropdown, under 1000px, inside #2 Header.
- * Closes on link tap, on any route change (incl. browser back) and on Escape.
- * The panel anchors to the nearest `relative` ancestor (the header).
- */
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -54,6 +49,7 @@ export default function MobileMenu() {
               <li key={to}>
                 <NavLink
                   to={to}
+                  end
                   className={({ isActive }) =>
                     cx(
                       'flex min-h-12 items-center font-display font-semibold no-underline',

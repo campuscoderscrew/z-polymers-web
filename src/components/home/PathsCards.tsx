@@ -1,8 +1,3 @@
-/**
- * #14 Paths cards · Sprint 48, task 1
- * Used on: Home
- * 3 cards: icon, title, text, meta line, arrow link. Whole card is clickable via the link.
- */
 import { Link } from 'react-router';
 import { ArrowRight, Factory, Layers, Scale, type LucideIcon } from 'lucide-react';
 
@@ -10,16 +5,16 @@ const paths: { icon: LucideIcon; title: string; text: string; meta: string; cta:
   {
     icon: Layers,
     title: 'Reinforce a part in Z-CAD',
-    text: 'Drop in your model and Z-CAD adds optimized Tullomer reinforcement, ready to print as a 3MF. Free, with no account.',
+    text: 'Drop in your model and Z-CAD adds optimized Tullomer reinforcement, ready to print as a 3MF. Free with a Z-CAD account.',
     meta: 'Free · Runs in your browser',
     cta: 'Open Z-CAD',
     to: '/z-cad',
   },
   {
     icon: Scale,
-    title: 'Buy by the gram',
-    text: 'Z-CAD tells you exactly how much Tullomer your part needs. Participating resellers cut that amount from the spool for you.',
-    meta: 'Cut-to-order · From 20 g',
+    title: 'Buy only what you need',
+    text: 'Z-CAD tells you exactly how much Tullomer your part needs. Start with a pre-cut sample, then move up to a full spool.',
+    meta: 'Pre-cut samples · From 5 m lengths',
     cta: 'Find a reseller',
     to: '/where-to-buy',
   },

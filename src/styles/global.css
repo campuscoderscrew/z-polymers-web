@@ -29,7 +29,7 @@
   --color-paper: #f4f4f5; /* light alternating band and cards */
   --color-cream: #fbdfa0; /* "Where to buy" only, once per page */
   --color-steel: #3e6488; /* buttons, brand band; light-mode accent */
-  --color-steel-dark: #2f5172; /* light-mode hover (provisional) */
+  --color-steel-dark: #345574; /* hover; steel ramp 600 */
   --color-steel-light: #6f9dc6; /* dark-mode accent */
   --color-steel-hover: #a8c8e2; /* dark-mode link hover and focus */
   --color-warm-grey: #b9bfc5; /* dark-mode body text */
@@ -51,8 +51,7 @@
 /* ------------------------------------------------------------------ */
 /* 2. Semantic tokens: these are what components use                   */
 /*    Dark is the default; light values apply when the OS is light.    */
-/*    Provisional until the steel ramp arrives:                        */
-/*    surface, field, steel-dark, btn-hover.                           */
+/*    Hover colors are step 600 of the Brand Guide steel ramp.         */
 /* ------------------------------------------------------------------ */
 :root {
   color-scheme: dark light;
@@ -66,7 +65,7 @@
   --z-fg-muted: #8b9298;
   --z-accent: #6f9dc6;
   --z-link-hover: #a8c8e2;
-  --z-btn-hover: #4f78a0;
+  --z-btn-hover: #345574;
   --z-border: rgb(255 255 255 / 0.12);
   --z-border-control: #7a8189;
   --z-focus: #a8c8e2;
@@ -86,8 +85,8 @@
     --z-fg: #3f454b;
     --z-fg-muted: #5e6670;
     --z-accent: #3e6488;
-    --z-link-hover: #2f5172;
-    --z-btn-hover: #2f5172;
+    --z-link-hover: #345574;
+    --z-btn-hover: #345574;
     --z-border: #e4e4e7;
     --z-border-control: #7a8189;
     --z-focus: #3e6488;
@@ -139,6 +138,18 @@
   .band-steel a:not(.btn) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+
+  /* Editorial card: long reading on a light card in both modes (Brand Guide p.7). */
+  .card-light {
+    background-color: var(--color-paper);
+    --z-fg-strong: #171717;
+    --z-fg: #3f454b;
+    --z-fg-muted: #5e6670;
+    --z-accent: #3e6488;
+    --z-link-hover: #345574;
+    --z-focus: #3e6488;
+    color: var(--z-fg);
   }
 
   .band-cream {
@@ -298,38 +309,6 @@
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* 6. Placeholders (team sheet #1–#27)                                 */
-/* Dashed box with a title and a list of what belongs there.           */
-/* Delete a component's placeholder div when you build the real thing. */
-/* ------------------------------------------------------------------ */
-@layer components {
-  .placeholder {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px;
-    border-radius: var(--radius-card);
-    border: 2px dashed color-mix(in srgb, var(--z-border-control) 60%, transparent);
-    color: var(--z-fg-muted);
-    font-size: 13px;
-    line-height: 1.6;
-  }
-  .placeholder-title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--z-fg-strong);
-  }
-  .placeholder ul {
-    list-style: disc;
-    padding-left: 1.2em;
-  }
-}
-
-/* Motion used by #11 Strength bar chart and #12 Home hero (applied with motion-safe:). */
 @keyframes grow {
   from {
     transform: scaleX(0.08);

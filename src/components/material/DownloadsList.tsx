@@ -1,28 +1,44 @@
-/**
- * #18 Downloads list · Sprint 49, task 2
- * Used on: Material, Resources
- * Each row: name, file type, download button. Put files in public/downloads/ and set href.
- * A row without href shows a disabled "Coming soon" button.
- */
 import { FileText } from 'lucide-react';
 import Button from '@/components/shared/Button';
 
-// TODO: Mike to send the files; then set href to '/downloads/<file>'.
-const downloads: { name: string; type: string; href?: string }[] = [
-  { name: 'Tullomer™ filament data sheet', type: 'PDF' },
-  { name: 'Printing guide', type: 'PDF' },
-  { name: 'Printer profiles', type: 'ZIP' },
+const downloads: { name: string; type: string; revision: string; href?: string }[] = [
+  {
+    name: 'Tullomer™ technical data sheet',
+    type: 'PDF',
+    revision: 'Rev 1.8, June 2025',
+    href: '/downloads/tullomer-tds-1.8.pdf',
+  },
+  {
+    name: 'Tullomer™ product guide',
+    type: 'PDF',
+    revision: 'V2',
+    href: '/downloads/tullomer-product-guide-v2.pdf',
+  },
+  {
+    name: 'Design and printing guide',
+    type: 'PDF',
+    revision: 'Updated edition',
+  },
+  {
+    name: 'Chemical resistance table',
+    type: 'PDF',
+    revision: 'Ver 1, March 2026',
+    href: '/downloads/tullomer-chemical-resistance-v1.pdf',
+  },
 ];
 
 export default function DownloadsList() {
   return (
+    <>
     <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-      {downloads.map(({ name, type, href }) => (
+      {downloads.map(({ name, type, revision, href }) => (
         <li key={name} className="flex flex-wrap items-center gap-4 px-6 py-4">
           <FileText className="size-5 shrink-0 text-fg-muted" strokeWidth={1.75} aria-hidden="true" />
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="font-display font-semibold text-fg-strong">{name}</span>
-            <span className="type-caption">{type}</span>
+            <span className="type-caption">
+              {type} · {revision}
+            </span>
           </div>
           {href ? (
             <Button variant="download" href={href} aria-label={`Download ${name} (${type})`}>
@@ -36,5 +52,9 @@ export default function DownloadsList() {
         </li>
       ))}
     </ul>
+    <p className="type-caption mt-4">
+      Printer profiles, print settings and user guides are at <a href="https://z-cad.com/docs" className="underline underline-offset-2">z-cad.com/docs</a>. You need a free Z-CAD account to open them.
+    </p>
+    </>
   );
 }

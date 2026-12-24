@@ -1,18 +1,11 @@
-/**
- * #20 Video section · Sprint 49, task 4
- * Used on: Material, Resources
- * 3 cards: thumbnail, title, source. Nothing loads from YouTube until a click (privacy + speed),
- * then a youtube-nocookie iframe replaces the thumbnail and starts playing.
- * A card without youtubeId shows "Coming soon".
- */
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 
-// TODO: real YouTube IDs from Mike (concept v2 only has a search link for the 3D Printing Nerd video).
 const videos: { title: string; source: string; youtubeId?: string }[] = [
-  { title: 'Unicorn filament? Tullomer from Z-Polymers', source: '3D Printing Nerd' },
-  { title: 'Tullomer pull test', source: 'Z-Polymers' },
-  { title: 'Bed adhesion demo', source: 'Z-Polymers' },
+  { title: 'Unicorn filament? Tullomer from Z-Polymers', source: '3D Printing Nerd', youtubeId: 'ngPksruJKr4' },
+  { title: '3D printed tow hook pulls a 3,000-pound car', source: 'Z-Polymers', youtubeId: '0WJ8tSQWYe4' },
+  { title: 'Interlayer adhesion, old and new', source: 'Z-Polymers', youtubeId: '9NI4SUo3gNc' },
+  { title: 'This new filament is ridiculously strong', source: '3D Printing Canada', youtubeId: '8T_hWH_OKig' },
 ];
 
 function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
@@ -62,7 +55,7 @@ function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
 
 export default function VideoSection() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
       {videos.map((v) => (
         <VideoCard key={v.title} {...v} />
       ))}

@@ -1,7 +1,3 @@
-/**
- * About
- * Sections follow the team sheet; each placeholder is replaced by its owner.
- */
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';

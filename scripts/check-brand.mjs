@@ -6,9 +6,11 @@
  *  3. No exclamation marks in visible copy of pages.
  *  4. Cream band at most once per page.
  *  5. Every page renders <Seo> with a description.
+ *  6. No claim, address or article that Z-Polymers has ruled out.
+ *  7. Every file named in the docs exists.
  * Run: npm run lint:brand
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = process.cwd();
@@ -53,9 +55,32 @@ for (const file of pages) {
     (template.match(/tone="cream"/g) ?? []).length +
     (template.match(/<WhereToBuyBand\b/g) ?? []).length +
     (template.match(/\bband-cream\b|\bbg-cream\b/g) ?? []).length;
-  if (creamCount > 1 && !/Styleguide.tsx$/.test(file)) report(file, 1, `cream used ${creamCount} times: at most once per page`);
+  if (creamCount > 1) report(file, 1, `cream used ${creamCount} times: at most once per page`);
   if (!/<Seo\b[\s\S]*?description=/.test(src)) {
     report(file, 1, 'page is missing <Seo> with a description');
+  }
+}
+
+const RETIRED = [
+  [/Suite 206/, 'the address is Suite 103'],
+  [/\b230 °C|"heatDeflectionTemp": \{ "value": (?!180\b)/, 'heat deflection temperature is published as 180 °C'],
+  [/100 ?GHz/, 'no test data for the 100 GHz claim yet'],
+  [/any printed plastic/i, 'say "any commercially available 3D printed polymer"'],
+  [/wsimg\.com/, 'host files in public/downloads, not on GoDaddy'],
+  [/Cathy Cecere|First published in Textile Technology Source/, 'no permission to repost this article yet'],
+];
+for (const file of walk(join(root, 'src'))) {
+  const src = readFileSync(file, 'utf8');
+  for (const [pattern, why] of RETIRED) {
+    const m = src.match(pattern);
+    if (m) report(file, lineOf(src, m.index), `"${m[0]}": ${why}`);
+  }
+}
+
+for (const doc of ['README.md', 'docs/HANDOFF.md']) {
+  const text = readFileSync(join(root, doc), 'utf8');
+  for (const m of text.matchAll(/`((?:src|scripts|public|tests|e2e)\/[\w./-]+\.\w+)`/g)) {
+    if (!m[1].includes('your-') && !existsSync(join(root, m[1]))) report(join(root, doc), lineOf(text, m.index), `${m[1]} does not exist`);
   }
 }
 

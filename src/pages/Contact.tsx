@@ -1,6 +1,3 @@
-/**
- * Contact. Sections follow the team sheet.
- */
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';

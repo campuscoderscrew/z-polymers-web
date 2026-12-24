@@ -1,6 +1,3 @@
-/**
- * Home. Section order and copy follow concept v2; #13 Z-CAD Lite sits inside #12 Home hero.
- */
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import HomeHero from '@/components/home/HomeHero';
@@ -15,7 +12,7 @@ export default function Home() {
     <>
       <Seo
         title="Z-Polymers | Tullomer™ filament and fiber"
-        description="Z-Polymers makes Tullomer™, sold as 3D printing filament and as fiber. Specs, print settings, applications and where to buy."
+        description="Z-Polymers makes Tullomer™, sold as 3D printing filament and as fiber. Specs, applications and where to buy."
         path="/"
       />
       <Band>
@@ -29,7 +26,7 @@ export default function Home() {
           label: 'Get started',
           title: 'Three ways to try Tullomer',
           intro:
-            'Start with a free design tool, buy just the grams your part needs, or have our team check whether Tullomer fits your application.',
+            'Start with a free design tool, buy a small pre-cut sample, or have our team check whether Tullomer fits your application.',
         }}
       >
         <PathsCards />
@@ -42,7 +39,7 @@ export default function Home() {
           label: 'Two ways to use it',
           title: 'Print it pure, or build it in',
           intro:
-            'Pure Tullomer keeps every property of the material. Multi-material parts put Tullomer only where the strength is needed, on hardware you may already own.',
+            'Pure Tullomer keeps every property of the material. Selective reinforcement puts Tullomer only where the strength is needed. It is the most economical way to make continuous-fiber-strength parts on stock, open-source hardware.',
         }}
       >
         <PureVsMmpCards />
