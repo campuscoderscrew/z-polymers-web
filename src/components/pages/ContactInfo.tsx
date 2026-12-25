@@ -1,16 +1,43 @@
-/**
- * #26 Contact info sidebar · Sprint 50, task 6
- * Used on: Contact page
- * Replace this placeholder div with the real component. Keep the export name.
- */
+import { MapPin, Megaphone, MessageCircle, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
+function Block({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6">
+      <h2 className="type-label flex items-center gap-2">
+        <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
+        {label}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
 export default function ContactInfo() {
   return (
-    <div className="placeholder min-h-48">
-      <p className="placeholder-title">#26 Contact info sidebar</p>
-      <ul>
-        <li>Visit address</li>
-        <li>Business hours</li>
-      </ul>
-    </div>
+    <aside className="flex flex-col gap-6" aria-label="Contact details">
+      <Block icon={MapPin} label="Visit">
+        <address className="type-body not-italic text-fg-strong">
+          110 Canal Street, Suite 103
+          <br />
+          Lowell, MA 01852
+        </address>
+        <p className="type-caption">Visitors are welcome during normal business hours.</p>
+      </Block>
+      <Block icon={MessageCircle} label="Message">
+        <a href="https://wa.me/16179575058" className="text-accent hover:text-link-hover">
+          Message us on WhatsApp
+        </a>
+        <a href="mailto:info@z-polymers.com" className="text-accent [overflow-wrap:anywhere] hover:text-link-hover">
+          info@z-polymers.com
+        </a>
+      </Block>
+      <Block icon={Megaphone} label="Social and creators">
+        <p className="type-body">Interested in collaborating on social media?</p>
+        <a href="mailto:socialmedia@z-polymers.com" className="text-accent [overflow-wrap:anywhere] hover:text-link-hover">
+          socialmedia@z-polymers.com
+        </a>
+      </Block>
+    </aside>
   );
 }

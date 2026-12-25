@@ -1,8 +1,3 @@
-/**
- * #15 How Z-CAD works · Sprint 48, task 2
- * Used on: Home
- * 3 numbered steps, each with a section-view diagram (ported from concept v2, colors from tokens) and short text.
- */
 import type { ReactNode } from 'react';
 
 const body = 'fill-surface stroke-accent';

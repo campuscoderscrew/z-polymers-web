@@ -5,7 +5,6 @@ import Navbar from './Navbar';
 import MobileMenu from './MobileMenu';
 import Button from './Button';
 
-/** #2 Header: sticky top bar. Logo, #3 Navbar + cream Where to buy at 1000px+, #4 Mobile menu below. */
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg">

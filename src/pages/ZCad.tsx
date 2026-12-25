@@ -1,11 +1,9 @@
-/**
- * Z-CAD
- * Sections follow the team sheet; each placeholder is replaced by its owner.
- */
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
 import ZcadTool from '@/components/pages/ZcadTool';
+import SelectiveReinforcement from '@/components/pages/SelectiveReinforcement';
+import ReinforcementChart from '@/components/pages/ReinforcementChart';
 
 export default function ZCad() {
   return (
@@ -25,6 +23,16 @@ export default function ZCad() {
       </Band>
       <Band tone="alt">
         <ZcadTool />
+      </Band>
+      <Band>
+        <SelectiveReinforcement />
+      </Band>
+      <Band tone="alt" heading={{
+          label: 'Multi-material strength',
+          title: 'How much reinforcement adds',
+          intro: 'Strength rises with Tullomer reinforcement up to about 40% of the part, the recommended maximum, then falls off.',
+        }}>
+        <ReinforcementChart />
       </Band>
     </>
   );

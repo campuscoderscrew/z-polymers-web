@@ -1,0 +1,118 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page, baseURL }) => {
+  await page.route((url) => url.origin !== baseURL, (route) => route.abort());
+});
+
+test('every linked page and download works', async ({ page, request, baseURL }) => {
+  const crashes: string[] = [];
+  page.on('pageerror', (error) => crashes.push(`${page.url()}: ${error.message}`));
+
+  const queue = ['/'];
+  const downloads = new Set<string>();
+  for (const path of queue) {
+    await page.goto(path);
+    await expect(page.locator('h1'), path).toHaveCount(1);
+    await expect(page.locator('h1'), path).not.toHaveText('Page not found');
+
+    const found = await page.evaluate(async (origin) => {
+      const images = [...document.images].filter((image) => image.src.startsWith(origin));
+      for (const image of images) image.loading = 'eager';
+      const loaded = await Promise.all(images.map((image) => image.decode().then(() => '', () => image.src)));
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')];
+      return {
+        brokenImages: loaded.filter(Boolean),
+        missingAlt: images.filter((image) => !image.hasAttribute('alt')).map((image) => image.src),
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        pages: links.filter((link) => !link.hasAttribute('download')).map((link) => link.pathname),
+        files: links.filter((link) => link.hasAttribute('download')).map((link) => link.pathname),
+      };
+    }, baseURL!);
+
+    expect.soft(found.brokenImages, path).toEqual([]);
+    expect.soft(found.missingAlt, path).toEqual([]);
+    expect.soft(found.overflow, `${path} scrolls sideways`).toBe(false);
+    for (const next of found.pages) if (!queue.includes(next)) queue.push(next);
+    for (const file of found.files) downloads.add(file);
+  }
+
+  expect(queue.length).toBeGreaterThan(9);
+  expect(downloads.size).toBeGreaterThan(0);
+  for (const file of downloads) {
+    const body = await (await request.get(file)).body();
+    expect(body.subarray(0, 5).toString(), file).toBe('%PDF-');
+  }
+  expect(crashes).toEqual([]);
+});
+
+test('old addresses redirect and unknown ones say so', async ({ page }) => {
+  await page.goto('/product-info');
+  await expect(page).toHaveURL('/material');
+  await page.goto('/news');
+  await expect(page).toHaveURL('/resources');
+  await page.goto('/nope');
+  await expect(page.locator('h1')).toHaveText('Page not found');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+});
+
+test('chemicals are found by name and by formula', async ({ page }) => {
+  await page.goto('/material');
+  const search = page.getByRole('searchbox');
+  const results = page.getByRole('list', { name: 'Chemicals tested' });
+  for (const query of ['HCl', ' hydrochloric ']) {
+    await search.fill(query);
+    await expect(results).toContainText('Hydrochloric acid (37%)');
+    await expect(results).not.toContainText('Acetone');
+  }
+  await search.fill('H₂SO₄');
+  await expect(results).toContainText('Sulfuric acid (50%)');
+  await search.fill('zzz');
+  await expect(page.getByText('No match for “zzz”')).toBeVisible();
+});
+
+test('the printer check follows the published limits', async ({ page }) => {
+  await page.goto('/material');
+  const form = page.getByRole('form', { name: 'Your printer' });
+  await form.getByLabel(/nozzle temperature/).fill('300');
+  await form.getByLabel(/bed temperature/).fill('110');
+  await form.getByLabel('It has an enclosure').check();
+  await expect(page.getByText('Your printer can print pure Tullomer.')).toBeVisible();
+  await form.getByLabel(/nozzle temperature/).fill('299');
+  await expect(page.getByText(/missing something Tullomer needs/)).toBeVisible();
+});
+
+test('the contact form reports errors and never shows an outdated message', async ({ page }) => {
+  await page.goto('/contact');
+  const form = page.getByRole('form', { name: 'Contact Z-Polymers' });
+  const submit = form.getByRole('button', { name: 'Write the email' });
+  const copy = form.locator('pre');
+
+  await submit.click();
+  await expect(form.getByLabel(/^Name/)).toBeFocused();
+  await expect(form.getByText('Enter your job title.')).toBeVisible();
+
+  await form.getByLabel(/^Name/).fill('Ana');
+  await form.getByLabel(/^Job title/).fill('Engineer');
+  await form.getByLabel(/^Email/).fill('ana@example.com');
+  await form.getByLabel(/^Application or area/).fill('Gears');
+  await submit.click();
+  await expect(copy).toContainText('Name: Ana');
+
+  await form.getByLabel('Message').fill('Second thoughts');
+  await expect(copy).toHaveCount(0);
+  await submit.click();
+  await expect(copy).toContainText('Second thoughts');
+  await expect(form.getByLabel('Message')).toHaveAttribute('maxlength', '1000');
+});
+
+test('the phone menu opens, closes and navigates', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.locator('#mobile-menu').getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL('/contact');
+  await expect(page.locator('#mobile-menu')).toBeHidden();
+});

@@ -1,4 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>path{fill:#1d1f20}@media (prefers-color-scheme:dark){path{fill:#ffffff}}</style>
-  <path d="M5 5h22v5L13 22h14v5H4v-5l14-12H5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 42 134 134">
+  <style>svg{color:#1d1f20}@media (prefers-color-scheme:dark){svg{color:#ffffff}}</style>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="currentColor" stroke-width="7">
+      <path d="M67.5 84.5L87.4 101.5"></path>
+      <path d="M103.7 101.3L123.4 84.4"></path>
+    </g>
+    <g fill="currentColor">
+      <circle cx="59.5" cy="77.5" r="11.5"></circle>
+      <circle cx="95.7" cy="59.5" r="5"></circle>
+      <circle cx="95.7" cy="81.7" r="7.6"></circle>
+      <circle cx="95.7" cy="107" r="11.5"></circle>
+      <circle cx="131.5" cy="77.5" r="11.5"></circle>
+    </g>
+    <g stroke="currentColor" stroke-width="7">
+      <path d="M95.2 133.4L115 116.4"></path>
+      <path d="M131.2 116.5L151.1 133.6"></path>
+    </g>
+    <g fill="currentColor">
+      <circle cx="123.2" cy="111.1" r="11.5"></circle>
+      <circle cx="87.2" cy="141.2" r="11.5"></circle>
+      <circle cx="123.2" cy="138.1" r="7.5"></circle>
+      <circle cx="159.2" cy="141.2" r="11.5"></circle>
+      <circle cx="123.2" cy="159.6" r="5"></circle>
+    </g>
+  </g>
 </svg>

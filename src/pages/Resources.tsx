@@ -1,7 +1,3 @@
-/**
- * Resources
- * Sections follow the team sheet; each placeholder is replaced by its owner.
- */
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
@@ -13,11 +9,11 @@ export default function Resources() {
     <>
       <Seo
         title="Resources"
-        description="Datasheets, safety data sheets, print guides and videos from Z-Polymers."
+        description="Data sheets, videos and news from Z-Polymers."
         path="/resources"
       />
       <Band>
-        <PageHero page="Resources" title="Resources" lede="Technical data, printer profiles, guides and the latest news on Tullomer." />
+        <PageHero page="Resources" title="Resources" lede="Technical data, videos and the latest news on Tullomer." />
       </Band>
       <Band tone="alt">
         <ResourcesList />

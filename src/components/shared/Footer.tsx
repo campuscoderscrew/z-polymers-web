@@ -1,14 +1,20 @@
 import { Link } from 'react-router';
 import Logo from '@/components/Logo';
 
-/** #5 Footer content (BaseLayout supplies the <footer> element). Every page. */
 const columns: { heading: string; links: [string, string][] }[] = [
   {
     heading: 'Tullomer',
-    links: [['/material', 'Material'], ['/applications', 'Applications'], ['/resources', 'Data sheet'], ['/where-to-buy', 'Where to buy']],
+    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], ['/resources', 'Data sheet'], ['/where-to-buy', 'Where to buy']],
   },
-  { heading: 'Z-CAD', links: [['/z-cad', 'Z-CAD Lite'], ['/z-cad', 'Web app'], ['/resources', 'Printer profiles']] },
+  { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], ['https://z-cad.com', 'Web app'], ['https://z-cad.com/docs', 'Printer profiles']] },
   { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact', 'Become a reseller']] },
+];
+
+const social = [
+  ['https://www.linkedin.com/company/z-polymers', 'LinkedIn'],
+  ['https://www.youtube.com/@Z-PolymersInc', 'YouTube'],
+  ['https://www.instagram.com/zpolymers2021', 'Instagram'],
+  ['https://www.tiktok.com/@zpolymers', 'TikTok'],
 ];
 
 export default function Footer() {
@@ -18,9 +24,17 @@ export default function Footer() {
         <div>
           <Logo className="h-8" />
           <p className="mt-4 max-w-xs text-sm">
-            Advanced polymers for demanding applications. Developed in Lowell, Massachusetts.
+            Advanced polymers for demanding applications. Developed in Lowell, Massachusetts. Made in the USA.
           </p>
-          {/* TODO: social icons once Mike sends account URLs */}
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {social.map(([href, label]) => (
+              <li key={label}>
+                <a href={href} className="text-fg no-underline hover:text-link-hover">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {columns.map(({ heading, links }) => (
           <div key={heading}>
@@ -39,7 +53,7 @@ export default function Footer() {
       </div>
       <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-fg-muted md:flex-row md:justify-between">
         <p>© 2026 Z-Polymers</p>
-        <p>110 Canal Street, Suite 206, Lowell, MA 01852</p>
+        <p>110 Canal Street, Suite 103, Lowell, MA 01852</p>
       </div>
     </>
   );

@@ -1,15 +1,8 @@
-/**
- * #6 Page hero · Sprint 47, task 1
- * Used on: Every page except Home. Sits inside a <Band>, which supplies the section + container.
- * Breadcrumb (Home / page), two-tone h1 (title in fg-strong, optional accent part in the accent color), intro.
- */
 import { Link } from 'react-router';
 
 type Props = {
-  /** Page name shown in the breadcrumb. */
   page: string;
   title: string;
-  /** Second half of the title, shown in the accent color. */
   accent?: string;
   lede?: string;
 };

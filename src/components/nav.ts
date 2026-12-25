@@ -1,8 +1,9 @@
-/** Site menu links. Used by #3 Navbar, #4 Mobile menu and #5 Footer. */
-export type NavItem = { to: string; label: string };
+type NavItem = { to: string; label: string };
 
 export const mainNav: NavItem[] = [
-  { to: '/material', label: 'Material' },
+  // The two product segments. Fiber's address sits under /material, so nav links match exactly (`end`).
+  { to: '/material', label: 'Filament' },
+  { to: '/material/fiber', label: 'Fiber' },
   { to: '/applications', label: 'Applications' },
   { to: '/z-cad', label: 'Z-CAD' },
   { to: '/resources', label: 'Resources' },

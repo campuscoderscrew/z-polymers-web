@@ -1,8 +1,3 @@
-/**
- * #10 Checklist card · Sprint 47, task 4
- * Used on: #16 Pure vs MMP cards, #19 Why replace aluminum and steel
- * Bordered card: small label, optional title, list with diamond bullets, optional "Best for" line.
- */
 type Props = {
   label: string;
   title?: string;

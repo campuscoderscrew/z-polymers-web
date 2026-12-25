@@ -1,9 +1,3 @@
-/**
- * #7 Section heading · Sprint 47, task 2
- * Used on: Most sections (via <Band heading={...}>)
- * Concept layout: label (with a short rule) + h2 on the left, intro on the right from md up.
- * Brand type: h2 is .type-section (Quicksand 500, steel light), left-aligned here, normal case.
- */
 export type SectionHeadingProps = {
   label?: string;
   title: string;

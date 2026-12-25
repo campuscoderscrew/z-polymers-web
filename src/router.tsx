@@ -1,35 +1,29 @@
-/**
- * All routes. To add a page: create src/pages/YourPage.tsx and add it here
- * (and to src/components/nav.ts if it belongs in the menu).
- */
-import { createBrowserRouter } from 'react-router';
+import type { ComponentType } from 'react';
+import { createBrowserRouter, Navigate } from 'react-router';
 import BaseLayout from './layouts/BaseLayout';
 import Home from './pages/Home';
-import Material from './pages/Material';
-import Fiber from './pages/Fiber';
-import Applications from './pages/Applications';
-import ZCad from './pages/ZCad';
-import Resources from './pages/Resources';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import WhereToBuy from './pages/WhereToBuy';
-import Styleguide from './pages/Styleguide';
 import NotFound from './pages/NotFound';
+
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({ Component: (await load()).default });
 
 export const router = createBrowserRouter([
   {
     element: <BaseLayout />,
+    HydrateFallback: () => null,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/material', element: <Material /> },
-      { path: '/material/fiber', element: <Fiber /> },
-      { path: '/applications', element: <Applications /> },
-      { path: '/z-cad', element: <ZCad /> },
-      { path: '/resources', element: <Resources /> },
-      { path: '/about', element: <About /> },
-      { path: '/contact', element: <Contact /> },
-      { path: '/where-to-buy', element: <WhereToBuy /> },
-      { path: '/styleguide', element: <Styleguide /> },
+      { path: '/material', lazy: page(() => import('./pages/Material')) },
+      { path: '/material/fiber', lazy: page(() => import('./pages/Fiber')) },
+      { path: '/applications', lazy: page(() => import('./pages/Applications')) },
+      { path: '/z-cad', lazy: page(() => import('./pages/ZCad')) },
+      { path: '/resources', lazy: page(() => import('./pages/Resources')) },
+      { path: '/news/f/:slug', lazy: page(() => import('./pages/NewsPost')) },
+      // Addresses from the previous z-polymers.com, so existing links keep working.
+      { path: '/news', element: <Navigate to="/resources" replace /> },
+      { path: '/product-info', element: <Navigate to="/material" replace /> },
+      { path: '/about', lazy: page(() => import('./pages/About')) },
+      { path: '/contact', lazy: page(() => import('./pages/Contact')) },
+      { path: '/where-to-buy', lazy: page(() => import('./pages/WhereToBuy')) },
       { path: '*', element: <NotFound /> },
     ],
   },
