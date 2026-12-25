@@ -25,8 +25,11 @@ export default function ChemicalLookup() {
   const id = useId();
   const [query, setQuery] = useState('');
 
-  const q = query.normalize('NFKC').trim().toLowerCase();
-  const matches = q ? items.filter(([chemical]) => `${chemical} ${formulas[chemical] ?? ''}`.toLowerCase().includes(q)) : items;
+  const words = query.normalize('NFKC').toLowerCase().replaceAll('sulph', 'sulf').split(/[\s(),]+/).filter(Boolean);
+  const matches = items.filter(([chemical]) => {
+    const text = `${chemical} ${formulas[chemical] ?? ''}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
 
   return (
     <div className="flex flex-col gap-5 rounded-card border border-border bg-surface p-6 md:p-8">
@@ -44,7 +47,7 @@ export default function ChemicalLookup() {
         />
       </div>
       <p role="status" className="type-caption">
-        {q ? `${matches.length} of ${items.length} chemicals match.` : `${items.length} chemicals.`}
+        {words.length ? `${matches.length} of ${items.length} chemicals ${matches.length === 1 ? 'matches' : 'match'}.` : `${items.length} chemicals.`}
       </p>
       {matches.length ? (
         <ul id={`${id}-list`} tabIndex={0} aria-label="Chemicals tested" className="flex max-h-112 flex-col overflow-y-auto pr-2">

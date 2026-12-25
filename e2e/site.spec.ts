@@ -54,6 +54,22 @@ test('pages send the security headers', async ({ request }) => {
   expect(headers['x-content-type-options']).toBe('nosniff');
 });
 
+test('a page file replaced by a deploy reloads once, then explains itself', async ({ page }) => {
+  let blocked = true;
+  await page.route(/\/assets\/About-.*\.js/, (route) => (blocked ? route.fulfill({ contentType: 'text/html', body: '' }) : route.fallback()));
+  await page.goto('/');
+  let reloads = 0;
+  page.on('request', (request) => {
+    if (request.isNavigationRequest()) reloads += 1;
+  });
+  await page.locator('footer').getByRole('link', { name: 'About', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText("This page didn't load");
+  expect(reloads).toBe(1);
+  blocked = false;
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('h1')).toContainText('Material science');
+});
+
 test('old addresses redirect and unknown ones say so', async ({ page }) => {
   await page.goto('/product-info');
   await expect(page).toHaveURL('/material');
@@ -68,11 +84,13 @@ test('chemicals are found by name and by formula', async ({ page }) => {
   await page.goto('/material');
   const search = page.getByRole('searchbox');
   const results = page.getByRole('list', { name: 'Chemicals tested' });
-  for (const query of ['HCl', ' hydrochloric ']) {
+  for (const query of ['HCl', ' hydrochloric ', 'hydrochloric  acid 37%']) {
     await search.fill(query);
     await expect(results).toContainText('Hydrochloric acid (37%)');
     await expect(results).not.toContainText('Acetone');
   }
+  await search.fill('sulphuric');
+  await expect(results).toContainText('Sulfuric acid (50%)');
   await search.fill('H₂SO₄');
   await expect(results).toContainText('Sulfuric acid (50%)');
   await search.fill('zzz');

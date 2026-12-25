@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:worst": "vite --config scripts/worst-case.config.mjs",
-    "build": "tsc -b && vite build",
+    "build": "npm run check && vite build",
     "preview": "vite preview",
     "lint:brand": "node scripts/check-brand.mjs",
     "check": "tsc -b && node scripts/check-brand.mjs",

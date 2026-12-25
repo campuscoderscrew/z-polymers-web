@@ -1,12 +1,11 @@
-import { comparison, getSpec, specMethod } from '@/lib/specs';
+import { comparison, data, specMethod } from '@/lib/specs';
 
 const TICKS = 5;
 
 export default function StrengthBarChart() {
-  const ours = getSpec('filament.tensileStrength');
   const others = comparison('tensileStrength');
   const rows = [
-    { name: 'Tullomer', value: typeof ours.value === 'number' ? ours.value : 0, us: true },
+    { name: 'Tullomer', value: data.filament.tensileStrength.value, us: true },
     ...others.items.map((i) => ({ ...i, us: false })),
   ];
   const max = Math.max(...rows.map((r) => r.value)) || 1;
@@ -38,9 +37,13 @@ export default function StrengthBarChart() {
                 />
                 <span
                   className={`absolute top-1/2 -translate-y-1/2 text-sm tabular-nums ${
-                    r.us ? 'right-3 font-semibold text-bg' : 'text-fg-strong'
+                    r.us ? 'font-semibold text-bg' : 'text-fg-strong'
                   }`}
-                  style={r.us ? undefined : { left: `calc(${pct(r.value)} + 0.625rem)` }}
+                  style={
+                    r.us || r.value > max * 0.85
+                      ? { right: `calc(100% - ${pct(r.value)} + 0.75rem)` }
+                      : { left: `calc(${pct(r.value)} + 0.625rem)` }
+                  }
                 >
                   {r.us ? `${r.value} ${others.unit}` : r.value}
                 </span>

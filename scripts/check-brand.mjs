@@ -8,10 +8,12 @@
  *  5. Every page renders <Seo> with a description.
  *  6. No claim, address or article that Z-Polymers has ruled out.
  *  7. Every file named in the docs exists.
+ *  8. Every image and download the site uses exists, and every news post can be read.
  * Run: npm run lint:brand
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { parsePost } from '../src/lib/parsePost.ts';
 
 const root = process.cwd();
 const walk = (dir) =>
@@ -71,6 +73,16 @@ const RETIRED = [
 ];
 for (const file of walk(join(root, 'src'))) {
   const src = readFileSync(file, 'utf8');
+  for (const m of src.matchAll(/['"](\/(?:images|downloads)\/[^'"]+)['"]/g)) {
+    if (!existsSync(join(root, 'public', m[1]))) report(file, lineOf(src, m.index), `public${m[1]} does not exist`);
+  }
+  if (file.endsWith('.md')) {
+    try {
+      parsePost(file, src);
+    } catch (error) {
+      report(file, 1, error.message.replace(file, '').replace('  ', ' '));
+    }
+  }
   const fact = !file.endsWith(join('lib', 'contact.ts')) && src.match(/Canal Street|info@z-polymers\.com/);
   if (fact) report(file, lineOf(src, fact.index), `"${fact[0]}": import it from @/lib/contact`);
   for (const [pattern, why] of RETIRED) {

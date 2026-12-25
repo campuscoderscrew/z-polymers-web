@@ -34,7 +34,7 @@ export default function DownloadsList() {
       {downloads.map(({ name, type, revision, href }) => (
         <li key={name} className="flex flex-wrap items-center gap-4 px-6 py-4">
           <FileText className="size-5 shrink-0 text-fg-muted" strokeWidth={1.75} aria-hidden="true" />
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex min-w-0 flex-[1_1_12rem] flex-col [overflow-wrap:anywhere]">
             <span className="font-display font-semibold text-fg-strong">{name}</span>
             <span className="type-caption">
               {type} · {revision}
