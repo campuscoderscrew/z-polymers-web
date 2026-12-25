@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "vite",
+    "dev:worst": "vite --config scripts/worst-case.config.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint:brand": "node scripts/check-brand.mjs",

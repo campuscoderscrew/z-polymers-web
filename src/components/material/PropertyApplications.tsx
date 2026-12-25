@@ -1,10 +1,10 @@
 import { spec } from '@/lib/specs';
 
 const rows = [
-  ['Mechanical strength', '>200 MPa tensile, highly rigid, low density', 'Lightweight, load-bearing structural components'],
+  ['Mechanical strength', `${spec('filament.tensileStrength')} tensile, highly rigid, low density`, 'Lightweight, load-bearing structural components'],
   ['Chemical and UV resistance', 'Excellent against acids, alkalis, solvents, fuels and oils', 'Chemical processing and outdoor parts'],
   ['Flame resistance', 'Self-extinguishing, UL 94 V-0 expected', 'Safety-critical and railway applications'],
-  ['Temperature resistance', 'Stable from subzero to 180 °C', 'Under-the-hood automotive parts, high-temperature environments'],
+  ['Temperature resistance', `Stable from subzero to ${spec('filament.heatDeflectionTemp')}`, 'Under-the-hood automotive parts, high-temperature environments'],
   ['Thermal expansion', 'Minimal', 'Aerospace and precision components'],
   ['Electrical insulation', `Dielectric constant ${spec('filament.dielectricConstant')}, loss tangent ${spec('filament.lossTangent')}`, 'Electronics and electrical housings'],
   ['Oxygen and moisture barrier', 'Strong', 'Seals, packaging and protective coatings'],

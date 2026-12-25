@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import Logo from '@/components/Logo';
+import { ADDRESS } from '@/lib/contact';
 
 const columns: { heading: string; links: [string, string][] }[] = [
   {
@@ -53,7 +54,7 @@ export default function Footer() {
       </div>
       <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-fg-muted md:flex-row md:justify-between">
         <p>© 2026 Z-Polymers</p>
-        <p>110 Canal Street, Suite 103, Lowell, MA 01852</p>
+        <p>{ADDRESS.street}, {ADDRESS.city}</p>
       </div>
     </>
   );

@@ -7,6 +7,9 @@ test.beforeEach(async ({ page, baseURL }) => {
 test('every linked page and download works', async ({ page, request, baseURL }) => {
   const crashes: string[] = [];
   page.on('pageerror', (error) => crashes.push(`${page.url()}: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) crashes.push(`${page.url()}: ${message.text()}`);
+  });
 
   const queue = ['/'];
   const downloads = new Set<string>();
@@ -16,8 +19,8 @@ test('every linked page and download works', async ({ page, request, baseURL }) 
     await expect(page.locator('h1'), path).not.toHaveText('Page not found');
 
     const found = await page.evaluate(async (origin) => {
+      for (const image of document.images) image.loading = 'eager';
       const images = [...document.images].filter((image) => image.src.startsWith(origin));
-      for (const image of images) image.loading = 'eager';
       const loaded = await Promise.all(images.map((image) => image.decode().then(() => '', () => image.src)));
       const links = [...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')];
       return {
@@ -43,6 +46,12 @@ test('every linked page and download works', async ({ page, request, baseURL }) 
     expect(body.subarray(0, 5).toString(), file).toBe('%PDF-');
   }
   expect(crashes).toEqual([]);
+});
+
+test('pages send the security headers', async ({ request }) => {
+  const headers = (await request.get('/contact')).headers();
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['x-content-type-options']).toBe('nosniff');
 });
 
 test('old addresses redirect and unknown ones say so', async ({ page }) => {
@@ -115,4 +124,14 @@ test('the phone menu opens, closes and navigates', async ({ page }) => {
   await page.locator('#mobile-menu').getByRole('link', { name: 'Contact' }).click();
   await expect(page).toHaveURL('/contact');
   await expect(page.locator('#mobile-menu')).toBeHidden();
+});
+
+test('the whole phone menu can be reached in landscape', async ({ page }) => {
+  await page.setViewportSize({ width: 874, height: 402 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.locator('#mobile-menu').hover();
+  await page.mouse.wheel(0, 1000);
+  await expect(page.locator('#mobile-menu').getByRole('link', { name: 'Where to buy' })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });

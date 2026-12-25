@@ -42,7 +42,7 @@ export default function MobileMenu() {
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
-      <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-full border-b border-border bg-bg">
+      <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%-2.5rem)] overflow-y-auto overscroll-contain border-b border-border bg-bg">
         <div className="container-site flex flex-col gap-4 py-4" onClick={closeOnLink}>
           <ul>
             {mainNav.map(({ to, label }) => (
