@@ -55,6 +55,7 @@ export default function ContactForm() {
         id: `${id}-${f}`,
         name: f,
         required: true,
+        maxLength: 200,
         'aria-invalid': errors[f] ? true : undefined,
         'aria-describedby': errors[f] ? `${id}-${f}-error` : undefined,
         onChange: () => errors[f] && setErrors((prev) => ({ ...prev, [f]: undefined })),
@@ -85,7 +86,7 @@ export default function ContactForm() {
           <label htmlFor={`${id}-phone`} className={labelClass}>
             Phone
           </label>
-          <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" className={fieldClass} />
+          <input id={`${id}-phone`} name="phone" type="tel" maxLength={40} autoComplete="tel" className={fieldClass} />
         </div>
       </div>
       <div className="flex flex-col gap-2">

@@ -17,12 +17,11 @@ const fixtures = {
     news: {
       [path('fraunhofer-tullomer-hochtemperatur')]: longPost,
       [path('100% recyclable Tullomer')]: post('Đặng Thị Ngọc Hân joins', '2026-12-31', 'Hi.'),
-      [path('r-and-d')]: post('R&D <b>update</b>', 'December 1, 2026', 'Strength &amp; stiffness, **doubled**.'),
+      [path('r-and-d')]: post('R&D <b>update</b>', '2026-12-01', 'Strength &amp; stiffness, **doubled**.'),
       [path('q')]: post('Q', '2026-11-30', 'A.'),
     },
     specs: {
       filament: {
-        tensileStrength: { value: '≥ 250' },
         flammability: { value: 'UL 94 V-0 at 1.5 mm and 3.0 mm' },
         outgassing: { value: '0.03% TML, 0.00% CVCM', method: 'ASTM E595, independent testing, Lund University Synchrotron Radiation Laboratory' },
         lossTangent: { value: 0.0018 },

@@ -1,13 +1,13 @@
 import { useId, useState } from 'react';
 import { CircleCheck, CircleHelp, CircleMinus, CircleX } from 'lucide-react';
-import { getSpec, spec } from '@/lib/specs';
+import { data, spec } from '@/lib/specs';
 import { cx } from '@/lib/cx';
 import { fieldClass } from '@/lib/styles';
 
 type Status = 'ok' | 'bad' | 'unknown' | 'optional';
 
-const minNozzle = Number(getSpec('filament.printerRequirements.nozzleTemp').value);
-const minBed = Number(getSpec('filament.printerRequirements.bedTemp').value);
+const minNozzle = data.filament.printerRequirements.nozzleTemp.value;
+const minBed = data.filament.printerRequirements.bedTemp.value;
 
 const atLeast = (entered: string, min: number): Status =>
   entered.trim() === '' || Number.isNaN(Number(entered)) ? 'unknown' : Number(entered) >= min ? 'ok' : 'bad';

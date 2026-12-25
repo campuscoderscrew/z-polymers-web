@@ -23,7 +23,7 @@ export default function ResellerList() {
               className="inline-flex items-center gap-1.5 text-fg-strong no-underline after:absolute after:inset-0 after:rounded-card hover:text-accent"
             >
               {name}
-              <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowUpRight className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </h2>

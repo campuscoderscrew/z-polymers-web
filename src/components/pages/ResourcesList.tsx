@@ -26,7 +26,7 @@ export default function ResourcesList() {
                 </p>
                 <h3 className="type-card">
                   <Link
-                    to={`/news/f/${post.slug}`}
+                    to={`/news/f/${encodeURIComponent(post.slug)}`}
                     className="text-fg-strong no-underline after:absolute after:inset-0 after:rounded-card hover:text-accent"
                   >
                     {post.title}
