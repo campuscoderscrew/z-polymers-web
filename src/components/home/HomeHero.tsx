@@ -3,7 +3,7 @@ import Button from '@/components/shared/Button';
 import ZcadPreview from '@/components/home/ZcadPreview';
 import { spec } from '@/lib/specs';
 
-const chips = ['Dual-nozzle or tool changer', '300 °C nozzle', 'No dry box needed'];
+const chips = ['Dual-nozzle or tool changer', `${spec('filament.printerRequirements.nozzleTemp')} nozzle`, 'No dry box needed'];
 const rise = 'block motion-safe:animate-[rise_0.8s_cubic-bezier(.2,.7,.2,1)_both]';
 
 export default function HomeHero() {

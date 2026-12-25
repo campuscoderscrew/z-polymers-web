@@ -1,5 +1,6 @@
 import { MapPin, Megaphone, MessageCircle, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ADDRESS, CONTACT_EMAIL } from '@/lib/contact';
 
 function Block({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
   return (
@@ -18,9 +19,9 @@ export default function ContactInfo() {
     <aside className="flex flex-col gap-6" aria-label="Contact details">
       <Block icon={MapPin} label="Visit">
         <address className="type-body not-italic text-fg-strong">
-          110 Canal Street, Suite 103
+          {ADDRESS.street}
           <br />
-          Lowell, MA 01852
+          {ADDRESS.city}
         </address>
         <p className="type-caption">Visitors are welcome during normal business hours.</p>
       </Block>
@@ -28,8 +29,8 @@ export default function ContactInfo() {
         <a href="https://wa.me/16179575058" className="text-accent hover:text-link-hover">
           Message us on WhatsApp
         </a>
-        <a href="mailto:info@z-polymers.com" className="text-accent [overflow-wrap:anywhere] hover:text-link-hover">
-          info@z-polymers.com
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent [overflow-wrap:anywhere] hover:text-link-hover">
+          {CONTACT_EMAIL}
         </a>
       </Block>
       <Block icon={Megaphone} label="Social and creators">

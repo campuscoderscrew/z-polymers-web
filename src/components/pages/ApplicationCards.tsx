@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, Box } from 'lucide-react';
+import { spec } from '@/lib/specs';
 
 type Use = 'Pure Tullomer' | 'Multi-material';
 
@@ -48,7 +49,7 @@ const applications: { tag: Use; title: string; text: string; image?: { src: stri
     tag: 'Pure Tullomer',
     title: 'Autoclave parts',
     image: { src: '/images/applications/drill-guide.jpg', alt: 'White printed clamp holding a steel drill, between a metal clamp and a green printed block' },
-    text: 'A PEEK alternative for 3D-printed surgical guides, autoclave-safe and stable to 180 °C.',
+    text: `A PEEK alternative for 3D-printed surgical guides, autoclave-safe and stable to ${spec('filament.heatDeflectionTemp')}.`,
   },
   {
     tag: 'Multi-material',

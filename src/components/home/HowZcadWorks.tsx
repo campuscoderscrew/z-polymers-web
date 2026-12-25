@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { spec } from '@/lib/specs';
 
+const nozzle = `${spec('filament.printerRequirements.nozzleTemp')} nozzle`;
 const body = 'fill-surface stroke-accent';
 const hole = 'fill-bg-alt stroke-accent';
 const tullomer = 'fill-fg-strong';
@@ -50,7 +52,7 @@ const figures: Record<string, ReactNode> = {
       <rect x="44" y="118" width="140" height="4" className={tullomer} />
       <line x1="40" y1="148" x2="260" y2="148" className="stroke-fg-muted" strokeWidth="1" />
       <text x="40" y="164" className="fill-fg-muted" fontSize="11">
-        export 3MF · 300 °C nozzle
+        export 3MF · {nozzle}
       </text>
     </>
   ),
@@ -76,7 +78,7 @@ const steps = [
     label: 'Print on two nozzles',
     fig: 'print',
     alt: 'A dual-nozzle print head printing base material and Tullomer',
-    text: 'Export a 3MF and print on a dual-nozzle or tool-changer printer with a 300 °C nozzle. No dry box or AMS required.',
+    text: `Export a 3MF and print on a dual-nozzle or tool-changer printer with a ${nozzle}. No dry box or AMS required.`,
   },
 ];
 

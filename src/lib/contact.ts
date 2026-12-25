@@ -1,4 +1,5 @@
 export const CONTACT_EMAIL = 'info@z-polymers.com';
+export const ADDRESS = { street: '110 Canal Street, Suite 103', city: 'Lowell, MA 01852' };
 
 const fields = [
   ['name', 'Name'],

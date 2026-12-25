@@ -47,7 +47,7 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 | Videos | `src/components/material/VideoSection.tsx` (the YouTube ID is the part after `v=`) |
 | Applications and photos | `src/components/pages/ApplicationCards.tsx` |
 | Resellers | `src/components/pages/ResellerList.tsx` |
-| Contact email address | `src/lib/contact.ts`, `src/components/pages/ContactInfo.tsx` |
+| Contact email and street address | `src/lib/contact.ts` |
 | Notice bar | `src/components/shared/NoticeBar.tsx` |
 
 ## Publish a change

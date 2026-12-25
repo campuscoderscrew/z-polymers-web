@@ -35,7 +35,7 @@ for (const file of codeFiles) {
   for (const m of src.matchAll(HEX)) {
     report(file, lineOf(src, m.index), `hex color "${m[0]}": use a semantic token class instead`);
   }
-  if (file.includes(join('src', 'pages'))) {
+  if (/\.tsx$/.test(file)) {
     for (const m of src.matchAll(SPEC)) {
       report(file, lineOf(src, m.index), `spec number "${m[0]}": read it from tullomer.json via @/lib/specs`);
     }
@@ -71,6 +71,8 @@ const RETIRED = [
 ];
 for (const file of walk(join(root, 'src'))) {
   const src = readFileSync(file, 'utf8');
+  const fact = !file.endsWith(join('lib', 'contact.ts')) && src.match(/Canal Street|info@z-polymers\.com/);
+  if (fact) report(file, lineOf(src, fact.index), `"${fact[0]}": import it from @/lib/contact`);
   for (const [pattern, why] of RETIRED) {
     const m = src.match(pattern);
     if (m) report(file, lineOf(src, m.index), `"${m[0]}": ${why}`);
