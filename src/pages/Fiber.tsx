@@ -41,7 +41,7 @@ export default function Fiber() {
                 'Higher elongation than Kevlar and Dyneema',
               ]}
             />
-            <Button href="/contact">Request fiber information</Button>
+            <Button href="/contact?topic=fiber">Request fiber information</Button>
           </div>
         </div>
       </Band>

@@ -27,8 +27,8 @@ export default function HomeHero() {
           <Button href="https://z-cad.com">
             Reinforce a part, free <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
           </Button>
-          <Button variant="outline" href="/material" className="max-sm:hidden">
-            See the data sheet
+          <Button variant="outline" href="/downloads/tullomer-tds-1.8.pdf" className="max-sm:hidden">
+            Data sheet (PDF)
           </Button>
         </div>
         <ul className="flex flex-wrap gap-2 max-sm:hidden" aria-label="Printer requirements">

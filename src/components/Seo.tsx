@@ -1,30 +1,14 @@
-const SITE = 'https://z-polymers.com';
+import { seoTags, type SeoProps } from '@/lib/seo';
 
-type Props = {
-  title: string;
-  description: string;
-  path?: string;
-  noindex?: boolean;
-  image?: string;
-};
-
-export default function Seo({ title, description, path, noindex, image = '/og-image.png' }: Props) {
-  const fullTitle = title.includes('Z-Polymers') ? title : `${title} | Z-Polymers`;
+export default function Seo(props: SeoProps) {
+  const { title, canonical, meta } = seoTags(props);
   return (
     <>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
-      {path && <link rel="canonical" href={`${SITE}${path}`} />}
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Z-Polymers" />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      {path && <meta property="og:url" content={`${SITE}${path}`} />}
-      <meta property="og:image" content={`${SITE}${image}`} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta name="twitter:card" content="summary_large_image" />
+      <title>{title}</title>
+      {canonical && <link rel="canonical" href={canonical} />}
+      {meta.map((tag) => (
+        <meta key={tag.name ?? tag.property} {...tag} />
+      ))}
     </>
   );
 }

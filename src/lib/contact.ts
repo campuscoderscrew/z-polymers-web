@@ -1,6 +1,21 @@
 export const CONTACT_EMAIL = 'info@z-polymers.com';
 export const ADDRESS = { street: '110 Canal Street, Suite 103', city: 'Lowell, MA 01852' };
 
+/** The choices under "I'd like to". A link can pick one with its key, such as /contact?topic=reseller. */
+const topics = {
+  review: 'Request an application review',
+  specs: 'Ask for the latest specifications',
+  fiber: 'Ask about Tullomer fiber',
+  'z-cad': 'Hear about desktop Z-CAD',
+  reseller: 'Become a reseller',
+  other: 'Something else',
+};
+export const topicKeys = Object.keys(topics);
+export const intents = Object.values(topics);
+
+/** The choice for a link's topic. An unknown or missing topic gets the first one. */
+export const intentFor = (topic: string | null) => new Map(Object.entries(topics)).get(topic ?? '') ?? intents[0];
+
 const fields = [
   ['name', 'Name'],
   ['jobTitle', 'Job title'],

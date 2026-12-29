@@ -1,13 +1,12 @@
 import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router';
 import Button from '@/components/shared/Button';
 import { cx } from '@/lib/cx';
 import { fieldClass } from '@/lib/styles';
-import { CONTACT_EMAIL, contactMessage, mailtoLink, sendContact } from '@/lib/contact';
+import { CONTACT_EMAIL, contactMessage, intentFor, intents, mailtoLink, sendContact } from '@/lib/contact';
 
 // Set at build time (see docs/HANDOFF.md). Without it, the form hands over to the visitor's email app.
 const endpoint: string | undefined = import.meta.env.VITE_CONTACT_ENDPOINT;
-
-const intents = ['Request an application review', 'Ask for the latest specifications', 'Become a reseller', 'Something else'];
 
 type Field = 'name' | 'jobTitle' | 'email' | 'interest';
 const required: Record<Field, string> = {
@@ -33,6 +32,8 @@ const labelClass = 'font-display font-semibold text-fg-strong';
 
 export default function ContactForm() {
   const id = useId();
+  const [params] = useSearchParams();
+  const intent = intentFor(params.get('topic'));
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState({ text: '', link: '' });
@@ -111,7 +112,8 @@ export default function ContactForm() {
           <label htmlFor={`${id}-intent`} className={labelClass}>
             I'd like to
           </label>
-          <select id={`${id}-intent`} name="intent" className={fieldClass}>
+          {/* The key gives the list a fresh start when a link on this page asks for another topic. */}
+          <select key={intent} id={`${id}-intent`} name="intent" defaultValue={intent} className={fieldClass}>
             {intents.map((i) => (
               <option key={i}>{i}</option>
             ))}

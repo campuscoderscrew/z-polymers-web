@@ -26,22 +26,24 @@ const variants: Record<Variant, string> = {
 export default function Button({ variant = 'primary', href, className, children, type = 'button', ...rest }: Props) {
   const classes = cx(buttonBase, variants[variant], className);
   const isDownload = variant === 'download';
+  // A file is not a page of the site, so the router can't open it.
+  const isFile = isDownload || href?.startsWith('/downloads/');
   const content = (
     <>
       {isDownload && <Download className="size-4" aria-hidden="true" />}
       {children}
     </>
   );
-  if (href?.startsWith('/') && !isDownload) {
+  if (href?.startsWith('/') && !isFile) {
     return (
-      <Link to={href} className={classes}>
+      <Link to={href} className={classes} aria-label={rest['aria-label']}>
         {content}
       </Link>
     );
   }
   if (href) {
     return (
-      <a href={href} className={classes} download={isDownload || undefined}>
+      <a href={href} className={classes} download={isFile || undefined} aria-label={rest['aria-label']}>
         {content}
       </a>
     );

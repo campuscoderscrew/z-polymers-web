@@ -164,7 +164,7 @@ export default function ApplicationCards({ featured = false }: { featured?: bool
               If your application isn't listed, we'll review whether Tullomer fits and help you get a first part printed.
             </p>
             <Link
-              to="/contact"
+              to="/contact?topic=review"
               className="inline-flex items-center gap-2 font-display font-semibold text-accent no-underline after:absolute after:inset-0 after:rounded-card hover:text-link-hover"
             >
               Request an application review

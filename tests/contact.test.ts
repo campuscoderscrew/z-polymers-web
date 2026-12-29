@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mailtoLink, sendContact } from '../src/lib/contact.ts';
+import { intentFor, intents, mailtoLink, sendContact } from '../src/lib/contact.ts';
 
 test('the contact form addresses info@z-polymers.com and keeps every answer', () => {
   const data = new FormData();
@@ -55,4 +55,9 @@ test('the form never claims success unless the service confirms', async () => {
   assert.equal(await sendContact('/x', data, answer('{}', { ...json, status: 500 })), false);
   assert.equal(await sendContact('/x', data, answer('<!doctype html>', { headers: { 'content-type': 'text/html' } })), false);
   assert.equal(await sendContact('/x', data, (async () => { throw new TypeError('offline'); }) as typeof fetch), false);
+});
+
+test("a link's topic picks the matching choice, and a wrong one falls back to the first", () => {
+  assert.equal(intentFor('reseller'), 'Become a reseller');
+  for (const topic of [null, '', 'nope', 'Reseller', '__proto__', 'constructor']) assert.equal(intentFor(topic), intents[0]);
 });

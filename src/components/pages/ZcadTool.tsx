@@ -18,7 +18,7 @@ const forms: { icon: LucideIcon; status: string; title: string; text: string; ct
     status: 'Coming',
     title: 'Desktop Z-CAD',
     text: 'An installable version for teams that work offline or inside secure environments.',
-    cta: { label: 'Get notified', to: '/contact' },
+    cta: { label: 'Get notified', to: '/contact?topic=z-cad' },
   },
 ];
 
