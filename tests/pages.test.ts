@@ -63,7 +63,8 @@ test('links open what they name', () => {
     const { pathname, searchParams } = new URL(to, 'https://z-polymers.com');
     const where = `"${words}" in ${part} opens ${to}`;
     assert.ok(pages.includes(pathname) || existsSync(`public${pathname}`), `${where}, which does not exist`);
-    if (NAMES_A_FILE.test(words)) assert.match(pathname, /^\/downloads\//, `${where}, not a file`);
+    // A news post may talk about a data sheet without being one.
+    if (NAMES_A_FILE.test(words) && !pathname.startsWith('/news/')) assert.match(pathname, /^\/downloads\//, `${where}, not a file`);
     if (pathname !== '/contact') continue;
     const topic = searchParams.get('topic');
     if (topic === null) assert.match(words, PLAIN_CONTACT, `${where} with nothing filled in. Add ?topic=, so the form knows why they came`);
