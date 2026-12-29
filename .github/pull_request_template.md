@@ -13,4 +13,4 @@
 - [ ] Keyboard-usable, visible focus, alt text on images, WCAG AA contrast
 - [ ] Uses semantic color tokens; checked in both light and dark mode
 - [ ] Page has a title and meta description
-- [ ] `npm run check` passes
+- [ ] `npm run lint` and `npm run check` pass, with no new lines in the known problems lists

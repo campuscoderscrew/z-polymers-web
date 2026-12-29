@@ -1,0 +1,22 @@
+{
+  "content": [
+    "claim | src/components/material/WhyReplaceMetals.tsx | Exceeds the strength of all commercially available FDM super polymer filaments",
+    "claim | src/pages/Fiber.tsx | Enables the world's thinnest functional fabric",
+    "claim | src/pages/Fiber.tsx | More than 4 times the mechanical strength of PEEK",
+    "claim | src/pages/Fiber.tsx | Thinnest monofilament fiber available in the US",
+    "claim | src/pages/Fiber.tsx | Up to 6 times stronger than common steel",
+    "printer-fact | src/components/home/HomeHero.tsx | dry box, dual-nozzle, tool changer",
+    "printer-fact | src/components/home/HowZcadWorks.tsx | AMS, dry box, dual-nozzle, tool-changer, two nozzles",
+    "printer-fact | src/components/home/PureVsMmpCards.tsx | dual-nozzle",
+    "printer-fact | src/components/material/PrintHelp.tsx | AMS",
+    "printer-fact | src/components/material/PrinterChecker.tsx | enclosure, one nozzle, tool changer, two nozzles",
+    "printer-fact | src/components/pages/ApplicationCards.tsx | dual-nozzle",
+    "unconfirmed | src/components/home/HomeHero.tsx | filament.weightVsSteel",
+    "unconfirmed | src/components/shared/SpecRail.tsx | filament.weightVsSteel"
+  ],
+  "pdfs": [
+    "marked | tullomer-chemical-resistance-v1.pdf | Confidential",
+    "mismatch | tullomer-tds-1.8.pdf | lowest bed temperature: 120 in the PDF, 110 on the site",
+    "mismatch | tullomer-tds-1.8.pdf | lowest nozzle temperature: 290 in the PDF, 300 on the site"
+  ]
+}
