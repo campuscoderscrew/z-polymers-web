@@ -9,7 +9,7 @@ type Props = {
 
 export default function Band({ tone = 'bg', heading, children }: Props) {
   return (
-    <section className={`${tone === 'alt' ? 'bg-bg-alt' : 'bg-bg'} py-12 md:py-16`}>
+    <section className={`${tone === 'alt' ? 'bg-bg-alt' : 'band-plain'} py-12 md:py-16`}>
       <div className="container-site">
         {heading && <SectionHeading {...heading} />}
         {children}

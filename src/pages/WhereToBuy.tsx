@@ -2,6 +2,7 @@ import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
 import ResellerList from '@/components/pages/ResellerList';
+import SampleOffer from '@/components/pages/SampleOffer';
 
 export default function WhereToBuy() {
   return (
@@ -20,6 +21,9 @@ export default function WhereToBuy() {
       </Band>
       <Band tone="alt">
         <ResellerList />
+      </Band>
+      <Band>
+        <SampleOffer />
       </Band>
     </>
   );

@@ -2,7 +2,7 @@
 
 <!-- One or two sentences. Which page/section? -->
 
-**Deploy preview:** <!-- paste the Netlify/Vercel preview link -->
+**Deploy preview:** <!-- paste the Vercel preview link -->
 
 ## Checklist
 

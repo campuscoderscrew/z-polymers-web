@@ -49,6 +49,10 @@
     "unit": "MPa",
     "method": "Z-Polymers internal testing, Nov 2026: 5 test sets, 4 filament manufacturers, printed on Bambu H2D and Prusa",
     "baseline": { "value": 53, "unit": "MPa", "method": null, "source": "Z-Polymers internal testing, as published on the Dynamism product page: polycarbonate with no Tullomer" },
+    "earlyTest": {
+      "percent": 20,
+      "strength": { "value": 100, "unit": "MPa", "method": null, "source": "Tullomer handout, Dec 2026: initial test bars" }
+    },
     "points": [
       { "percent": 24, "average": 111 },
       { "percent": 33, "average": 140 },

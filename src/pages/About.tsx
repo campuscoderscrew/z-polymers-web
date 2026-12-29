@@ -2,6 +2,7 @@ import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
 import CompanyStory from '@/components/pages/CompanyStory';
+import OriginStory from '@/components/shared/OriginStory';
 
 export default function About() {
   return (
@@ -16,6 +17,9 @@ export default function About() {
       </Band>
       <Band tone="alt">
         <CompanyStory />
+      </Band>
+      <Band heading={{ label: 'Made in Lowell', title: 'Built on decades of polymer science' }}>
+        <OriginStory />
       </Band>
     </>
   );

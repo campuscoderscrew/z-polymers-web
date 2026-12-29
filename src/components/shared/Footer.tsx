@@ -5,10 +5,10 @@ import { ADDRESS } from '@/lib/contact';
 const columns: { heading: string; links: [string, string][] }[] = [
   {
     heading: 'Tullomer',
-    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], ['/resources', 'Data sheet'], ['/where-to-buy', 'Where to buy']],
+    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], ['/downloads/tullomer-tds-1.8.pdf', 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
   },
   { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], ['https://z-cad.com', 'Web app'], ['https://z-cad.com/docs', 'Printer profiles']] },
-  { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact', 'Become a reseller']] },
+  { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact?topic=reseller', 'Become a reseller']] },
 ];
 
 const social = [
@@ -43,9 +43,15 @@ export default function Footer() {
             <ul className="mt-4 space-y-2">
               {links.map(([to, label]) => (
                 <li key={label}>
-                  <Link to={to} className="text-fg no-underline hover:text-link-hover">
-                    {label}
-                  </Link>
+                  {to.startsWith('/downloads/') ? (
+                    <a href={to} download className="text-fg no-underline hover:text-link-hover">
+                      {label}
+                    </a>
+                  ) : (
+                    <Link to={to} className="text-fg no-underline hover:text-link-hover">
+                      {label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

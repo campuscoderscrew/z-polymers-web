@@ -5,7 +5,7 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 ## What the site is
 
 - Static pages built with React, TypeScript, Tailwind CSS and Vite. There is no WordPress, PHP, database, login or plug-in.
-- `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that sends unknown addresses to `index.html`.
+- `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that sends unknown addresses to `index.html`. Two things do **not** travel inside that folder: the preview password (`middleware.ts`) and the security headers (`vercel.json`). Both run only on Vercel, so a build served from anywhere else has no password and no security headers. Deploy to Vercel until launch — see "Private test site (Vercel only)" below.
 - The site loads video thumbnails and videos from YouTube. Everything else, fonts included, comes from the site itself.
 
 ## Keep it up to date
@@ -30,6 +30,14 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 
 Links, lists and images inside a post are not supported yet.
 
+## Titles and link previews
+
+Apps that show a preview of a shared link read only the page's HTML file. The build writes one per page, with the title and description from the `<Seo>` tag in that page's file under `src/pages/`, or from the block at the top of a news post.
+
+- Write the title and description as plain text in quotes. A page without them fails `npm test`.
+- Every preview uses the picture `public/og-image.png`. It appears once the site is live at z-polymers.com, because previews can't pass the password.
+- Unknown addresses get `404.html`. The two old addresses, `/news` and `/product-info`, redirect in `vercel.json`.
+
 ## Change a spec number
 
 Every number lives in `src/data/tullomer.json`. Change it there and every page updates.
@@ -48,6 +56,9 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 | Applications and photos | `src/components/pages/ApplicationCards.tsx` |
 | Resellers | `src/components/pages/ResellerList.tsx` |
 | Contact email and street address | `src/lib/contact.ts` |
+| Home's featured applications | `src/components/pages/ApplicationCards.tsx` (`featured: true`) |
+| Company origin and partners | `src/components/shared/OriginStory.tsx` |
+| Sample offer | `src/components/pages/SampleOffer.tsx` |
 | Notice bar | `src/components/shared/NoticeBar.tsx` |
 
 ## Replace a PDF
@@ -55,15 +66,30 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 1. Put the new file in `public/downloads/` and change its row in `src/components/material/DownloadsList.tsx`.
 2. Run `npm run check:pdfs`. It compares the numbers in the PDF with the site, and stops if the PDF is marked confidential.
 
+## Contact form
+
+Without a form service, the form opens a ready-to-send message in the visitor's email app. To send from the page instead:
+
+1. Choose a form service that accepts a JSON `POST` and answers with JSON, and set it to deliver to the contact inbox.
+2. On the host, add the environment variable `VITE_CONTACT_ENDPOINT` with the form's address, then redeploy. The address is visible to anyone who opens the site, so never put a password or secret key in it.
+3. In `vercel.json`, add `connect-src 'self' https://the-service's-domain;` to the Content-Security-Policy. Without it, the browser blocks the message and visitors see "Your message didn't send".
+4. Send yourself a test message and check that it reaches the inbox.
+
+A link can choose the reason for the visitor: `/contact?topic=reseller` opens the form on "Become a reseller". The topics are listed in `src/lib/contact.ts`.
+
+If the service is down, the form keeps the visitor's answers and offers the email instead.
+
 ## Publish a change
 
 1. Run `npm run lint`, `npm run check`, `npm test`, `npm run build` and `npm run test:e2e`. All must pass. GitHub runs the same checks on every push, and every Monday to catch new security problems in the packages.
 2. Open a pull request. The host adds a preview link.
 3. Merge to `main`. The host builds and publishes the site.
 
-## Private test site
+## Private test site (Vercel only)
 
-`middleware.ts` puts a password on every page and file. It works on Vercel only, so do not share a Netlify preview.
+`middleware.ts` puts a password on every page and file, but it is a Vercel middleware and runs **only on Vercel**. The security headers in `vercel.json` (the Content-Security-Policy and the rest) are Vercel-only too. So deploy the site to Vercel, and nowhere else, until launch.
+
+Why this matters: a build served from any other host (GitHub Pages, S3, a plain file server, or even a local `npm run preview`) has **no password and no security headers**, which would put the whole work-in-progress site online, public and unprotected. This repo deliberately ships no `netlify.toml` or other host config, so Vercel is the only wired-up target. If the team ever moves to a different host — leadership asked us to consider one — that host must first be given its own password gate **and** the same security headers. Copying `vercel.json` alone is not enough, because the password lives in `middleware.ts`, not in the headers.
 
 1. Import the repository into a Vercel account that Z-Polymers owns.
 2. Add an environment variable `SITE_PASSWORD` for Preview and Production, then deploy.
@@ -88,12 +114,17 @@ Handover date: to be agreed with Z-Polymers. If the site isn't ready by then, th
 Waiting on Z-Polymers:
 
 - [ ] Updated printing guide PDF. The June 2025 edition gives a 230 °C heat deflection temperature, so its row in `DownloadsList.tsx` says "Coming soon".
-- [ ] Lund University outgassing article PDF, with permission to host it.
-- [ ] Handout on the two types of Tullomer printing.
+- [ ] Handout on the two types of Tullomer printing. Received Dec 23. It names a partner's demo and a personal email address, so ask for a clean copy before hosting it.
+- [ ] Chemical resistance PDF without the "Confidential" footer.
+- [ ] Confirm "1/6 the weight of steel". The data sheet's density works out to about 18%.
+- [ ] Minimum nozzle and bed temperatures for pure Tullomer. The product guide and data sheet differ.
+- [ ] Confirm which application photos show pure Tullomer: the wing section, and one gear on its own.
+- [ ] Original photos for the seven application cards without one, and a team or lab photo.
+- [ ] Which data sheet to publish: Rev 1.8, or the one-page version.
 - [ ] Test data for the 100 GHz claim. It is not shown on the site.
 - [ ] Permission to repost the ASME and Textile Technology Source articles. Both are kept out of the repository and the site. Once approved, put each file in `src/content/news/`.
 - [ ] Test behind "6 times stronger than steel" (fiber page).
-- [ ] Decide whether the contact form's email-app handoff is enough, or whether to pay for a form service.
+- [ ] Choose a form service, or keep the email-app handoff. See "Contact form" above.
 
 On launch day, after written approval:
 
