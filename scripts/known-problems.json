@@ -14,6 +14,7 @@
     "unconfirmed | src/components/home/HomeHero.tsx | filament.weightVsSteel",
     "unconfirmed | src/components/shared/SpecRail.tsx | filament.weightVsSteel"
   ],
+  "files": [],
   "pdfs": [
     "marked | tullomer-chemical-resistance-v1.pdf | Confidential",
     "mismatch | tullomer-tds-1.8.pdf | lowest bed temperature: 120 in the PDF, 110 on the site",

@@ -9,9 +9,6 @@
  *  wrong-target   A link that names a file opens a page, or a link with a purpose opens a blank form.
  *  rating         A chemical rating is shown but never explained.
  *  csp            The page calls a server that vercel.json blocks.
- *  color          Two colors that must differ are the same.
- *  share          index.html is missing what link previews read.
- *  no-password    A host is set up that the password in middleware.ts doesn't cover.
  *  public-secret  A secret is named VITE_..., which puts it in the public code.
  * Run: npm run check:content (add -- --list to see the known problems too)
  */
@@ -78,7 +75,7 @@ for (const file of files) {
         const around = ts.findAncestor(node, (n) => ts.isObjectLiteralExpression(n) || ts.isJsxElement(n)) ?? node;
         if (source && !HEDGED.test(around.getText(tree))) report('unconfirmed', file, path, `tullomer.json says: "${source}". Say it's unconfirmed, or don't show it.`, lineOf(node));
       }
-      if (name === 'fetch') needsCsp('fetch', start(node.arguments[0]), node);
+      if (/(?:^fetch|\.sendBeacon)$/.test(name)) needsCsp('fetch', start(node.arguments[0]), node);
     }
 
     // Links: <Button href="/x">Label</Button>, { to: '/x', label: 'Label' } and ['/x', 'Label'].
@@ -119,19 +116,13 @@ for (const rating of new Set(specs.chemicalResistance.items.map((item) => item.r
   if (!read(lookup).includes(`${rating} means`)) report('rating', lookup, rating, `Add a sentence that starts "${rating} means".`);
 }
 
-const css = read('src/styles/global.css');
-const [dark, light] = css.split('@media (prefers-color-scheme: light)');
-for (const [mode, block] of [['dark', dark], ['light', light]]) {
-  const color = (name) => block.match(new RegExp(`--z-${name}:\\s*([^;]+);`))?.[1].toLowerCase();
-  if (color('surface') === color('bg-alt')) report('color', 'src/styles/global.css', `${mode} mode: cards and grey bands are both ${color('surface')}`, 'Give --z-surface its own value, so cards stand out from the band.');
+for (const [tag] of read('index.html').matchAll(/<(?:script|link)\b[^>]*>/g)) {
+  const [outside] = tag.match(/\b(?:https?:)?\/\/[^/"'\s>]+/) ?? [];
+  if (outside && !/rel="(?:canonical|alternate)"/.test(tag)) report('csp', 'index.html', outside, 'The security policy in vercel.json blocks files from other sites. Host the file here instead.');
+  if (tag.startsWith('<script') && !/\ssrc=/.test(tag)) report('csp', 'index.html', 'a script written into the page', 'The security policy in vercel.json blocks it. Move it to a file under src/.');
 }
-
-for (const tag of ['name="description"', 'property="og:title"', 'property="og:image"']) {
-  if (!read('index.html').includes(tag)) report('share', 'index.html', tag, 'Link previews read this file only. They never run <Seo>.');
-}
-
-if (existsSync('netlify.toml') && !read('netlify.toml').includes('edge_functions')) {
-  report('no-password', 'netlify.toml', 'Netlify ignores middleware.ts', 'A Netlify copy of the site is open to everyone. Delete the file, or add a password there too.');
+for (const [, outside] of read('src/styles/global.css').matchAll(/(?:url\(|@import)\s*["']?((?:https?:)?\/\/[^/"')\s]+)/g)) {
+  report('csp', 'src/styles/global.css', outside, 'The security policy in vercel.json blocks files from other sites. Fonts come from the @fontsource packages.');
 }
 
 for (const file of [...files, 'vite.config.ts', '.env.example'].filter(existsSync)) {

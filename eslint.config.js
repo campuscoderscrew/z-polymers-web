@@ -28,6 +28,8 @@ const learnedTheHardWay = [
 
 export default defineConfig([
   globalIgnores(['dist', 'test-results', 'playwright-report']),
+  // No "eslint-disable" comments. An old problem goes in eslint-suppressions.json, where a reviewer sees it.
+  { linterOptions: { noInlineConfig: true } },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -38,6 +40,18 @@ export default defineConfig([
       'no-restricted-syntax': ['error', ...learnedTheHardWay],
       // Areas that scroll need keyboard focus, and this rule can't tell which ones scroll.
       'jsx-a11y/no-noninteractive-tabindex': 'off',
+    },
+  },
+  {
+    files: ['tests/**', 'e2e/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "CallExpression[callee.property.name=/^(?:skip|only|todo|fixme)$/]",
+          message: 'A switched-off test looks like a passing one. Fix the test, or delete it and say why.',
+        },
+      ],
     },
   },
   { files: ['scripts/**'], languageOptions: { globals: globals.node } },

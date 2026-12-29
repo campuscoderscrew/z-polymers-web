@@ -58,11 +58,14 @@ test('links with the same words open the same place', () => {
 
 test('links open what they name', () => {
   const pages = pageFiles(process.cwd()).map(({ page }) => page.path);
+  const ids = new Set([...drawn.values()].flatMap((html) => [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)));
   for (const { part, words, to } of links()) {
+    assert.ok(!to.startsWith('http:'), `"${words}" in ${part} opens ${to}. Use https.`);
     if (!to.startsWith('/')) continue;
-    const { pathname, searchParams } = new URL(to, 'https://z-polymers.com');
+    const { pathname, searchParams, hash } = new URL(to, 'https://z-polymers.com');
     const where = `"${words}" in ${part} opens ${to}`;
     assert.ok(pages.includes(pathname) || existsSync(`public${pathname}`), `${where}, which does not exist`);
+    if (hash) assert.ok(ids.has(hash.slice(1)), `${where}, but no page has a part with id="${hash.slice(1)}"`);
     // A news post may talk about a data sheet without being one.
     if (NAMES_A_FILE.test(words) && !pathname.startsWith('/news/')) assert.match(pathname, /^\/downloads\//, `${where}, not a file`);
     if (pathname !== '/contact') continue;

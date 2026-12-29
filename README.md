@@ -108,7 +108,7 @@ Important: Do not push directly to main. Always create a separate branch and sub
 | Command | What it catches |
 | --- | --- |
 | `npm run lint` | Code mistakes and accessibility problems in one file, such as a form that sends nothing |
-| `npm run check` | Type errors, brand rules, and pages that disagree with each other or with `src/data/tullomer.json` |
+| `npm run check` | Type errors, brand rules, pages that disagree with each other or with `src/data/tullomer.json`, and files that shouldn't be here |
 | `npm run check:pdfs` | PDFs that disagree with the site (needs `pdftotext`) |
 | `npm run check:launch` | Everything still open before launch |
 
