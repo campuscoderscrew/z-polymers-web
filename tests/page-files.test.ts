@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import { pageFiles, pageHtml, readSeo } from '../scripts/page-files.ts';
+import { SITE, seoTags } from '../src/lib/seo.ts';
+
+const files = pageFiles(process.cwd());
+const template = readFileSync('index.html', 'utf8');
+const router = readFileSync('src/router.tsx', 'utf8');
+const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+
+test('every address in the router has its own HTML file, or a redirect on the host', () => {
+  const addresses = [...router.matchAll(/path: '([^']+)'/g)].map(([, path]) => path);
+  assert.ok(addresses.length > 9);
+  const redirects = vercel.redirects.map(({ source }: { source: string }) => source);
+  const written = files.map(({ page }) => page.path);
+  for (const address of addresses.filter((a) => a !== '*' && !a.includes(':'))) {
+    assert.ok(
+      written.includes(address) || redirects.includes(address),
+      `${address} has no HTML file, so a shared link shows no title or picture. Give its page <Seo title="..." description="..." path="${address}" /> with plain text in quotes.`,
+    );
+  }
+  assert.ok(files.some(({ file }) => file === '404.html'));
+});
+
+test('every page describes itself in its own words, with a picture that exists', () => {
+  const seen = new Map<string, string>();
+  for (const { file, page } of files) {
+    const html = pageHtml(template, page);
+    const { title } = seoTags(page);
+    for (const words of [title, page.description]) {
+      assert.equal(seen.get(words), undefined, `${file} and ${seen.get(words)} both say "${words}"`);
+      seen.set(words, file);
+    }
+    for (const tag of ['<title>', 'name="description"', 'property="og:title"', 'property="og:description"', 'property="og:image"']) {
+      assert.equal(html.split(tag).length, 2, `${file} needs exactly one ${tag}`);
+    }
+    const image = html.match(/property="og:image" content="([^"]+)"/)![1];
+    assert.ok(existsSync(`public${image.replace(SITE, '')}`), `${file}: ${image} does not exist`);
+  }
+});
+
+test('titles with quotes, tags or dollar signs stay plain text', () => {
+  const html = pageHtml(template, { title: `"R&D" <script>alert(1)</script> $& $'`, description: `A "quoted" line` });
+  assert.ok(html.includes('<title>&quot;R&amp;D&quot; &lt;script&gt;alert(1)&lt;/script&gt; $&amp; $\' | Z-Polymers</title>'));
+  assert.ok(html.includes('content="A &quot;quoted&quot; line"'));
+  assert.equal(html.split('</head>').length, 2);
+});
+
+test('a page whose words are only known later is not guessed at', () => {
+  assert.equal(readSeo('<Seo title={post.title} description={post.summary} />'), undefined);
+});

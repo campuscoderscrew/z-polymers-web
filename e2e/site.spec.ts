@@ -168,3 +168,52 @@ test('the whole phone menu can be reached in landscape', async ({ page }) => {
   await expect(page.locator('#mobile-menu').getByRole('link', { name: 'Where to buy' })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test('a link fills in why the visitor came, also when the form is already open', async ({ page }) => {
+  await page.goto('/material/fiber');
+  await page.getByRole('link', { name: 'Request fiber information' }).click();
+  const choice = page.getByLabel("I'd like to");
+  await expect(choice).toHaveValue('Ask about Tullomer fiber');
+  await page.getByLabel(/^Name/).fill('Ana');
+  await page.locator('footer').getByRole('link', { name: 'Become a reseller' }).click();
+  await expect(choice).toHaveValue('Become a reseller');
+  await expect(page.getByLabel(/^Name/)).toHaveValue('Ana');
+  await page.goto('/contact?topic=__proto__');
+  await expect(choice).toHaveValue('Request an application review');
+});
+
+test('the Z-CAD demo can be paused with the keyboard', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const video = page.locator('video');
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(video).toHaveJSProperty('paused', false);
+  await video.focus();
+  await page.keyboard.press('Space');
+  await expect(video).toHaveJSProperty('paused', true);
+});
+
+test('cards never have the color of the band behind them', async ({ page }) => {
+  for (const path of ['/', '/material', '/applications', '/contact', '/where-to-buy', '/resources', '/about', '/z-cad']) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toBeVisible();
+    const same = await page.evaluate(() =>
+      [...document.querySelectorAll('.bg-surface')]
+        .filter((card) => getComputedStyle(card).backgroundColor === getComputedStyle(card.closest('main > section')!).backgroundColor)
+        .map((card) => card.textContent?.slice(0, 40)),
+    );
+    expect.soft(same, path).toEqual([]);
+  }
+});
+
+test('link previews get the right words without running the site', async ({ page, request }) => {
+  const html = await (await request.get('/material/fiber')).text();
+  expect(html).toContain('<title>Tullomer fiber | Z-Polymers</title>');
+  expect(html).toContain('property="og:url" content="https://z-polymers.com/material/fiber"');
+  await page.goto('/material/fiber');
+  await expect(page.locator('h1')).toBeVisible();
+  await page.locator('footer').getByRole('link', { name: 'About', exact: true }).click();
+  await expect(page).toHaveTitle('About | Z-Polymers');
+  await expect(page.locator('meta[name=description]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'About | Z-Polymers');
+});

@@ -58,7 +58,8 @@
 
   --z-bg: #171717;
   --z-bg-alt: #0e0e0e;
-  --z-surface: #212121;
+  --z-surface: #212121; /* cards */
+  --z-surface-on-plain: #212121; /* cards on a plain band */
   --z-field: #1b1b1b;
   --z-fg-strong: #ffffff;
   --z-fg: #b9bfc5;
@@ -79,7 +80,8 @@
   :root {
     --z-bg: #ffffff;
     --z-bg-alt: #f4f4f5;
-    --z-surface: #f4f4f5;
+    --z-surface: #ffffff;
+    --z-surface-on-plain: #f4f4f5;
     --z-field: #ffffff;
     --z-fg-strong: #171717;
     --z-fg: #3f454b;
@@ -122,6 +124,12 @@
 /*    the semantic tokens locally. Type classes then just work inside. */
 /* ------------------------------------------------------------------ */
 @layer base {
+  /* Cards must stand out from their band. In light mode that means white cards on grey, and grey cards on white. */
+  .band-plain {
+    background-color: var(--z-bg);
+    --z-surface: var(--z-surface-on-plain);
+  }
+
   .band-steel {
     background-color: var(--color-steel);
     --z-fg-strong: #ffffff;

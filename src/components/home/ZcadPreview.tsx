@@ -13,6 +13,7 @@ export default function ZcadPreview() {
           autoPlay={!reducedMotion()}
           muted
           loop
+          controls
           playsInline
           className="size-full object-cover"
           aria-label="Z-CAD demo: a bracket model loads and Tullomer reinforcement layers are generated inside it"

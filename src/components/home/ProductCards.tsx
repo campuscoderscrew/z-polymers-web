@@ -27,7 +27,7 @@ export default function ProductCards() {
         {products.map(({ to, title, text, cta, image }) => (
           <article
             key={to}
-            className="group relative flex flex-col overflow-hidden rounded-card border border-border bg-bg transition-colors hover:border-accent"
+            className="group relative flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors hover:border-accent"
           >
             <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
             <div className="flex flex-1 flex-col gap-3 p-7">

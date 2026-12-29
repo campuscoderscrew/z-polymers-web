@@ -7,7 +7,7 @@ const paths: { icon: LucideIcon; title: string; text: string; meta: string; cta:
     title: 'Reinforce a part in Z-CAD',
     text: 'Drop in your model and Z-CAD adds optimized Tullomer reinforcement, ready to print as a 3MF. Free with a Z-CAD account.',
     meta: 'Free · Runs in your browser',
-    cta: 'Open Z-CAD',
+    cta: 'See how Z-CAD works',
     to: '/z-cad',
   },
   {
@@ -24,7 +24,7 @@ const paths: { icon: LucideIcon; title: string; text: string; meta: string; cta:
     text: 'For vacuum, space, RF and high-strength parts. Our team reviews the fit, then prints samples or sends filament for your own testing.',
     meta: 'Industrial · Engineering support',
     cta: 'Start a review',
-    to: '/contact',
+    to: '/contact?topic=review',
   },
 ];
 

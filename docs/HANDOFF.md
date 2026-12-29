@@ -30,6 +30,14 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 
 Links, lists and images inside a post are not supported yet.
 
+## Titles and link previews
+
+Apps that show a preview of a shared link read only the page's HTML file. The build writes one per page, with the title and description from the `<Seo>` tag in that page's file under `src/pages/`, or from the block at the top of a news post.
+
+- Write the title and description as plain text in quotes. A page without them fails `npm test`.
+- Every preview uses the picture `public/og-image.png`. It appears once the site is live at z-polymers.com, because previews can't pass the password.
+- Unknown addresses get `404.html`. The two old addresses, `/news` and `/product-info`, redirect in `vercel.json`.
+
 ## Change a spec number
 
 Every number lives in `src/data/tullomer.json`. Change it there and every page updates.
@@ -61,6 +69,8 @@ Without a form service, the form opens a ready-to-send message in the visitor's 
 2. On the host, add the environment variable `VITE_CONTACT_ENDPOINT` with the form's address, then redeploy. The address is visible to anyone who opens the site, so never put a password or secret key in it.
 3. In `vercel.json`, add `connect-src 'self' https://the-service's-domain;` to the Content-Security-Policy. Without it, the browser blocks the message and visitors see "Your message didn't send".
 4. Send yourself a test message and check that it reaches the inbox.
+
+A link can choose the reason for the visitor: `/contact?topic=reseller` opens the form on "Become a reseller". The topics are listed in `src/lib/contact.ts`.
 
 If the service is down, the form keeps the visitor's answers and offers the email instead.
 
