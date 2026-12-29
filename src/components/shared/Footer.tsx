@@ -1,11 +1,12 @@
 import { Link } from 'react-router';
 import Logo from '@/components/Logo';
 import { ADDRESS } from '@/lib/contact';
+import { DATA_SHEET } from '@/lib/downloads';
 
 const columns: { heading: string; links: [string, string][] }[] = [
   {
     heading: 'Tullomer',
-    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], ['/downloads/tullomer-tds-1.8.pdf', 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
+    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], [DATA_SHEET, 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
   },
   { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], ['https://z-cad.com', 'Web app'], ['https://z-cad.com/docs', 'Printer profiles']] },
   { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact?topic=reseller', 'Become a reseller']] },
@@ -59,7 +60,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-fg-muted md:flex-row md:justify-between">
-        <p>© 2026 Z-Polymers</p>
+        <p>© {new Date().getFullYear()} Z-Polymers</p>
         <p>{ADDRESS.street}, {ADDRESS.city}</p>
       </div>
     </>

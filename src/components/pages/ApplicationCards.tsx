@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
-import { ArrowRight, Box } from 'lucide-react';
+import { Box } from 'lucide-react';
+import CardLink from '@/components/shared/CardLink';
 import { cx } from '@/lib/cx';
 import { spec } from '@/lib/specs';
 
@@ -163,17 +163,7 @@ export default function ApplicationCards({ featured = false }: { featured?: bool
             <p className="type-body">
               If your application isn't listed, we'll review whether Tullomer fits and help you get a first part printed.
             </p>
-            <Link
-              to="/contact?topic=review"
-              className="inline-flex items-center gap-2 font-display font-semibold text-accent no-underline after:absolute after:inset-0 after:rounded-card hover:text-link-hover"
-            >
-              Request an application review
-              <ArrowRight
-                className="size-4 motion-safe:transition-transform group-hover:translate-x-1"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Link>
+            <CardLink to="/contact?topic=review">Request an application review</CardLink>
           </article>
         )}
       </div>

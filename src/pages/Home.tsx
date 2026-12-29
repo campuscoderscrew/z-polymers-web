@@ -78,16 +78,7 @@ export default function Home() {
           </Button>
         </div>
       </Band>
-      <Band
-        tone="alt"
-        heading={{
-          label: 'See it tested',
-          title: "Don't take our word for it",
-          intro: 'Pull tests, adhesion demos and independent reviews.',
-        }}
-      >
-        <VideoSection />
-      </Band>
+      <VideoSection tone="alt" />
       <Band heading={{ label: 'Downloads', title: 'Data sheets and guides' }}>
         <DownloadsList />
       </Band>

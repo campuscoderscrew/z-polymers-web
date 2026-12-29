@@ -5,7 +5,7 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 ## What the site is
 
 - Static pages built with React, TypeScript, Tailwind CSS and Vite. There is no WordPress, PHP, database, login or plug-in.
-- `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that sends unknown addresses to `index.html`. Two things do **not** travel inside that folder: the preview password (`middleware.ts`) and the security headers (`vercel.json`). Both run only on Vercel, so a build served from anywhere else has no password and no security headers. Deploy to Vercel until launch — see "Private test site (Vercel only)" below.
+- `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that opens `/material` from `material.html` (Vercel does, through `cleanUrls`) and sends unknown addresses to `404.html`. Two things do **not** travel inside that folder: the preview password (`middleware.ts`) and the security headers (`vercel.json`). Both run only on Vercel, so a build served from anywhere else has no password and no security headers. Deploy to Vercel until launch — see "Private test site (Vercel only)" below.
 - The site loads video thumbnails and videos from YouTube. Everything else, fonts included, comes from the site itself.
 
 ## Keep it up to date
@@ -28,7 +28,7 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 
 3. Add the file only when the post is ready and you have permission to publish it. Everything in that folder is public.
 
-Links, lists and images inside a post are not supported yet.
+Links, lists, bold text and images inside a post are not supported yet. `npm run check` stops a post that uses them.
 
 ## Titles and link previews
 
@@ -52,6 +52,8 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 | What | File |
 | --- | --- |
 | Downloads | `src/components/material/DownloadsList.tsx` (put files in `public/downloads/`) |
+| Main data sheet | `src/lib/downloads.ts` (also used by Home and the footer) |
+| Pictures | `public/images/`, under 500 KB and without camera details. `npm run check` tells you |
 | Videos | `src/components/material/VideoSection.tsx` (the YouTube ID is the part after `v=`) |
 | Applications and photos | `src/components/pages/ApplicationCards.tsx` |
 | Resellers | `src/components/pages/ResellerList.tsx` |
@@ -63,7 +65,7 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 
 ## Replace a PDF
 
-1. Put the new file in `public/downloads/` and change its row in `src/components/material/DownloadsList.tsx`.
+1. Put the new file in `public/downloads/` and change its row in `src/components/material/DownloadsList.tsx`. For the main data sheet, change the address in `src/lib/downloads.ts` too.
 2. Run `npm run check:pdfs`. It compares the numbers in the PDF with the site, and stops if the PDF is marked confidential.
 
 ## Contact form
@@ -72,7 +74,7 @@ Without a form service, the form opens a ready-to-send message in the visitor's 
 
 1. Choose a form service that accepts a JSON `POST` and answers with JSON containing `"success": true` or `"ok": true`. Set it to deliver to the contact inbox.
 2. On the host, add the environment variable `VITE_CONTACT_ENDPOINT` with the form's address, then redeploy. The address is visible to anyone who opens the site, so never put a password or secret key in it.
-3. In `vercel.json`, add `connect-src 'self' https://the-service's-domain;` to the Content-Security-Policy. Without it, the browser blocks the message and visitors see "Your message didn't send".
+3. In `vercel.json`, add `connect-src 'self' https://the-service's-domain;` to the Content-Security-Policy. Without it, the browser would block every message, so the build stops and names the line to add.
 4. Send yourself a test message. Check that it reaches the inbox and that the page says "Message sent". If it arrives but the page says it didn't send, the service confirms in other words: adjust `sendContact()` in `src/lib/contact.ts`.
 
 A link can choose the reason for the visitor: `/contact?topic=reseller` opens the form on "Become a reseller". The topics are listed in `src/lib/contact.ts`.
@@ -89,7 +91,7 @@ If the service is down or doesn't clearly confirm, the form keeps the visitor's 
 
 `middleware.ts` puts a password on every page and file, but it is a Vercel middleware and runs **only on Vercel**. The security headers in `vercel.json` (the Content-Security-Policy and the rest) are Vercel-only too. So deploy the site to Vercel, and nowhere else, until launch.
 
-Why this matters: a build served from any other host (GitHub Pages, S3, a plain file server, or even a local `npm run preview`) has **no password and no security headers**, which would put the whole work-in-progress site online, public and unprotected. This repo deliberately ships no `netlify.toml` or other host config, so Vercel is the only wired-up target. If the team ever moves to a different host — leadership asked us to consider one — that host must first be given its own password gate **and** the same security headers. Copying `vercel.json` alone is not enough, because the password lives in `middleware.ts`, not in the headers.
+Why this matters: a build served from any other host (GitHub Pages, S3 or a plain file server) has **no password and no security headers**, which would put the whole work-in-progress site online, public and unprotected. This repo deliberately ships no `netlify.toml` or other host config, so Vercel is the only wired-up target. If the team ever moves to a different host — leadership asked us to consider one — that host must first be given its own password gate **and** the same security headers. Copying `vercel.json` alone is not enough, because the password lives in `middleware.ts`, not in the headers.
 
 1. Import the repository into a Vercel account that Z-Polymers owns.
 2. Add an environment variable `SITE_PASSWORD` for Preview and Production, then deploy.

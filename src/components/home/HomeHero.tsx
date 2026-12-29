@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Button from '@/components/shared/Button';
 import ZcadPreview from '@/components/home/ZcadPreview';
+import { DATA_SHEET } from '@/lib/downloads';
 import { spec } from '@/lib/specs';
 
 const chips = ['Dual-nozzle or tool changer', `${spec('filament.printerRequirements.nozzleTemp')} nozzle`, 'No dry box needed'];
@@ -27,7 +28,7 @@ export default function HomeHero() {
           <Button href="https://z-cad.com">
             Reinforce a part, free <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
           </Button>
-          <Button variant="outline" href="/downloads/tullomer-tds-1.8.pdf" className="max-sm:hidden">
+          <Button variant="outline" href={DATA_SHEET} className="max-sm:hidden">
             Data sheet (PDF)
           </Button>
         </div>

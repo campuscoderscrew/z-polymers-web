@@ -1,16 +1,14 @@
-import { useEffect, useRef, useState, type FocusEvent, type MouseEvent } from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { useEffect, useRef, useState, type FocusEvent } from 'react';
+import { NavLink } from 'react-router';
 import { Menu, X } from 'lucide-react';
 import { mainNav, whereToBuy } from '@/components/nav';
 import { cx } from '@/lib/cx';
 import Button from './Button';
 
+/** Header gives this a new key on every page, so the menu starts closed there. */
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const { pathname } = useLocation();
-
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -23,8 +21,8 @@ export default function MobileMenu() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // Close on any link tap, including the current page (no route change then).
-  const closeOnLink = (e: MouseEvent) => (e.target as Element).closest('a') && setOpen(false);
+  // A link to the current page doesn't change the page, so every link closes the menu itself.
+  const close = () => setOpen(false);
   // Close when focus leaves the menu (Tab past the panel, click elsewhere), so nothing focused hides under it.
   const closeOnFocusOut = (e: FocusEvent<HTMLElement>) =>
     !e.currentTarget.contains(e.relatedTarget as Node | null) && setOpen(false);
@@ -43,13 +41,14 @@ export default function MobileMenu() {
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
       <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%-2.5rem)] overflow-y-auto overscroll-contain border-b border-border bg-bg">
-        <div className="container-site flex flex-col gap-4 py-4" onClick={closeOnLink}>
+        <div className="container-site flex flex-col gap-4 py-4">
           <ul>
             {mainNav.map(({ to, label }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   end
+                  onClick={close}
                   className={({ isActive }) =>
                     cx(
                       'flex min-h-12 items-center font-display font-semibold no-underline',
@@ -62,7 +61,7 @@ export default function MobileMenu() {
               </li>
             ))}
           </ul>
-          <Button variant="cream" href={whereToBuy.to} className="w-full">
+          <Button variant="cream" href={whereToBuy.to} className="w-full" onClick={close}>
             {whereToBuy.label}
           </Button>
         </div>

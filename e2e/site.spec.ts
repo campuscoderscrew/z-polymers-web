@@ -157,6 +157,14 @@ test('the phone menu opens, closes and navigates', async ({ page }) => {
   await page.locator('#mobile-menu').getByRole('link', { name: 'Contact' }).click();
   await expect(page).toHaveURL('/contact');
   await expect(page.locator('#mobile-menu')).toBeHidden();
+  // A link to the page you're on, and the browser's Back button, close it too.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.locator('#mobile-menu').getByRole('link', { name: 'Contact' }).click();
+  await expect(page.locator('#mobile-menu')).toBeHidden();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.goBack();
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('#mobile-menu')).toBeHidden();
 });
 
 test('the whole phone menu can be reached in landscape', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import Logo from '@/components/Logo';
 import { whereToBuy } from '@/components/nav';
 import Navbar from './Navbar';
@@ -6,6 +6,7 @@ import MobileMenu from './MobileMenu';
 import Button from './Button';
 
 export default function Header() {
+  const { pathname } = useLocation();
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg">
       <div className="container-site flex min-h-16 items-center justify-between gap-6 py-2">
@@ -19,7 +20,7 @@ export default function Header() {
           </Button>
         </div>
         <div className="min-[1000px]:hidden">
-          <MobileMenu />
+          <MobileMenu key={pathname} />
         </div>
       </div>
     </header>

@@ -7,7 +7,14 @@ import { readFileSync } from 'node:fs';
 
 export function finish(name, problems) {
   const known = JSON.parse(readFileSync('scripts/known-problems.json', 'utf8'))[name];
-  const found = new Map(problems.map((p) => [`${p.rule} | ${p.file} | ${p.what}`, p]));
+  const found = new Map();
+  for (const problem of problems) {
+    const id = `${problem.rule} | ${problem.file} | ${problem.what}`;
+    // A second copy of a known problem is a new problem, so each one gets a number.
+    let copy = 1;
+    while (found.has(copy > 1 ? `${id} (${copy})` : id)) copy += 1;
+    found.set(copy > 1 ? `${id} (${copy})` : id, problem);
+  }
   const fresh = [...found].filter(([id]) => !known.includes(id));
   const fixed = known.filter((id) => !found.has(id));
 
