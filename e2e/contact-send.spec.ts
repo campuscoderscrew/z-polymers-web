@@ -25,10 +25,18 @@ test('a message is sent from the page and confirmed there', async ({ page }) => 
   expect(body).toMatchObject({ name: 'Ana', email: 'ana@example.com', interest: 'Gears' });
 });
 
-test('a failed message keeps the answers and offers email instead', async ({ page }) => {
-  await page.route('**/test-form-service', (route) => route.fulfill({ status: 500, json: {} }));
-  const form = await fillAndSend(page);
-  await expect(form.getByText("Your message didn't send.")).toBeVisible();
-  await expect(form.getByLabel(/^Name/)).toHaveValue('Ana');
-  await expect(form.locator('pre')).toContainText('Name: Ana');
-});
+const failures = {
+  'the service is down': { status: 500, json: {} },
+  'the service answers 200 but says it failed': { status: 200, json: { success: false } },
+};
+
+for (const [reason, reply] of Object.entries(failures)) {
+  test(`when ${reason}, the form keeps the answers and offers email instead`, async ({ page }) => {
+    await page.route('**/test-form-service', (route) => route.fulfill(reply));
+    const form = await fillAndSend(page);
+    await expect(form.getByText("Your message didn't send.")).toBeVisible();
+    await expect(form.getByText('Message sent.')).toHaveCount(0);
+    await expect(form.getByLabel(/^Name/)).toHaveValue('Ana');
+    await expect(form.locator('pre')).toContainText('Name: Ana');
+  });
+}
