@@ -1,0 +1,8 @@
+#!/bin/sh
+# Quick checks before each commit. Turn on once with: git config core.hooksPath .githooks
+# To skip it in an emergency: git commit --no-verify (GitHub still runs every check).
+set -e
+npm run --silent lint
+npm run --silent lint:brand
+npm run --silent check:content
+if command -v gitleaks >/dev/null; then gitleaks git --staged --redact --no-banner; fi

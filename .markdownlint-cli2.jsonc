@@ -1,0 +1,8 @@
+{
+  // The rules for README.md and docs/. News posts have their own check in src/lib/parsePost.ts.
+  "config": {
+    "MD013": false, // Long lines are fine: the editor wraps them.
+    "MD034": false, // Plain local addresses such as http://localhost:4321 are fine.
+    "MD038": false // The heading mark "## " needs its space.
+  }
+}

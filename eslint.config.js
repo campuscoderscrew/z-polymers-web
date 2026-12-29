@@ -1,0 +1,41 @@
+import js from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+// Rules for mistakes this site has already made. Each selector describes a shape in the code.
+const learnedTheHardWay = [
+  {
+    selector: "AssignmentExpression[left.property.name='href'] > .right:matches(CallExpression[callee.name=/mailto/i], Literal[value=/^mailto:/], TemplateLiteral[quasis.0.value.raw=/^mailto:/])",
+    message: "This opens the visitor's email app and sends nothing. Send the form to a server, then say on the page that it arrived.",
+  },
+  {
+    selector: "JSXOpeningElement[name.name='video']:has(JSXAttribute[name.name='autoPlay']):not(:has(JSXAttribute[name.name='controls']))",
+    message: 'A video that starts by itself needs a way to pause it (WCAG 2.2.2). Add controls.',
+  },
+  {
+    selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+    message: 'This runs whatever HTML it is given. Render text or components instead.',
+  },
+];
+
+export default defineConfig([
+  globalIgnores(['dist', 'test-results', 'playwright-report']),
+  js.configs.recommended,
+  tseslint.configs.recommended,
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    extends: [jsxA11y.flatConfigs.recommended, reactHooks.configs.flat.recommended],
+    languageOptions: { globals: globals.browser },
+    rules: {
+      'no-restricted-syntax': ['error', ...learnedTheHardWay],
+      // Areas that scroll need keyboard focus, and this rule can't tell which ones scroll.
+      'jsx-a11y/no-noninteractive-tabindex': 'off',
+    },
+  },
+  { files: ['scripts/**'], languageOptions: { globals: globals.node } },
+  // This config also holds code that runs in the page.
+  { files: ['scripts/worst-case.config.mjs'], languageOptions: { globals: globals.browser } },
+]);

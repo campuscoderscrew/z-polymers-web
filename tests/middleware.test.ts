@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import middleware from '../middleware.ts';
+import middleware, { config } from '../middleware.ts';
 
 const visit = (password?: string) =>
   middleware(
@@ -31,4 +31,8 @@ test('the preview stays locked when no password is set', () => {
 test('the site opens once it is marked live', () => {
   process.env.SITE_LIVE = 'true';
   assert.equal(visit(), undefined);
+});
+
+test('the password covers every address, not a list of them', () => {
+  assert.equal('matcher' in config, false);
 });

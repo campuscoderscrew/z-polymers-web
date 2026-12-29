@@ -74,6 +74,7 @@ Step-by-step process:
 3. Check Your Work
 
    ```bash
+   npm run lint
    npm run check
    npm test
    npm run build
@@ -101,6 +102,25 @@ Step-by-step process:
    Your changes will be reviewed. If approved, they will be merged into the main branch. If changes are requested, make the edits and resubmit.
 
 Important: Do not push directly to main. Always create a separate branch and submit a pull request.
+
+## Automatic Checks
+
+| Command | What it catches |
+| --- | --- |
+| `npm run lint` | Code mistakes and accessibility problems in one file, such as a form that sends nothing |
+| `npm run check` | Type errors, brand rules, and pages that disagree with each other or with `src/data/tullomer.json` |
+| `npm run check:pdfs` | PDFs that disagree with the site (needs `pdftotext`) |
+| `npm run check:launch` | Everything still open before launch |
+
+GitHub runs these on every push, and also looks for passwords in the history and broken formatting in the docs. On Mondays it checks that links to other sites still work.
+
+Old problems are listed in `scripts/known-problems.json` and `eslint-suppressions.json`. A new problem fails the check. When you fix an old one, the check asks you to take it off the list: delete its line, or run `npx eslint . --prune-suppressions`. Never add a line to get a pull request through without telling the reviewer why.
+
+To run the quick checks before every commit, turn them on once:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Best Practices
 

@@ -18,7 +18,7 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 1. Create `src/content/news/your-post-title.md`. The file name becomes the address: `/news/f/your-post-title`.
 2. Start it with this block, then write paragraphs with a blank line between them. A line starting with `## ` is a heading.
 
-   ```
+   ```text
    ---
    title: Post title
    date: 2027-01-15
@@ -50,9 +50,14 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 | Contact email and street address | `src/lib/contact.ts` |
 | Notice bar | `src/components/shared/NoticeBar.tsx` |
 
+## Replace a PDF
+
+1. Put the new file in `public/downloads/` and change its row in `src/components/material/DownloadsList.tsx`.
+2. Run `npm run check:pdfs`. It compares the numbers in the PDF with the site, and stops if the PDF is marked confidential.
+
 ## Publish a change
 
-1. Run `npm run check`, `npm test`, `npm run build` and `npm run test:e2e`. All must pass. GitHub runs the same checks on every push, and every Monday to catch new security problems in the packages.
+1. Run `npm run lint`, `npm run check`, `npm test`, `npm run build` and `npm run test:e2e`. All must pass. GitHub runs the same checks on every push, and every Monday to catch new security problems in the packages.
 2. Open a pull request. The host adds a preview link.
 3. Merge to `main`. The host builds and publishes the site.
 
@@ -92,6 +97,7 @@ Waiting on Z-Polymers:
 
 On launch day, after written approval:
 
+- [ ] Run `npm run check:launch`. It lists everything above that is still open, and every known problem.
 - [ ] Remove the notice bar.
 - [ ] Set `SITE_LIVE` to `true` for Production and redeploy.
 - [ ] Vik Sharma or Daryl Crockett signs in to GoDaddy and points the website DNS records at the new host. Leave the email (MX) records alone. The domain can stay registered at GoDaddy or move to another registrar later.
