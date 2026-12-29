@@ -3,7 +3,11 @@ import Button from '@/components/shared/Button';
 import ZcadPreview from '@/components/home/ZcadPreview';
 import { spec } from '@/lib/specs';
 
-const chips = ['Dual-nozzle or tool changer', `${spec('filament.printerRequirements.nozzleTemp')} nozzle`, 'No dry box needed'];
+const chips = [
+  `Reinforced parts: dual-nozzle or tool changer, ${spec('filament.printerRequirements.reinforcement.nozzleTemp')} nozzle`,
+  `Pure Tullomer: ${spec('filament.printerRequirements.pure.nozzleTemp')} nozzle`,
+  'No dry box needed',
+];
 const rise = 'block motion-safe:animate-[rise_0.8s_cubic-bezier(.2,.7,.2,1)_both]';
 
 export default function HomeHero() {
@@ -20,7 +24,7 @@ export default function HomeHero() {
           </span>
         </h1>
         <p className="type-lede">
-          Tullomer is a liquid crystal polymer with {spec('filament.tensileStrength')} tensile strength at{' '}
+          Tullomer is a liquid crystal polymer with {spec('filament.tensileStrength')} tensile strength at about{' '}
           {spec('filament.weightVsSteel')} the weight of steel. Print it pure to replace PEEK and ULTEM, or use Z-CAD to reinforce the parts you already make.
         </p>
         <div className="flex flex-wrap gap-3">

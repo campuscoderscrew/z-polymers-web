@@ -12,14 +12,22 @@
     "flexuralModulus": { "value": 20, "unit": "GPa", "method": "ASTM D790" },
     "meltingPoint": { "value": 280, "unit": "°C", "method": "DSC" },
     "heatDeflectionTemp": { "value": 180, "unit": "°C", "method": null },
-    "weightVsSteel": { "value": "1/6", "unit": "", "method": null, "source": "concept v2, unconfirmed by Mike" },
+    "weightVsSteel": { "value": "1/6", "unit": "", "method": null, "note": "Always write \"about\" with it: 1.4 g/cm³ is 18% of steel's 7.85. One sixth is the wording in Z-Polymers' brand guide v2.0." },
     "flammability": { "value": "UL 94 V-0", "unit": "", "method": null, "source": "TDS 1.8 lists this as an expected value" },
     "dielectricConstant": { "value": 3, "unit": "", "method": null },
     "lossTangent": { "value": 0.002, "unit": "", "method": null },
     "outgassing": { "value": "Lowest", "unit": "", "method": "Independent testing, Lund University" },
     "printerRequirements": {
-      "nozzleTemp": { "value": 300, "unit": "°C", "method": null },
-      "bedTemp": { "value": 110, "unit": "°C", "method": null }
+      "_readme": "Two ways to print, two sets of numbers. Product Guide V2, page 3: \"Reinforcement only\" and \"Ideal: consumer printers\". High-temperature printers run hotter.",
+      "reinforcement": {
+        "nozzleTemp": { "value": 300, "unit": "°C", "method": null },
+        "bedTemp": { "value": 110, "unit": "°C", "method": null }
+      },
+      "pure": {
+        "nozzleTemp": { "value": 325, "unit": "°C", "method": null },
+        "nozzleTempHigh": { "value": 350, "unit": "°C", "method": null },
+        "bedTemp": { "value": 120, "unit": "°C", "method": null }
+      }
     }
   },
   "comparison": {

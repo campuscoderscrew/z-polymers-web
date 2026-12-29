@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { spec } from '@/lib/specs';
 
-const nozzle = `${spec('filament.printerRequirements.nozzleTemp')} nozzle`;
+const nozzle = `${spec('filament.printerRequirements.reinforcement.nozzleTemp')} nozzle`;
 const body = 'fill-surface stroke-accent';
 const hole = 'fill-bg-alt stroke-accent';
 const tullomer = 'fill-fg-strong';

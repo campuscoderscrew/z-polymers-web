@@ -2,7 +2,7 @@ import { spec } from '@/lib/specs';
 
 const stats = [
   { value: spec('filament.tensileStrength'), note: 'Tensile strength' },
-  { value: spec('filament.weightVsSteel'), note: 'The weight of steel' },
+  { value: `About ${spec('filament.weightVsSteel')}`, note: 'The weight of steel' },
   { value: spec('filament.flammability'), note: 'Expected rating, halogen-free' },
   { value: `Dk ${spec('filament.dielectricConstant')}`, note: `Loss tangent ${spec('filament.lossTangent')}` },
   { value: spec('filament.heatDeflectionTemp'), note: 'Heat deflection temperature' },
