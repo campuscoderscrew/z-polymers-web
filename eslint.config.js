@@ -12,6 +12,11 @@ const learnedTheHardWay = [
     message: "This opens the visitor's email app and sends nothing. Send the form to a server, then say on the page that it arrived.",
   },
   {
+    // The same thing in two steps: const link = mailtoLink(data); window.location.href = link;
+    selector: "AssignmentExpression[left.object.property.name='location'][left.property.name='href'] > Identifier.right",
+    message: "If this address starts with mailto:, it opens the visitor's email app and sends nothing. Send the form to a server, then say on the page that it arrived.",
+  },
+  {
     selector: "JSXOpeningElement[name.name='video']:has(JSXAttribute[name.name='autoPlay']):not(:has(JSXAttribute[name.name='controls']))",
     message: 'A video that starts by itself needs a way to pause it (WCAG 2.2.2). Add controls.',
   },

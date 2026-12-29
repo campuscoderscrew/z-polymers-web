@@ -25,7 +25,8 @@ export default function SelectiveReinforcement() {
         </p>
         <p className="type-body">
           In initial test bars, about {data.reinforcement.earlyTest.percent}% Tullomer took the base material past{' '}
-          {spec('reinforcement.earlyTest.strength')}, close to pure PEEK, with good strength between layers.
+          {spec('reinforcement.earlyTest.strength')}, close to pure PEEK, with good strength between layers. These are
+          early results, test method pending.
         </p>
         <p className="type-body">
           For lightweight parts, thin Tullomer walls and internal ribs can do the reinforcing, as in a hollow wing section.
