@@ -65,14 +65,14 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 
 Without a form service, the form opens a ready-to-send message in the visitor's email app. To send from the page instead:
 
-1. Choose a form service that accepts a JSON `POST` and answers with JSON, and set it to deliver to the contact inbox.
+1. Choose a form service that accepts a JSON `POST` and answers with JSON containing `"success": true` or `"ok": true`. Set it to deliver to the contact inbox.
 2. On the host, add the environment variable `VITE_CONTACT_ENDPOINT` with the form's address, then redeploy. The address is visible to anyone who opens the site, so never put a password or secret key in it.
 3. In `vercel.json`, add `connect-src 'self' https://the-service's-domain;` to the Content-Security-Policy. Without it, the browser blocks the message and visitors see "Your message didn't send".
-4. Send yourself a test message and check that it reaches the inbox.
+4. Send yourself a test message. Check that it reaches the inbox and that the page says "Message sent". If it arrives but the page says it didn't send, the service confirms in other words: adjust `sendContact()` in `src/lib/contact.ts`.
 
 A link can choose the reason for the visitor: `/contact?topic=reseller` opens the form on "Become a reseller". The topics are listed in `src/lib/contact.ts`.
 
-If the service is down, the form keeps the visitor's answers and offers the email instead.
+If the service is down or doesn't clearly confirm, the form keeps the visitor's answers and offers the email instead.
 
 ## Publish a change
 

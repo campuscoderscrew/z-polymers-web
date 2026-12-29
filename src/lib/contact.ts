@@ -42,8 +42,10 @@ export function mailtoLink(data: FormData): string {
 }
 
 /**
- * Posts the answers to a form service as JSON. True only when the service itself confirms.
- * The JSON check matters: on a single-page site, a mistyped address can answer "200 OK" with the home page.
+ * Posts the answers to a form service as JSON. True only when the service itself confirms:
+ * a 2xx status and a JSON body with "success" or "ok" set to true (some services write it as text).
+ * The status alone isn't enough. Services can answer 200 with { "success": false }, and a mistyped address can
+ * answer 200 with the home page. Anything unclear counts as not sent, so no visitor trusts a lost message.
  */
 export async function sendContact(endpoint: string, data: FormData, post: typeof fetch = fetch): Promise<boolean> {
   const answers = Object.fromEntries(fields.map(([key]) => [key, text(data, key)]));
@@ -54,7 +56,10 @@ export async function sendContact(endpoint: string, data: FormData, post: typeof
       body: JSON.stringify({ subject: subjectLine(data), ...answers, updates: data.has('updates') }),
       signal: AbortSignal.timeout(15_000),
     });
-    return response.ok && (response.headers.get('content-type') ?? '').includes('json');
+    if (!response.ok) return false;
+    const reply: { success?: unknown; ok?: unknown } = await response.json();
+    const verdicts = [reply.success, reply.ok].filter((verdict) => verdict !== undefined).map(String);
+    return verdicts.length > 0 && verdicts.every((verdict) => verdict === 'true');
   } catch {
     return false;
   }

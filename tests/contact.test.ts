@@ -42,7 +42,7 @@ test('the form service gets every answer as JSON', async () => {
   const calls: RequestInit[] = [];
   const ok = await sendContact('https://forms.example/zp', data, (async (_url, init) => {
     calls.push(init!);
-    return new Response('{}', json);
+    return new Response('{"success":true}', json);
   }) as typeof fetch);
   assert.equal(ok, true);
   assert.equal(calls[0].method, 'POST');
@@ -55,6 +55,16 @@ test('the form never claims success unless the service confirms', async () => {
   assert.equal(await sendContact('/x', data, answer('{}', { ...json, status: 500 })), false);
   assert.equal(await sendContact('/x', data, answer('<!doctype html>', { headers: { 'content-type': 'text/html' } })), false);
   assert.equal(await sendContact('/x', data, (async () => { throw new TypeError('offline'); }) as typeof fetch), false);
+});
+
+test('a 200 answer counts as sent only when its body says so', async () => {
+  const send = (body: string) => sendContact('/x', new FormData(), answer(body, json));
+  for (const yes of ['{"success":true}', '{"success":"true"}', '{"ok":true}', '{"ok":true,"next":"/thanks"}']) {
+    assert.equal(await send(yes), true, yes);
+  }
+  const refused = ['{"success":false}', '{"success":"false"}', '{"ok":false}', '{"success":true,"ok":false}'];
+  const unclear = ['{}', '{"error":"Form not found"}', '{"message":"Success"}', '{"success":1}', 'null', '[]', '"ok"', '', '{"ok":tr'];
+  for (const no of [...refused, ...unclear]) assert.equal(await send(no), false, no);
 });
 
 test("a link's topic picks the matching choice, and a wrong one falls back to the first", () => {
