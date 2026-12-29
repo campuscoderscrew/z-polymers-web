@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
+import Band from '@/components/Band';
 
 const videos: { title: string; source: string; youtubeId?: string }[] = [
   { title: 'Unicorn filament? Tullomer from Z-Polymers', source: '3D Printing Nerd', youtubeId: 'ngPksruJKr4' },
@@ -53,12 +54,21 @@ function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
   );
 }
 
-export default function VideoSection() {
+export default function VideoSection({ tone }: { tone?: 'alt' }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      {videos.map((v) => (
-        <VideoCard key={v.title} {...v} />
-      ))}
-    </div>
+    <Band
+      tone={tone}
+      heading={{
+        label: 'See it tested',
+        title: "Don't take our word for it",
+        intro: 'Pull tests, adhesion demos and independent reviews.',
+      }}
+    >
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {videos.map((v) => (
+          <VideoCard key={v.title} {...v} />
+        ))}
+      </div>
+    </Band>
   );
 }

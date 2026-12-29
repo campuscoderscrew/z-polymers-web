@@ -1,12 +1,13 @@
 import { FileText } from 'lucide-react';
 import Button from '@/components/shared/Button';
+import { DATA_SHEET } from '@/lib/downloads';
 
 const downloads: { name: string; type: string; revision: string; href?: string }[] = [
   {
     name: 'Tullomer™ technical data sheet',
     type: 'PDF',
     revision: 'Rev 1.8, June 2025',
-    href: '/downloads/tullomer-tds-1.8.pdf',
+    href: DATA_SHEET,
   },
   {
     name: 'Tullomer™ product guide',

@@ -18,13 +18,7 @@ export default function Resources() {
       <Band tone="alt">
         <ResourcesList />
       </Band>
-      <Band heading={{
-          label: 'See it tested',
-          title: "Don't take our word for it",
-          intro: 'Pull tests, adhesion demos and independent reviews.',
-        }}>
-        <VideoSection />
-      </Band>
+      <VideoSection />
     </>
   );
 }

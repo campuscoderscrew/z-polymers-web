@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import Button from '@/components/shared/Button';
 import { cx } from '@/lib/cx';
@@ -38,6 +38,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState({ text: '', link: '' });
   const sending = status === 'sending';
+  const answer = useRef<HTMLDivElement>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -62,6 +63,8 @@ export default function ContactForm() {
     const sent = await sendContact(endpoint, data);
     if (sent) form.reset();
     setStatus(sent ? 'sent' : 'failed');
+    // The fields were switched off while sending, which drops the keyboard's place on the page.
+    answer.current?.focus();
   };
 
   const requiredField = (f: Field, label: string, input: (props: InputHTMLAttributes<HTMLInputElement>) => ReactNode) => (
@@ -144,7 +147,7 @@ export default function ContactForm() {
           </p>
         </div>
       </fieldset>
-      <div role="status">
+      <div role="status" ref={answer} tabIndex={-1}>
         {status === 'sent' && (
           <p className="rounded-btn border border-border-control p-4 font-semibold text-fg-strong">
             Message sent. Thank you.
