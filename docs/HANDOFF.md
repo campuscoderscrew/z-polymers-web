@@ -5,7 +5,7 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 ## What the site is
 
 - Static pages built with React, TypeScript, Tailwind CSS and Vite. There is no WordPress, PHP, database, login or plug-in.
-- `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that sends unknown addresses to `index.html`.
+- `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that sends unknown addresses to `index.html`. Two things do **not** travel inside that folder: the preview password (`middleware.ts`) and the security headers (`vercel.json`). Both run only on Vercel, so a build served from anywhere else has no password and no security headers. Deploy to Vercel until launch — see "Private test site (Vercel only)" below.
 - The site loads video thumbnails and videos from YouTube. Everything else, fonts included, comes from the site itself.
 
 ## Keep it up to date
@@ -56,9 +56,11 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 2. Open a pull request. The host adds a preview link.
 3. Merge to `main`. The host builds and publishes the site.
 
-## Private test site
+## Private test site (Vercel only)
 
-`middleware.ts` puts a password on every page and file. It works on Vercel only, so do not share a Netlify preview.
+`middleware.ts` puts a password on every page and file, but it is a Vercel middleware and runs **only on Vercel**. The security headers in `vercel.json` (the Content-Security-Policy and the rest) are Vercel-only too. So deploy the site to Vercel, and nowhere else, until launch.
+
+Why this matters: a build served from any other host (GitHub Pages, S3, a plain file server, or even a local `npm run preview`) has **no password and no security headers**, which would put the whole work-in-progress site online, public and unprotected. This repo deliberately ships no `netlify.toml` or other host config, so Vercel is the only wired-up target. If the team ever moves to a different host — leadership asked us to consider one — that host must first be given its own password gate **and** the same security headers. Copying `vercel.json` alone is not enough, because the password lives in `middleware.ts`, not in the headers.
 
 1. Import the repository into a Vercel account that Z-Polymers owns.
 2. Add an environment variable `SITE_PASSWORD` for Preview and Production, then deploy.
