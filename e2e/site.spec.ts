@@ -80,6 +80,21 @@ test('old addresses redirect and unknown ones say so', async ({ page }) => {
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
 });
 
+test('applications can be filtered without leaving the page', async ({ page }) => {
+  await page.goto('/applications');
+  const group = page.getByRole('group', { name: 'Filter applications' });
+  const card = (name: string) => page.getByRole('heading', { name, exact: true });
+  await group.getByRole('button', { name: 'Multi-material' }).click();
+  await expect(card('TPU belts')).toBeVisible();
+  await expect(card('UHV fixtures')).toHaveCount(0);
+  await group.getByRole('button', { name: 'Pure Tullomer' }).click();
+  await expect(card('UHV fixtures')).toBeVisible();
+  await expect(card('TPU belts')).toHaveCount(0);
+  await group.getByRole('button', { name: 'All' }).click();
+  await expect(card('TPU belts')).toBeVisible();
+  await expect(page).toHaveURL('/applications');
+});
+
 test('chemicals are found by name and by formula', async ({ page }) => {
   await page.goto('/material');
   const search = page.getByRole('searchbox');

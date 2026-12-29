@@ -78,7 +78,7 @@ const steps = [
     label: 'Print on two nozzles',
     fig: 'print',
     alt: 'A dual-nozzle print head printing base material and Tullomer',
-    text: `Export a 3MF and print on a dual-nozzle or tool-changer printer with a ${nozzle}. No dry box or AMS required.`,
+    text: `Export a 3MF and print on a dual-nozzle or tool-changer printer with a ${nozzle}. No dry box needed. Do not use an AMS: run Tullomer from an open-air spool holder.`,
   },
 ];
 

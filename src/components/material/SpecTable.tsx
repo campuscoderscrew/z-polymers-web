@@ -57,7 +57,8 @@ export default function SpecTable() {
         </article>
       ))}
       <p className="type-caption lg:col-span-3">
-        Mechanical values are minimums measured on printed specimens. Full test conditions are in the data sheet.
+        Mechanical values are minimums measured on printed specimens. Tullomer is strongest along its printed layers (X
+        and Y); strength between layers (Z) is significantly lower. Full test conditions are in the data sheet.
       </p>
     </div>
   );

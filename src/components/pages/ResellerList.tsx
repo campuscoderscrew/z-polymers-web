@@ -6,7 +6,7 @@ const resellers: { name: string; region: string; url: string; offer: string; log
   { name: '3D Printing Canada', region: 'Canada', url: 'https://3dprintingcanada.com/products/z-polymers-tullomer-high-strength-filament-1-75mm-5-metres', offer: 'Cut to order in 5 m lengths' },
 ];
 
-export default function ResellerList() {
+export default function ResellerList({ headingLevel: Heading = 'h2' }: { headingLevel?: 'h2' | 'h3' }) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {resellers.map(({ name, region, url, offer, logo }) => (
@@ -15,7 +15,7 @@ export default function ResellerList() {
           className="group relative flex flex-col gap-3 rounded-card border border-border bg-surface p-6 transition-colors hover:border-accent"
         >
           {logo && <img src={logo} alt="" loading="lazy" decoding="async" className="h-10 w-auto self-start object-contain" />}
-          <h2 className="type-card">
+          <Heading className="type-card">
             <a
               href={url}
               target="_blank"
@@ -26,7 +26,7 @@ export default function ResellerList() {
               <ArrowUpRight className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
-          </h2>
+          </Heading>
           <p className="type-caption">
             {region}
             {' · '}
@@ -35,7 +35,7 @@ export default function ResellerList() {
         </li>
       ))}
       <li className="flex flex-col items-start gap-4 rounded-card border border-dashed border-border-control p-6">
-        <h2 className="type-card">Buy direct, or become a reseller</h2>
+        <Heading className="type-card">Buy direct, or become a reseller</Heading>
         <p className="type-body">Contact us for filament or fiber, or to carry Tullomer yourself.</p>
         <Button href="/contact">Contact us</Button>
       </li>

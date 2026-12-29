@@ -19,8 +19,28 @@ export function contactMessage(data: FormData): string {
   return lines.join('\n');
 }
 
+const subjectLine = (data: FormData) => `Website: ${text(data, 'intent')}`;
+
 export function mailtoLink(data: FormData): string {
-  const subject = `Website: ${text(data, 'intent')}`;
   const body = contactMessage(data).replace(/\r?\n/g, '\r\n');
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectLine(data))}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Posts the answers to a form service as JSON. True only when the service itself confirms.
+ * The JSON check matters: on a single-page site, a mistyped address can answer "200 OK" with the home page.
+ */
+export async function sendContact(endpoint: string, data: FormData, post: typeof fetch = fetch): Promise<boolean> {
+  const answers = Object.fromEntries(fields.map(([key]) => [key, text(data, key)]));
+  try {
+    const response = await post(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ subject: subjectLine(data), ...answers, updates: data.has('updates') }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    return response.ok && (response.headers.get('content-type') ?? '').includes('json');
+  } catch {
+    return false;
+  }
 }

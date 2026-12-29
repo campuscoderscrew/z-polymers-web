@@ -18,8 +18,8 @@ export default function PureVsMmpCards() {
         label="Multi-material with Z-CAD"
         title="Reinforce the parts you already print"
         items={[
-          'Tullomer reinforcement inside a second material, such as TPU',
-          'Strong enough to replace machined aluminum',
+          'Tullomer reinforcement inside a second material, such as PC, ASA, nylon or TPU',
+          'Strong enough to replace machined aluminum in many brackets and tooling',
           'Runs on desktop dual-nozzle printers, no proprietary hardware',
           'Z-CAD generates and places the reinforcement for you',
         ]}
