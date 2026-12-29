@@ -9,6 +9,9 @@ export default function PrintHelp() {
         Do not use an AMS. Forcing Tullomer through one may damage the material and your equipment. Run it from an
         open-air external spool holder.
       </p>
+      <p className="type-body">
+        Tullomer needs an adhesive on the print bed. Z-Polymers recommends Magigoo PC.
+      </p>
       <Button href="https://z-cad.com/docs">Open the Z-CAD guides</Button>
       <p className="type-caption">You need a free Z-CAD account to open them.</p>
     </div>

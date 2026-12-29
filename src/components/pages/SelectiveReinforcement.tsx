@@ -1,3 +1,5 @@
+import { data, spec } from '@/lib/specs';
+
 export default function SelectiveReinforcement() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
@@ -20,6 +22,13 @@ export default function SelectiveReinforcement() {
         <p className="type-body">
           Selective reinforcement is the most economical way to make continuous-fiber-strength parts on stock, open-source
           hardware.
+        </p>
+        <p className="type-body">
+          In initial test bars, about {data.reinforcement.earlyTest.percent}% Tullomer took the base material past{' '}
+          {spec('reinforcement.earlyTest.strength')}, close to pure PEEK, with good strength between layers.
+        </p>
+        <p className="type-body">
+          For lightweight parts, thin Tullomer walls and internal ribs can do the reinforcing, as in a hollow wing section.
         </p>
       </div>
     </div>

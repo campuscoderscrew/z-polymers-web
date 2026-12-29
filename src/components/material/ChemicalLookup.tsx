@@ -79,7 +79,8 @@ export default function ChemicalLookup() {
       )}
       <p className="type-caption">
         Pass means less than 2% change in weight and dimensions and less than 5% change in mechanical properties, at the
-        time and temperature shown. Long exposure to strong acids, strong bases or halogenated solvents at higher
+        time and temperature shown. No rating means none was assigned for that condition. All tests follow
+        Z-Polymers' internal Tullomer protocol. Long exposure to strong acids, strong bases or halogenated solvents at higher
         temperatures can degrade Tullomer, so test your own conditions.
       </p>
     </div>

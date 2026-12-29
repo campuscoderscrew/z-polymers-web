@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mailtoLink } from '../src/lib/contact.ts';
+import { mailtoLink, sendContact } from '../src/lib/contact.ts';
 
 test('the contact form addresses info@z-polymers.com and keeps every answer', () => {
   const data = new FormData();
@@ -29,4 +29,30 @@ test('a full-length message still fits in an email link', () => {
   data.set('interest', 'Gears and brackets');
   data.set('message', 'word '.repeat(200));
   assert.ok(mailtoLink(data).length < 2000);
+});
+
+const answer = (body: string, init: ResponseInit) => (async () => new Response(body, init)) as typeof fetch;
+const json = { headers: { 'content-type': 'application/json' } };
+
+test('the form service gets every answer as JSON', async () => {
+  const data = new FormData();
+  data.set('name', ' Ana ');
+  data.set('intent', 'Become a reseller');
+  data.set('updates', 'on');
+  const calls: RequestInit[] = [];
+  const ok = await sendContact('https://forms.example/zp', data, (async (_url, init) => {
+    calls.push(init!);
+    return new Response('{}', json);
+  }) as typeof fetch);
+  assert.equal(ok, true);
+  assert.equal(calls[0].method, 'POST');
+  const body = JSON.parse(String(calls[0].body));
+  assert.deepEqual([body.subject, body.name, body.updates], ['Website: Become a reseller', 'Ana', true]);
+});
+
+test('the form never claims success unless the service confirms', async () => {
+  const data = new FormData();
+  assert.equal(await sendContact('/x', data, answer('{}', { ...json, status: 500 })), false);
+  assert.equal(await sendContact('/x', data, answer('<!doctype html>', { headers: { 'content-type': 'text/html' } })), false);
+  assert.equal(await sendContact('/x', data, (async () => { throw new TypeError('offline'); }) as typeof fetch), false);
 });

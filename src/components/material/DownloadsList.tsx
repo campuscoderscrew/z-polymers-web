@@ -25,6 +25,12 @@ const downloads: { name: string; type: string; revision: string; href?: string }
     revision: 'Ver 1, March 2026',
     href: '/downloads/tullomer-chemical-resistance-v1.pdf',
   },
+  {
+    name: 'Outgassing study, Lund University',
+    type: 'PDF',
+    revision: 'Vacuum 233 (2025), CC BY 4.0',
+    href: '/downloads/lund-tullomer-outgassing-2025.pdf',
+  },
 ];
 
 export default function DownloadsList() {
@@ -54,6 +60,13 @@ export default function DownloadsList() {
     </ul>
     <p className="type-caption mt-4">
       Printer profiles, print settings and user guides are at <a href="https://z-cad.com/docs" className="underline underline-offset-2">z-cad.com/docs</a>. You need a free Z-CAD account to open them.
+    </p>
+    <p className="type-caption mt-2">
+      Outgassing study: A. Domingues, A. Martínez-Carboneres and S. Carlson, “Evaluation of 3D-printed plastics for
+      Ultra-High Vacuum applications”,{' '}
+      <a href="https://doi.org/10.1016/j.vacuum.2024.113970" className="underline underline-offset-2">Vacuum 233 (2025) 113970</a>.
+      Shared unchanged under{' '}
+      <a href="https://creativecommons.org/licenses/by/4.0/" className="underline underline-offset-2">CC BY 4.0</a>.
     </p>
     </>
   );

@@ -48,7 +48,21 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 | Applications and photos | `src/components/pages/ApplicationCards.tsx` |
 | Resellers | `src/components/pages/ResellerList.tsx` |
 | Contact email and street address | `src/lib/contact.ts` |
+| Home's featured applications | `src/components/pages/ApplicationCards.tsx` (`featured: true`) |
+| Company origin and partners | `src/components/shared/OriginStory.tsx` |
+| Sample offer | `src/components/pages/SampleOffer.tsx` |
 | Notice bar | `src/components/shared/NoticeBar.tsx` |
+
+## Contact form
+
+Without a form service, the form opens a ready-to-send message in the visitor's email app. To send from the page instead:
+
+1. Choose a form service that accepts a JSON `POST` and answers with JSON, and set it to deliver to the contact inbox.
+2. On the host, add the environment variable `VITE_CONTACT_ENDPOINT` with the form's address, then redeploy. The address is visible to anyone who opens the site, so never put a password or secret key in it.
+3. In `vercel.json`, add `connect-src 'self' https://the-service's-domain;` to the Content-Security-Policy. Without it, the browser blocks the message and visitors see "Your message didn't send".
+4. Send yourself a test message and check that it reaches the inbox.
+
+If the service is down, the form keeps the visitor's answers and offers the email instead.
 
 ## Publish a change
 
@@ -85,12 +99,17 @@ Handover date: to be agreed with Z-Polymers. If the site isn't ready by then, th
 Waiting on Z-Polymers:
 
 - [ ] Updated printing guide PDF. The June 2025 edition gives a 230 °C heat deflection temperature, so its row in `DownloadsList.tsx` says "Coming soon".
-- [ ] Lund University outgassing article PDF, with permission to host it.
-- [ ] Handout on the two types of Tullomer printing.
+- [ ] Handout on the two types of Tullomer printing. Received Dec 23. It names a partner's demo and a personal email address, so ask for a clean copy before hosting it.
+- [ ] Chemical resistance PDF without the "Confidential" footer.
+- [ ] Confirm "1/6 the weight of steel". The data sheet's density works out to about 18%.
+- [ ] Minimum nozzle and bed temperatures for pure Tullomer. The product guide and data sheet differ.
+- [ ] Confirm which application photos show pure Tullomer: the wing section, and one gear on its own.
+- [ ] Original photos for the seven application cards without one, and a team or lab photo.
+- [ ] Which data sheet to publish: Rev 1.8, or the one-page version.
 - [ ] Test data for the 100 GHz claim. It is not shown on the site.
 - [ ] Permission to repost the ASME and Textile Technology Source articles. Both are kept out of the repository and the site. Once approved, put each file in `src/content/news/`.
 - [ ] Test behind "6 times stronger than steel" (fiber page).
-- [ ] Decide whether the contact form's email-app handoff is enough, or whether to pay for a form service.
+- [ ] Choose a form service, or keep the email-app handoff. See "Contact form" above.
 
 On launch day, after written approval:
 

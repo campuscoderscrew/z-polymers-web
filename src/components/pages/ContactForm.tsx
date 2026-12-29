@@ -2,7 +2,10 @@ import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNo
 import Button from '@/components/shared/Button';
 import { cx } from '@/lib/cx';
 import { fieldClass } from '@/lib/styles';
-import { CONTACT_EMAIL, contactMessage, mailtoLink } from '@/lib/contact';
+import { CONTACT_EMAIL, contactMessage, mailtoLink, sendContact } from '@/lib/contact';
+
+// Set at build time (see docs/HANDOFF.md). Without it, the form hands over to the visitor's email app.
+const endpoint: string | undefined = import.meta.env.VITE_CONTACT_ENDPOINT;
 
 const intents = ['Request an application review', 'Ask for the latest specifications', 'Become a reseller', 'Something else'];
 
@@ -24,14 +27,18 @@ function validate(data: FormData) {
   return errors;
 }
 
+type Status = 'idle' | 'emailed' | 'sending' | 'sent' | 'failed';
+
 const labelClass = 'font-display font-semibold text-fg-strong';
 
 export default function ContactForm() {
   const id = useId();
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const [message, setMessage] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>('idle');
+  const [message, setMessage] = useState({ text: '', link: '' });
+  const sending = status === 'sending';
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -39,11 +46,21 @@ export default function ContactForm() {
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
+      setStatus('idle');
       form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    window.location.href = mailtoLink(data);
-    setMessage(contactMessage(data));
+    const link = mailtoLink(data);
+    setMessage({ text: contactMessage(data), link });
+    if (!endpoint) {
+      window.location.href = link;
+      setStatus('emailed');
+      return;
+    }
+    setStatus('sending');
+    const sent = await sendContact(endpoint, data);
+    if (sent) form.reset();
+    setStatus(sent ? 'sent' : 'failed');
   };
 
   const requiredField = (f: Field, label: string, input: (props: InputHTMLAttributes<HTMLInputElement>) => ReactNode) => (
@@ -73,63 +90,76 @@ export default function ContactForm() {
     <form
       noValidate
       onSubmit={onSubmit}
-      onChange={() => setMessage(null)}
+      onChange={() => setStatus('idle')}
       aria-label="Contact Z-Polymers"
       className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6 md:p-8"
     >
-      <p className="type-caption">Fields marked * are required.</p>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {requiredField('name', 'Name', (p) => <input type="text" autoComplete="name" {...p} />)}
-        {requiredField('jobTitle', 'Job title', (p) => <input type="text" autoComplete="organization-title" {...p} />)}
-        {requiredField('email', 'Email', (p) => <input type="email" autoComplete="email" {...p} />)}
-        <div className="flex flex-col gap-2">
-          <label htmlFor={`${id}-phone`} className={labelClass}>
-            Phone
-          </label>
-          <input id={`${id}-phone`} name="phone" type="tel" maxLength={40} autoComplete="tel" className={fieldClass} />
+      <fieldset disabled={sending} className="contents">
+        <p className="type-caption">Fields marked * are required.</p>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {requiredField('name', 'Name', (p) => <input type="text" autoComplete="name" {...p} />)}
+          {requiredField('jobTitle', 'Job title', (p) => <input type="text" autoComplete="organization-title" {...p} />)}
+          {requiredField('email', 'Email', (p) => <input type="email" autoComplete="email" {...p} />)}
+          <div className="flex flex-col gap-2">
+            <label htmlFor={`${id}-phone`} className={labelClass}>
+              Phone
+            </label>
+            <input id={`${id}-phone`} name="phone" type="tel" maxLength={40} autoComplete="tel" className={fieldClass} />
+          </div>
         </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-intent`} className={labelClass}>
-          I'd like to
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${id}-intent`} className={labelClass}>
+            I'd like to
+          </label>
+          <select id={`${id}-intent`} name="intent" className={fieldClass}>
+            {intents.map((i) => (
+              <option key={i}>{i}</option>
+            ))}
+          </select>
+        </div>
+        {requiredField('interest', 'Application or area of interest', (p) => <input type="text" {...p} />)}
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${id}-message`} className={labelClass}>
+            Message
+          </label>
+          <textarea id={`${id}-message`} name="message" rows={5} maxLength={1000} aria-describedby={`${id}-message-hint`} className={fieldClass} />
+          <p id={`${id}-message-hint`} className="type-caption">
+            Up to 1,000 characters.
+          </p>
+        </div>
+        <label className="flex items-center gap-3 text-fg">
+          <input type="checkbox" name="updates" className="size-5 accent-steel" />
+          Send me product updates and news.
         </label>
-        <select id={`${id}-intent`} name="intent" className={fieldClass}>
-          {intents.map((i) => (
-            <option key={i}>{i}</option>
-          ))}
-        </select>
-      </div>
-      {requiredField('interest', 'Application or area of interest', (p) => <input type="text" {...p} />)}
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-message`} className={labelClass}>
-          Message
-        </label>
-        <textarea id={`${id}-message`} name="message" rows={5} maxLength={1000} aria-describedby={`${id}-message-hint`} className={fieldClass} />
-        <p id={`${id}-message-hint`} className="type-caption">
-          Up to 1,000 characters.
-        </p>
-      </div>
-      <label className="flex items-center gap-3 text-fg">
-        <input type="checkbox" name="updates" className="size-5 accent-steel" />
-        Send me product updates and news.
-      </label>
-      <div className="flex flex-col gap-3">
-        <Button type="submit" className="self-start">
-          Write the email
-        </Button>
-        <p className="type-caption">This opens a ready-to-send message to {CONTACT_EMAIL} in your email app.</p>
-      </div>
+        <div className="flex flex-col gap-3">
+          <Button type="submit" className="self-start">
+            {!endpoint ? 'Write the email' : sending ? 'Sending…' : 'Send message'}
+          </Button>
+          <p className="type-caption">
+            {endpoint
+              ? `Your message goes to ${CONTACT_EMAIL}.`
+              : `This opens a ready-to-send message to ${CONTACT_EMAIL} in your email app.`}
+          </p>
+        </div>
+      </fieldset>
       <div role="status">
-        {message && (
+        {status === 'sent' && (
+          <p className="rounded-btn border border-border-control p-4 font-semibold text-fg-strong">
+            Message sent. Thank you.
+          </p>
+        )}
+        {(status === 'emailed' || status === 'failed') && (
           <div className="flex flex-col gap-3 rounded-btn border border-border-control p-4">
             <p className="text-fg-strong">
-              Press send in your email app to finish. If no email opened, copy this message to{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:text-link-hover">
+              {status === 'failed'
+                ? "Your message didn't send. Your answers are still in the form, so you can try again, or email them to"
+                : 'Press send in your email app to finish. If no email opened, copy this message to'}{' '}
+              <a href={status === 'failed' ? message.link : `mailto:${CONTACT_EMAIL}`} className="text-accent hover:text-link-hover">
                 {CONTACT_EMAIL}
               </a>
               .
             </p>
-            <pre className="type-caption font-body whitespace-pre-wrap [overflow-wrap:anywhere]">{message}</pre>
+            <pre className="type-caption font-body whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</pre>
           </div>
         )}
       </div>
