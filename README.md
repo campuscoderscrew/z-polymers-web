@@ -69,7 +69,7 @@ Step-by-step process:
 
 2. Make Changes Locally
 
-   Work only on your assigned task. Follow the Z-Polymers Brand Guide and naming conventions.
+   Work only on your assigned task. Follow the [brand guide](BRAND.md) and naming conventions.
 
 3. Check Your Work
 
@@ -125,7 +125,7 @@ git config core.hooksPath .githooks
 ## Best Practices
 
 - Keep your commits small and descriptive
-- Use the brand colors and text styles in `src/styles/global.css`, not hex codes
+- Use the brand colors and text styles from [BRAND.md](BRAND.md), not hex codes
 - Read every Tullomer number from `src/data/tullomer.json`, never type it into a page
 - Use the cream color only for "Where to buy"
 - Check your page in light and dark mode, and at 375px phone width
