@@ -7,6 +7,8 @@ const paths = pageFiles(process.cwd()).map(({ page }) => page.path ?? '/nope');
 /** What a thumb can hit without zooming in, and the WCAG 2.2 minimum for a mouse. */
 const THUMB = 44;
 const MOUSE = 24;
+/** Letters smaller than this are hard to read at arm's length. */
+const SMALLEST_TEXT = 11;
 /** Past this many characters, the eye loses its place on the way back to the next line. */
 const LONGEST_LINE = 95;
 
@@ -17,7 +19,7 @@ for (const path of paths) {
     await expect(page.locator('h1')).toBeVisible();
 
     const problems = await page.evaluate(
-      async ({ smallest, longest }) => {
+      async ({ smallest, longest, smallestText }) => {
         for (const image of document.images) image.loading = 'eager';
         await Promise.allSettled([...document.images].map((image) => image.decode()));
         await document.fonts.ready;
@@ -38,8 +40,21 @@ for (const path of paths) {
           .filter((element) => /auto|scroll/.test(getComputedStyle(element).overflowX) && element.scrollWidth > element.clientWidth + 1)
           .map((element) => `${name(element)}: shows ${element.clientWidth} of ${element.scrollWidth}px`);
 
+        const ownText = (element: Element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());
+        // A drawing shrinks to fit the screen, and its letters shrink with it.
+        const textSize = (element: Element) =>
+          parseFloat(getComputedStyle(element).fontSize) * (element instanceof SVGGraphicsElement ? element.getScreenCTM()!.a : 1);
+        const tinyText = all('body *')
+          .filter((element) => ownText(element) && box(element).width > 0 && !element.closest('.sr-only') && textSize(element) < smallestText)
+          .map((element) => `${name(element)}: ${textSize(element).toFixed(1)}px`);
+
+        const emptyBoxes = all('main [aria-hidden=true]')
+          .filter((element) => element.tagName === 'DIV' && !element.textContent!.trim() && !element.querySelector('img, video'))
+          .filter((element) => box(element).height > innerHeight / 5 && box(element).width > innerWidth / 2)
+          .map((element) => `${Math.round(box(element).height)}px tall, above "${name(element.nextElementSibling ?? element)}"`);
+
         const longLines = all('main p, main li, main figcaption')
-          .filter((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()))
+          .filter(ownText)
           .map((element) => ({ element, lines: Math.round(box(element).height / parseFloat(getComputedStyle(element).lineHeight)) }))
           .filter(({ element, lines }) => lines > 1 && element.innerText.length / lines > longest)
           .map(({ element, lines }) => `${name(element)}: ${Math.round(element.innerText.length / lines)} characters a line`);
@@ -52,12 +67,14 @@ for (const path of paths) {
           )
           .map((stat) => `${name(stat)} starts higher than its neighbor`);
 
-        return { hardToTap, cutOff, longLines, uneven };
+        return { hardToTap, cutOff, tinyText, emptyBoxes, longLines, uneven };
       },
-      { smallest: hasTouch ? THUMB : MOUSE, longest: LONGEST_LINE },
+      { smallest: hasTouch ? THUMB : MOUSE, longest: LONGEST_LINE, smallestText: SMALLEST_TEXT },
     );
     expect.soft(problems.hardToTap, 'too small to tap').toEqual([]);
     expect.soft(problems.cutOff, 'hidden until you scroll sideways').toEqual([]);
+    expect.soft(problems.tinyText, 'too small to read').toEqual([]);
+    expect.soft(problems.emptyBoxes, 'fills the screen and shows nothing').toEqual([]);
     expect.soft(problems.longLines, 'lines too long to follow').toEqual([]);
     expect.soft(problems.uneven, 'numbers in a row that don’t line up').toEqual([]);
 
