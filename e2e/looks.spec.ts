@@ -124,14 +124,18 @@ for (const path of paths) {
             : [];
         });
 
-        // A card on the left with nothing beside it looks unfinished on a wide screen. A centered one has room on both sides.
+        // A lone card on the left with nothing beside it looks unfinished on a wide screen. A centered one has room on both sides.
         const oneSided = all('main .container-site').flatMap((band) => {
-          const { paddingLeft, paddingRight } = getComputedStyle(band);
-          const blocks = [...band.querySelectorAll('.bg-surface, img, video')].map(box).filter(({ width }) => width > 0);
-          if (!blocks.length) return [];
-          const left = Math.min(...blocks.map((block) => block.left)) - box(band).left - parseFloat(paddingLeft);
-          const right = box(band).right - parseFloat(paddingRight) - Math.max(...blocks.map((block) => block.right));
-          return right - left > box(band).width / 4 ? [`${name(band)}: ${Math.round(right)}px empty on the right`] : [];
+          const blocks = [...band.querySelectorAll('.bg-surface, img, video')].filter((element) => box(element).width > 0);
+          if (blocks.length !== 1 || !blocks[0].matches('.bg-surface')) return [];
+          const card = box(blocks[0]);
+          const beside = [...band.querySelectorAll('*')]
+            .filter(ownText)
+            .map(box)
+            .some((words) => words.left >= card.right && words.top < card.bottom && words.bottom > card.top);
+          const left = card.left - box(band).left;
+          const right = box(band).right - card.right;
+          return !beside && right - left > box(band).width / 4 ? [`${name(blocks[0])}: ${Math.round(right)}px empty on the right`] : [];
         });
 
         return { oneSided, hardToTap, cutOff, tinyText, emptyBoxes, longLines, longCentered, uneven, fakedFont, crowded, splitNames, croppedPhotos, unevenDrawings };
