@@ -71,7 +71,7 @@ export default function Home() {
           intro: 'From flight hardware to reinforced brackets, these are parts engineers are printing and testing in Tullomer today.',
         }}
       >
-        <div className="flex flex-col items-start gap-8">
+        <div className="flex flex-col items-center gap-8">
           <FeaturedApplications />
           <Button variant="outline" href="/applications">
             See all applications

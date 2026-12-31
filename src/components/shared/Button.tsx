@@ -11,7 +11,7 @@ type LinkProps = Look & { href: string } & Pick<AnchorHTMLAttributes<HTMLAnchorE
 type ButtonProps = Look & { href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 const buttonBase =
-  'btn inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-6 font-display font-semibold no-underline transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50';
+  'btn inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-6 font-display text-sm font-semibold tracking-wider uppercase no-underline transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50';
 
 const primary = 'bg-steel text-white hover:bg-btn-hover hover:text-white';
 const variants: Record<Variant, string> = {

@@ -1,5 +1,5 @@
 import { comparison, data, specMethod } from '@/lib/specs';
-import Eyebrow from './Eyebrow';
+import SectionHeading from './SectionHeading';
 
 const TICKS = 5;
 /** A bar longer than this share of the chart has no room beside it, so its number goes inside. */
@@ -16,20 +16,20 @@ export default function StrengthBarChart() {
   const method = specMethod('filament.tensileStrength');
 
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
-      <div className="flex flex-col gap-5">
-        <Eyebrow>Tensile strength</Eyebrow>
-        <h2 className="type-section text-left">Stronger than the filaments it replaces</h2>
-        <p className="type-lede">
-          Tullomer prints at a lower temperature than PEEK, needs no annealing, and comes off the bed with a higher
-          tensile strength than glass- and carbon-filled engineering filaments.
-        </p>
-      </div>
-
-      <figure className="m-0">
+    <div>
+      <SectionHeading
+        label="Tensile strength"
+        title="Stronger than the filaments it replaces"
+        intro="Tullomer prints at a lower temperature than PEEK, needs no annealing, and comes off the bed with a higher tensile strength than glass- and carbon-filled engineering filaments."
+      />
+      <figure className="mx-auto max-w-4xl">
         <div className="flex flex-col" role="list" aria-label={`Tensile strength in ${others.unit}`}>
           {rows.map((r) => (
-            <div key={r.name} role="listitem" className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 py-2.5">
+            <div
+              key={r.name}
+              role="listitem"
+              className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 py-2.5"
+            >
               <span className={`type-caption text-right ${r.us ? 'font-semibold text-fg-strong' : ''}`}>{r.name}</span>
               <div className="relative h-10 border-r border-border bg-[repeating-linear-gradient(90deg,var(--z-border)_0_1px,transparent_1px_20%)]">
                 <div
@@ -70,8 +70,9 @@ export default function StrengthBarChart() {
           </div>
         </div>
         <figcaption className="type-caption mt-4">
-          Tensile strength, {others.unit}. {method ? `Tullomer: minimum value measured, tested to ${method}.` : 'Test method to be confirmed.'}
-          {' '}Others: manufacturer data sheets, ISO 527. The test methods differ, so treat this as a guide.
+          Tensile strength, {others.unit}.{' '}
+          {method ? `Tullomer: minimum value measured, tested to ${method}.` : 'Test method to be confirmed.'} Others:
+          manufacturer data sheets, ISO 527. The test methods differ, so treat this as a guide.
         </figcaption>
       </figure>
     </div>

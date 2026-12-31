@@ -1,4 +1,4 @@
-import Eyebrow from '@/components/shared/Eyebrow';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 const blocks = [
   {
@@ -20,14 +20,13 @@ const blocks = [
 
 export default function CompanyStory() {
   return (
-    <div className="flex flex-col gap-16">
+    <div>
+      <SectionHeading label="About Z-Polymers" title="Advanced polymers for demanding applications" />
       <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow>About Z-Polymers</Eyebrow>
-          <h2 className="type-section text-left">Advanced polymers for demanding applications</h2>
           <p className="type-body">
-            Z-Polymers is a materials science company developing advanced polymer technologies. Our team brings decades of
-            experience in polymer development, manufacturing and advanced materials research to industries where
+            Z-Polymers is a materials science company developing advanced polymer technologies. Our team brings decades
+            of experience in polymer development, manufacturing and advanced materials research to industries where
             performance matters most.
           </p>
           <p className="type-caption">Developed in Lowell, Massachusetts. Made in the USA.</p>
@@ -39,11 +38,11 @@ export default function CompanyStory() {
           height={900}
           loading="lazy"
           decoding="async"
-          className="aspect-[4/3] w-full rounded-card object-cover"
+          className="aspect-video w-full rounded-card object-cover"
         />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="mt-16 grid gap-6 md:grid-cols-3">
         {blocks.map(({ label, title, text }) => (
           <article key={title} className="flex flex-col gap-4 rounded-card border border-border bg-surface p-7">
             <p className="type-label">{label}</p>
