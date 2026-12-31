@@ -1,9 +1,11 @@
 import type { ComponentType } from 'react';
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter } from 'react-router';
+import Moved from './components/shared/Moved';
 import BaseLayout from './layouts/BaseLayout';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import PageError from './pages/PageError';
+import { movedPages } from './lib/oldAddresses';
 
 const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({ Component: (await load()).default });
 
@@ -22,12 +24,11 @@ export const router = createBrowserRouter([
           { path: '/z-cad', lazy: page(() => import('./pages/ZCad')) },
           { path: '/resources', lazy: page(() => import('./pages/Resources')) },
           { path: '/news/f/:slug', lazy: page(() => import('./pages/NewsPost')) },
-          // Addresses from the previous z-polymers.com, so existing links keep working.
-          { path: '/news', element: <Navigate to="/resources" replace /> },
-          { path: '/product-info', element: <Navigate to="/material" replace /> },
           { path: '/about', lazy: page(() => import('./pages/About')) },
           { path: '/contact', lazy: page(() => import('./pages/Contact')) },
+          { path: '/careers', lazy: page(() => import('./pages/Careers')) },
           { path: '/where-to-buy', lazy: page(() => import('./pages/WhereToBuy')) },
+          ...movedPages.map(([path, to]) => ({ path, element: <Moved to={to} /> })),
           { path: '*', element: <NotFound /> },
         ],
       },

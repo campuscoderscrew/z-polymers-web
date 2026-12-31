@@ -10,7 +10,7 @@ const columns: { heading: string; links: [string, string][] }[] = [
     links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], [DATA_SHEET, 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
   },
   { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], [ZCAD_APP, 'Web app'], [ZCAD_DOCS, 'Printer profiles']] },
-  { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact?topic=reseller', 'Become a reseller']] },
+  { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/careers', 'Careers'], ['/contact?topic=reseller', 'Become a reseller']] },
 ];
 
 const social = [

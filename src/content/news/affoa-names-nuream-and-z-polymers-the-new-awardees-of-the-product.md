@@ -2,6 +2,8 @@
 title: AFFOA names Nuream and Z-Polymers the new awardees of the Product Accelerator
 date: 2025-04-08
 summary: AFFOA selects Nuream and Z-Polymers for the second round of its Product Accelerator for Functional Fabrics.
+link: https://www.prnewswire.com/news-releases/affoa-names-nuream-and-z-polymers-the-new-awardees-of-the-product-accelerator-for-advanced-fabrics-2-0--302423531.html
+linkLabel: Read at PR Newswire
 ---
 
 CAMBRIDGE, Mass., April 8, 2025 /PRNewswire/ -- Advanced Functional Fabrics of America, Inc. (AFFOA) proudly announces Nuream and Z-Polymers as the next awardees to participate in the Product Accelerator for Functional Fabrics (PAFF) 2.0 program. This strategic initiative aims to accelerate the commercialization of advanced functional fabric products through targeted technical and manufacturing support.
