@@ -138,7 +138,9 @@ Waiting on Z-Polymers:
 - [ ] Chemical resistance PDF without the "Confidential" footer. Z-Polymers cleared this one for sharing on Dec 23, so a clean copy would only look better.
 - [ ] Confirm the wording "about 1/6 the weight of steel". Z-Polymers writes "one sixth"; the data sheet's density works out to about 18%.
 - [ ] Confirm that the wing section shows reinforcement and not pure Tullomer. The Dec 23 handout calls it "single-wall reinforcement", so its photo is on the Z-CAD page.
-- [ ] Original photos for the eight application cards without one, and a team or lab photo.
+- [ ] Original photos for the eight application cards without one.
+- [ ] Confirm the pictures taken from the current z-polymers.com, and send the originals, which are sharper: `lab-lowell.jpg` and `team-measuring-filament.jpg` (the people in them should agree too), `printed-parts.jpg`, and the AFFOA and UMass Lowell Innovation Hub logos in `public/images/partners/`.
+- [ ] A UMass Lowell logo that Z-Polymers may use. Until then an icon stands in for it.
 - [ ] Test data for the 100 GHz claim. It is not shown on the site.
 - [ ] Permission to repost the ASME and Textile Technology Source articles. Both are kept out of the repository and the site. Once approved, put each file in `src/content/news/`.
 - [ ] Test behind "6 times stronger than steel" (fiber page).

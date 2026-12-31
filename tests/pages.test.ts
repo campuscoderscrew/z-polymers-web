@@ -109,6 +109,7 @@ const ASKED_FOR: [what: string, parts: string[], wanted: RegExp][] = [
   ['the founder and the Innovation Hub', ['Home', 'About'], /founded by Mike Zimmerman, PhD.*UMass Lowell Innovation Hub/],
   ['the weight next to steel is "about" one sixth', ['Home'], /about 1\/6 the weight of steel/],
   ['pure parts and reinforced parts need different printers', ['Home'], /325 °C to 350 °C and a bed at 120 °C.*300 °C nozzle and a 110 °C bed/],
+  ['the three partners', ['Home', 'About'], /Our partners in growth AFFOA Advanced Functional Fabrics of America UMass Lowell Innovation Hub UMass Lowell/],
   ['the address is Suite 103', ['Contact'], /110 Canal Street, Suite 103/],
 ];
 const LINKS_ASKED_FOR: [what: string, parts: string[], to: string][] = [

@@ -4,6 +4,8 @@ export const ADDRESS = { street: '110 Canal Street, Suite 103', city: 'Lowell, M
 /** The choices under "I'd like to". A link can pick one with its key, such as /contact?topic=reseller. */
 const topics = {
   review: 'Request an application review',
+  information: 'Get more information about Tullomer',
+  sample: 'Ask about a sample for testing',
   specs: 'Ask for the latest specifications',
   fiber: 'Ask about Tullomer fiber',
   'z-cad': 'Hear about desktop Z-CAD',
