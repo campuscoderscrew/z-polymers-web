@@ -1,3 +1,5 @@
+import Eyebrow from '@/components/shared/Eyebrow';
+
 const blocks = [
   {
     label: 'Strong fundamentals',
@@ -21,7 +23,7 @@ export default function CompanyStory() {
     <div className="flex flex-col gap-16">
       <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
         <div className="flex flex-col gap-4">
-          <p className="type-label flex items-center gap-3 before:h-px before:w-6 before:bg-current">About Z-Polymers</p>
+          <Eyebrow>About Z-Polymers</Eyebrow>
           <h2 className="type-section text-left">Advanced polymers for demanding applications</h2>
           <p className="type-body">
             Z-Polymers is a materials science company developing advanced polymer technologies. Our team brings decades of

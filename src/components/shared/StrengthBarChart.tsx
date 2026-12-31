@@ -1,4 +1,5 @@
 import { comparison, data, specMethod } from '@/lib/specs';
+import Eyebrow from '@/components/shared/Eyebrow';
 
 const TICKS = 5;
 
@@ -15,7 +16,7 @@ export default function StrengthBarChart() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
       <div className="flex flex-col gap-5">
-        <p className="type-label flex items-center gap-3 before:h-px before:w-6 before:bg-current">Tensile strength</p>
+        <Eyebrow>Tensile strength</Eyebrow>
         <h2 className="type-section text-left">Stronger than the filaments it replaces</h2>
         <p className="type-lede">
           Tullomer prints at a lower temperature than PEEK, needs no annealing, and comes off the bed with a higher
