@@ -2,6 +2,8 @@
 title: Awardees of Product Accelerator for Functional Fabrics - AFFOA
 date: 2024-05-30
 summary: Loomia and Z-Polymers are the first two companies to receive product development help from AFFOA's PAFF program.
+link: https://affoa.org/affoa-announces-first-awardees-of-product-accelerator-for-functional-fabrics-paff-program/
+linkLabel: Read at AFFOA
 ---
 
 Loomia and Z-Polymers are the first two companies to receive product development assistance from AFFOA’s PAFF program

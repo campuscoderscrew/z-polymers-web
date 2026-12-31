@@ -7,6 +7,18 @@ import Unbroken from '@/components/shared/Unbroken';
 import NotFound from '@/pages/NotFound';
 import { formatDate, news } from '@/lib/news';
 
+/** Turns each address in a post into a link. A period or bracket after it belongs to the sentence. */
+const withLinks = (text: string) =>
+  text.split(/(https:\/\/\S*[^\s.,;:!?)'"”])/).map((part, i) =>
+    i % 2 ? (
+      <a key={i} href={part} className="[overflow-wrap:anywhere] underline underline-offset-2">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+
 export default function NewsPost() {
   const { slug } = useParams();
   const post = news.find((p) => p.slug === slug);
@@ -34,7 +46,7 @@ export default function NewsPost() {
                 </h2>
               ) : (
                 <p key={i} className="type-body">
-                  {block}
+                  {withLinks(block)}
                 </p>
               ),
             )}

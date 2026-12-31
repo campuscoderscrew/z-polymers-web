@@ -2,6 +2,8 @@
 title: Z-Polymers graduates from the CDL program
 date: 2023-05-04
 summary: Our founders finish the Creative Destruction Lab program after working with mentors across several industries.
+link: https://creativedestructionlab.com/companies/z-polymers/
+linkLabel: Z-Polymers at CDL
 ---
 
 Z-Polymers team is proud to have graduated from the Creative Destruction Lab (CDL) Program.

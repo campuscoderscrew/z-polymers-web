@@ -1,3 +1,4 @@
+import { Navigate, useLocation } from 'react-router';
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
@@ -10,8 +11,12 @@ import PropertyApplications from '@/components/material/PropertyApplications';
 import PrinterChecker from '@/components/material/PrinterChecker';
 import ChemicalLookup from '@/components/material/ChemicalLookup';
 import VideoSection from '@/components/material/VideoSection';
+import { OLD_FIBER_LINK } from '@/lib/oldAddresses';
 
 export default function Material() {
+  const { hash } = useLocation();
+  if (hash === OLD_FIBER_LINK) return <Navigate to="/material/fiber" replace />;
+
   return (
     <>
       <Seo

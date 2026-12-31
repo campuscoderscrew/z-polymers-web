@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin, Rollup } from 'vite';
 import { parsePost } from '../src/lib/parsePost.ts';
-import { seoTags, type SeoProps } from '../src/lib/seo.ts';
+import { SITE, seoTags, type SeoProps } from '../src/lib/seo.ts';
 
 const escape = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -70,6 +70,12 @@ export function pageFiles(root: string): { file: string; page: SeoProps; source:
   return [...files, ...posts];
 }
 
+/** The list of pages that search engines ask for. public/robots.txt says where it is. */
+export function sitemap(pages: SeoProps[]): string {
+  const addresses = pages.flatMap(({ path, noindex }) => (path && !noindex ? [`  <url><loc>${escape(SITE + path)}</loc></url>`] : []));
+  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...addresses, '</urlset>', ''].join('\n');
+}
+
 export default function writePageFiles(): Plugin {
   let root = '';
   let out = '';
@@ -82,7 +88,9 @@ export default function writePageFiles(): Plugin {
     },
     writeBundle(_, bundle) {
       const template = readFileSync(join(out, 'index.html'), 'utf8');
-      for (const { file, page, source } of pageFiles(root)) {
+      const files = pageFiles(root);
+      writeFileSync(join(out, 'sitemap.xml'), sitemap(files.map(({ page }) => page)));
+      for (const { file, page, source } of files) {
         mkdirSync(dirname(join(out, file)), { recursive: true });
         writeFileSync(join(out, file), pageHtml(template, page, pageScripts(bundle, source)));
       }

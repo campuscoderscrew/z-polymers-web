@@ -2,6 +2,8 @@
 title: Dynamism Is Now Offering Z-Polymers Tullomer™ Filament
 date: 2024-07-01
 summary: Dynamism brings Tullomer filament to customers in North America for the first time.
+link: https://www.businesswire.com/news/home/20240627107075/en/Dynamism-Is-Now-Offering-Z-Polymers-Tullomer-Filament
+linkLabel: Read at Business Wire
 ---
 
 CHICAGO--(BUSINESS WIRE)--As leaders in the additive manufacturing industry, Dynamism is excited to introduce the highly anticipated Tullomer™ Super-polymer Filament from Z-Polymers to customers for the first time in North America. This innovative filament is set to revolutionize the 3D printing industry with its exceptional properties and performance. This material is a pure polymer (no fillers) which provides equivalent properties of polymers with continuous fibers (e.g., carbon, Kevlar, glass) and can also be printed on a range of non-proprietary printers such as the Bambu Lab and Ultimaker printers. To experience the superior quality firsthand, contact Dynamism for a print sample and see how Tullomer™ Filament can transform your projects.

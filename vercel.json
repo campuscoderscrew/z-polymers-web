@@ -20,6 +20,23 @@
   ],
   "redirects": [
     { "source": "/product-info", "destination": "/material", "permanent": true },
-    { "source": "/news", "destination": "/resources", "permanent": true }
+    { "source": "/news", "destination": "/resources", "permanent": true },
+    { "source": "/product-specs", "destination": "/resources", "permanent": true },
+    { "source": "/news/f/join-us-at-rapid-tct---la", "destination": "/resources", "permanent": true },
+    {
+      "source": "/news/f/dynamism-is-now-offering-z-polymers-tullomer:mark([^/-]+)-filament",
+      "destination": "/news/f/dynamism-is-now-offering-z-polymers-tullomer-filament",
+      "permanent": true
+    },
+    {
+      "source": "/news/f/commercial-outcomes-from-consumer-3d-printers---asme",
+      "destination": "https://www.asme.org/topics-resources/content/commercial-outcomes-from-consumer-3d-printers",
+      "permanent": false
+    },
+    {
+      "source": "/news/f/polymer-science-and-textile-problem-solving",
+      "destination": "https://textiletechsource.com/2025/07/14/polymer-science-and-textile-problem-solving/",
+      "permanent": false
+    }
   ]
 }

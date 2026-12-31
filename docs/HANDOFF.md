@@ -46,7 +46,7 @@ The numbers are from December 31, 2026, in Chrome with a simulated slow phone (1
 
 To send people to the full story, add two more lines to the block: `link: https://…` and `linkLabel: Listen at ASME`. They become a button under the post.
 
-Links, lists, bold text and images inside a post are not supported yet. `npm run check` stops a post that uses them.
+A plain address that starts with `https://` becomes a link. Named links, lists, bold text and images inside a post are not supported yet. `npm run check` stops a post that uses them.
 
 ## Titles and link previews
 
@@ -54,7 +54,14 @@ Apps that show a preview of a shared link read only the page's HTML file. The bu
 
 - Write the title and description as plain text in quotes. A page without them fails `npm test`.
 - Every preview uses the picture `public/og-image.png`. It appears once the site is live at z-polymers.com, because previews can't pass the password.
-- Unknown addresses get `404.html`. The two old addresses, `/news` and `/product-info`, redirect in `vercel.json`.
+- Unknown addresses get `404.html`.
+- The build also writes `sitemap.xml`, the list of pages for search engines.
+
+## Old addresses
+
+Search engines and other sites link to pages of the previous z-polymers.com. Every one of them still opens something. The redirects are in `vercel.json`, and `src/lib/oldAddresses.ts` repeats the ones that stay on this site.
+
+The ASME and Textile Technology Source articles can't be reposted yet, so their old addresses open the publisher's page. When a post is added for one of them, delete its redirect. `npm test` stops a redirect that hides a page.
 
 ## Change a spec number
 
@@ -145,6 +152,8 @@ Waiting on Z-Polymers:
 - [ ] Permission to repost the ASME and Textile Technology Source articles. Both are kept out of the repository and the site. Once approved, put each file in `src/content/news/`.
 - [ ] Test behind "6 times stronger than steel" (fiber page).
 - [ ] Choose a form service, or keep the email-app handoff. See "Contact form" above.
+- [ ] Confirm the Careers page, and which inbox gets the résumés. It uses the info inbox for now.
+- [ ] Is the Tullomer Performance Challenge still open? The previous site's home page links to its entry form. This site doesn't mention it.
 
 On launch day, after written approval:
 
@@ -153,4 +162,5 @@ On launch day, after written approval:
 - [ ] Set `SITE_LIVE` to `true` for Production and redeploy.
 - [ ] Vik Sharma or Daryl Crockett signs in to GoDaddy and points the website DNS records at the new host. Leave the email (MX) records alone. The domain can stay registered at GoDaddy or move to another registrar later.
 - [ ] Keep the current GoDaddy site until the new one has run without problems, so the DNS change can be undone.
-- [ ] Check `/product-info` and `/news`, which redirect from the old site.
+- [ ] Open the old addresses listed in `tests/old-site.test.ts` on the live site, above all the one with a ™ in it.
+- [ ] Give the new `sitemap.xml` to Google Search Console, if Z-Polymers uses it.
