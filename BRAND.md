@@ -28,7 +28,7 @@ Headings use Quicksand and everything else uses Nunito Sans. Pick a class, not a
 | Class | Use it for |
 | --- | --- |
 | `type-hero` | The page title |
-| `type-section` | Section headings |
+| `type-section` | Section headings, always centered |
 | `type-card` | Card titles |
 | `type-label` | Small capitals above a heading |
 | `type-lede` | The introduction under a heading |
@@ -38,7 +38,9 @@ Headings use Quicksand and everything else uses Nunito Sans. Pick a class, not a
 ## Shapes
 
 - Buttons and fields use `rounded-btn`. Cards use `rounded-card`.
-- Buttons come from `src/components/shared/Button.tsx`: `primary`, `outline`, `cream` and `download`. Give each screen one filled button for its main action.
+- Photos of applications and pictures of partners are full circles, with a centered caption under them.
+- Paragraphs start at the left. Center one only if it stays within three lines.
+- Buttons come from `src/components/shared/Button.tsx`: `primary`, `outline`, `cream` and `download`. Give each screen one filled button for its main action. Buttons show their words in capitals, so keep units out of them: "50 g" would read "50 G".
 - Icons come from Lucide, with `strokeWidth={1.75}`.
 
 ## Words
