@@ -1,4 +1,4 @@
-import Eyebrow from '@/components/shared/Eyebrow';
+import Eyebrow from './Eyebrow';
 
 export type SectionHeadingProps = {
   label?: string;

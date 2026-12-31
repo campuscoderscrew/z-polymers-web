@@ -1,5 +1,5 @@
 import { comparison, data, specMethod } from '@/lib/specs';
-import Eyebrow from '@/components/shared/Eyebrow';
+import Eyebrow from './Eyebrow';
 
 const TICKS = 5;
 /** A bar longer than this share of the chart has no room beside it, so its number goes inside. */

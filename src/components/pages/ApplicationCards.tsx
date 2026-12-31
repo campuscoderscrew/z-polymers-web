@@ -121,12 +121,12 @@ function ApplicationCard({ tag, title, text, image }: Application) {
   );
 }
 
-const gridClass = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3';
+const gridClass = 'grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3';
 
 /** The few on Home. */
 export function FeaturedApplications() {
   return (
-    <div className={cx(gridClass, 'w-full')}>
+    <div className={gridClass}>
       {applications.filter((a) => a.featured).map((a) => (
         <ApplicationCard key={a.title} {...a} />
       ))}
