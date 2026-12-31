@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { mainNav, whereToBuy } from '../src/components/nav';
 
 /** Z-Polymers asked for things to click that work without leaving the page. Each one is tried by mouse and by keyboard. */
 test.beforeEach(async ({ page, baseURL }) => {
@@ -97,3 +98,20 @@ test('the phone menu opens over the page without moving it', async ({ page }) =>
     expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
   }
 });
+
+for (const way of ['mouse', 'Enter'] as const) {
+  test(`every navbar link changes the page under it without a reload, by ${way}`, async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => Object.assign(window, { sameVisit: true }));
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    const openMenu = page.getByRole('button', { name: 'Open menu' });
+    for (const { to, label } of [...mainNav, whereToBuy]) {
+      if (await openMenu.isVisible()) await ways[way](openMenu);
+      await ways[way](page.getByRole('banner').getByRole('link', { name: label, exact: true }));
+      await expect(page).toHaveURL(to);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(nav).toBeInViewport();
+      expect(await page.evaluate(() => 'sameVisit' in window), `${label} reloaded the page`).toBe(true);
+    }
+  });
+}
