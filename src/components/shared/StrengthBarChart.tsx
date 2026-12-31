@@ -53,11 +53,11 @@ export default function StrengthBarChart() {
         </div>
         <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4" aria-hidden="true">
           <span />
-          <div className="type-caption relative h-5">
+          <div className="relative h-5">
             {Array.from({ length: TICKS + 1 }, (_, i) => (
               <span
                 key={i}
-                className={`absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
+                className={`type-caption absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
                 style={{ left: `${(i / TICKS) * 100}%` }}
               >
                 {Math.round((max / TICKS) * i)}
