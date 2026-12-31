@@ -1,6 +1,7 @@
 import { FileText } from 'lucide-react';
 import Button from '@/components/shared/Button';
 import { DATA_SHEET } from '@/lib/downloads';
+import { ZCAD_DOCS } from '@/lib/links';
 
 const downloads: { name: string; type: string; revision: string; href?: string }[] = [
   {
@@ -60,7 +61,7 @@ export default function DownloadsList() {
       ))}
     </ul>
     <p className="type-caption mt-4">
-      Printer profiles, print settings and user guides are at <a href="https://z-cad.com/docs" className="underline underline-offset-2">z-cad.com/docs</a>. You need a free Z-CAD account to open them.
+      Printer profiles, print settings and user guides are at <a href={ZCAD_DOCS} className="underline underline-offset-2">z-cad.com/docs</a>. You need a free Z-CAD account to open them.
     </p>
     <p className="type-caption mt-2">
       Outgassing study: A. Domingues, A. Martínez-Carboneres and S. Carlson, “Evaluation of 3D-printed plastics for
