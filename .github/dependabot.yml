@@ -7,6 +7,11 @@ updates:
     groups:
       small-updates:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint 8 accepts TypeScript below 6.1 only, so a newer one can't be installed and the update run fails.
+      # When `npm view typescript-eslint peerDependencies` allows more, raise this number.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -8,6 +8,22 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 - `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that opens `/material` from `material.html` (Vercel does, through `cleanUrls`) and sends unknown addresses to `404.html`. Two things do **not** travel inside that folder: the preview password (`middleware.ts`) and the security headers (`vercel.json`). Both run only on Vercel, so a build served from anywhere else has no password and no security headers. Deploy to Vercel until launch — see "Private test site (Vercel only)" below.
 - The site loads video thumbnails and videos from YouTube. Everything else, fonts included, comes from the site itself.
 
+## How pages load
+
+Home is part of the main script. Every other page is its own small file, loaded when someone opens it (`lazy` in `src/router.tsx`). The build also names that file in the page's HTML, so the browser fetches both at once.
+
+We measured whether that is worth keeping. Time until the first words show, middle of 15 loads:
+
+| First page opened | One big script | Separate files | Separate files, named in the HTML |
+| --- | --- | --- | --- |
+| Home | 1.39 s | 1.30 s | 1.29 s |
+| Filament | 1.38 s | 1.48 s | 1.34 s |
+| Contact | 1.31 s | 1.39 s | 1.23 s |
+
+Separate files alone made Home faster and every other page slower, because the browser learned about the second file only after it had run the first. Naming it in the HTML removes that wait, so the third column is what the site does now.
+
+The numbers are from December 31, 2026, in Chrome with a simulated slow phone (1.6 Mbps, 150 ms delay, a processor 4 times slower). Real visits will differ.
+
 ## Keep it up to date
 
 - Every month, run `npm audit` and `npm outdated`. Update with `npm update`, then run the checks under "Publish a change".
