@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
-import { Link } from 'react-router';
 import { Download } from 'lucide-react';
 import { cx } from '@/lib/cx';
+import SiteLink from './SiteLink';
 
 type Variant = 'primary' | 'outline' | 'cream' | 'download';
 
@@ -23,12 +23,9 @@ const variants: Record<Variant, string> = {
 
 export default function Button({ variant = 'primary', className, children, ...props }: LinkProps | ButtonProps) {
   const classes = cx(buttonBase, variants[variant], className);
-  const isDownload = variant === 'download';
-  // A file is not a page of the site, so the router can't open it.
-  const isFile = isDownload || props.href?.startsWith('/downloads/');
   const content = (
     <>
-      {isDownload && <Download className="size-4" aria-hidden="true" />}
+      {variant === 'download' && <Download className="size-4" aria-hidden="true" />}
       {children}
     </>
   );
@@ -39,17 +36,10 @@ export default function Button({ variant = 'primary', className, children, ...pr
       </button>
     );
   }
-  if (props.href.startsWith('/') && !isFile) {
-    const { href: to, ...rest } = props;
-    return (
-      <Link to={to} {...rest} className={classes}>
-        {content}
-      </Link>
-    );
-  }
+  const { href, ...rest } = props;
   return (
-    <a {...props} className={classes} download={isFile || undefined}>
+    <SiteLink to={href} {...rest} className={classes}>
       {content}
-    </a>
+    </SiteLink>
   );
 }

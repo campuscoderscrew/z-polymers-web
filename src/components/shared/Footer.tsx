@@ -1,7 +1,7 @@
-import { Link } from 'react-router';
 import Logo from '@/components/Logo';
 import { ADDRESS } from '@/lib/contact';
 import { DATA_SHEET } from '@/lib/downloads';
+import SiteLink from './SiteLink';
 
 const columns: { heading: string; links: [string, string][] }[] = [
   {
@@ -44,15 +44,9 @@ export default function Footer() {
             <ul className="mt-2 md:space-y-1">
               {links.map(([to, label]) => (
                 <li key={label}>
-                  {to.startsWith('/downloads/') ? (
-                    <a href={to} download className="tap-target text-fg no-underline hover:text-link-hover">
-                      {label}
-                    </a>
-                  ) : (
-                    <Link to={to} className="tap-target text-fg no-underline hover:text-link-hover">
-                      {label}
-                    </Link>
-                  )}
+                  <SiteLink to={to} className="tap-target text-fg no-underline hover:text-link-hover">
+                    {label}
+                  </SiteLink>
                 </li>
               ))}
             </ul>
