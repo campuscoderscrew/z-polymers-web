@@ -124,10 +124,25 @@ for (const path of paths) {
             : [];
         });
 
-        return { hardToTap, cutOff, tinyText, emptyBoxes, longLines, longCentered, uneven, fakedFont, crowded, splitNames, croppedPhotos, unevenDrawings };
+        // A lone card on the left with nothing beside it looks unfinished on a wide screen. A centered one has room on both sides.
+        const oneSided = all('main .container-site').flatMap((band) => {
+          const blocks = [...band.querySelectorAll('.bg-surface, img, video')].filter((element) => box(element).width > 0);
+          if (blocks.length !== 1 || !blocks[0].matches('.bg-surface')) return [];
+          const card = box(blocks[0]);
+          const beside = [...band.querySelectorAll('*')]
+            .filter(ownText)
+            .map(box)
+            .some((words) => words.left >= card.right && words.top < card.bottom && words.bottom > card.top);
+          const left = card.left - box(band).left;
+          const right = box(band).right - card.right;
+          return !beside && right - left > box(band).width / 4 ? [`${name(blocks[0])}: ${Math.round(right)}px empty on the right`] : [];
+        });
+
+        return { oneSided, hardToTap, cutOff, tinyText, emptyBoxes, longLines, longCentered, uneven, fakedFont, crowded, splitNames, croppedPhotos, unevenDrawings };
       },
       { smallest: hasTouch ? THUMB : MOUSE, longest: LONGEST_LINE, smallestText: SMALLEST_TEXT, centeredLines: CENTERED_LINES, wordGap: WORD_GAP },
     );
+    expect.soft(problems.oneSided, 'empty beside a card').toEqual([]);
     expect.soft(problems.hardToTap, 'too small to tap').toEqual([]);
     expect.soft(problems.cutOff, 'hidden until you scroll sideways').toEqual([]);
     expect.soft(problems.tinyText, 'too small to read').toEqual([]);

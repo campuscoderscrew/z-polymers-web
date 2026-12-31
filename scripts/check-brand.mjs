@@ -64,8 +64,19 @@ for (const file of pages) {
   }
 }
 
-// The site shows these as raw symbols. See "Add a news post" in docs/HANDOFF.md.
-const UNSUPPORTED = /^(?:#(?!# )|[-*+] |\d+\. ).*$|!?\[[^\]\n]+\]\([^)\n]*\)|\*\*[^*\n]+\*\*/m;
+// The site shows these as raw symbols, or as a long address. See "Add a news post" in docs/HANDOFF.md.
+const UNSUPPORTED = new RegExp(
+  [
+    /^(?:#(?!# )|[-*+] |\d+\. ).*$/, // lists and other headings
+    /!\[[^\]\n]*\]\([^)\n]*\)/, // pictures
+    /\[[^\]\n]+\]\((?!https:\/\/[^\s)]+\))[^)\n]*\)/, // links to anything but https://
+    /(?<!\]\()https?:\/\/\S+/, // bare addresses
+    /\*\*[^*\n]+\*\*/, // bold
+  ]
+    .map(({ source }) => source)
+    .join('|'),
+  'm',
+);
 
 const RETIRED = [
   [/Suite 206/, 'the address is Suite 103'],
@@ -85,7 +96,7 @@ for (const file of walk(join(root, 'src'))) {
   if (file.endsWith('.md')) {
     try {
       const symbols = parsePost(file, src).body.match(UNSUPPORTED);
-      if (symbols) report(file, lineOf(src, src.indexOf(symbols[0])), `"${symbols[0].slice(0, 40)}": posts can only have paragraphs and ## headings`);
+      if (symbols) report(file, lineOf(src, src.indexOf(symbols[0])), `"${symbols[0].slice(0, 40)}": posts can only have paragraphs, ## headings and [words](https://...) links`);
     } catch (error) {
       report(file, 1, error.message.replace(file, '').replace('  ', ' '));
     }

@@ -20,7 +20,7 @@ Z-Polymers, a materials science company that participated in the first PAFF prog
 
 "AFFOA has been instrumental in supporting our vision to create high-performance, Tullomer™ fabrics for clean energy and filtration applications," said Dr. Mike Zimmerman, CEO and Founder of Z-Polymers. "With PAFF 2.0, we are excited to take the next step toward domestic scale-up and forge meaningful partnerships across the U.S. textile supply chain."
 
-For more information on AFFOA's PAFF program and awardees, visit: https://affoa.org/opportunities
+For more information on AFFOA's PAFF program and awardees, visit: [the program page](https://affoa.org/home/product-accelerator-for-functional-fabrics-3-0/) and [the first awardees](https://affoa.org/affoa-announces-first-awardees-of-product-accelerator-for-functional-fabrics-paff-program/)
 
 ## About AFFOA
 

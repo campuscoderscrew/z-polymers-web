@@ -7,17 +7,17 @@ import Unbroken from '@/components/shared/Unbroken';
 import NotFound from '@/pages/NotFound';
 import { formatDate, news } from '@/lib/news';
 
-/** Turns each address in a post into a link. A period or bracket after it belongs to the sentence. */
+/** Text from a post, where [words](https://address) is a link and Z-Polymers stays on one line. */
 const withLinks = (text: string) =>
-  text.split(/(https:\/\/\S*[^\s.,;:!?)'"”])/).map((part, i) =>
-    i % 2 ? (
-      <a key={i} href={part} className="[overflow-wrap:anywhere] underline underline-offset-2">
-        {part}
+  text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/).map((part, i) => {
+    if (i % 2 === 0) return <Unbroken key={i}>{part}</Unbroken>;
+    const [words, address] = part.slice(1, -1).split('](');
+    return (
+      <a key={i} href={address} className="underline underline-offset-2">
+        <Unbroken>{words}</Unbroken>
       </a>
-    ) : (
-      part
-    ),
-  );
+    );
+  });
 
 export default function NewsPost() {
   const { slug } = useParams();
@@ -42,7 +42,7 @@ export default function NewsPost() {
             {post.body.split(/(?:\r?\n){2,}/).map((block, i) =>
               block.startsWith('## ') ? (
                 <h2 key={i} className="type-card mt-4">
-                  {block.slice(3)}
+                  <Unbroken>{block.slice(3)}</Unbroken>
                 </h2>
               ) : (
                 <p key={i} className="type-body">
