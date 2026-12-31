@@ -45,7 +45,7 @@ export default function Footer() {
             <ul className="mt-2 md:space-y-1">
               {links.map(([to, label]) => (
                 <li key={label}>
-                  <SiteLink to={to} className="tap-target text-fg no-underline hover:text-link-hover">
+                  <SiteLink to={to} className="text-fg no-underline hover:text-link-hover">
                     {label}
                   </SiteLink>
                 </li>

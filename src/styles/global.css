@@ -293,7 +293,6 @@
   font-size: 1rem;
   line-height: 1.75;
   color: var(--z-fg);
-  max-width: 68ch;
   overflow-wrap: anywhere;
 }
 
@@ -303,7 +302,6 @@
   font-size: 0.8125rem; /* 13px */
   line-height: 1.5;
   color: var(--z-fg-muted);
-  max-width: 68ch;
 }
 
 /* A link that stands alone, outside a sentence. On a phone it is tall enough for a thumb. */

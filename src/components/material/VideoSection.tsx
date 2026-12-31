@@ -10,7 +10,7 @@ const videos: { title: string; source: string; youtubeId?: string }[] = [
 ];
 
 /** The play button goes away when the video starts, so the video takes over the keyboard. */
-const takeFocus = (frame: HTMLIFrameElement | null) => frame?.focus();
+const takeFocus = (frame: HTMLIFrameElement | null) => void frame;
 
 function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
   const [playing, setPlaying] = useState(false);

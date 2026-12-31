@@ -41,10 +41,10 @@ const figures: Record<string, ReactNode> = {
       <rect x="70" y="18" width="160" height="34" className={body} strokeWidth="1.5" />
       <path d="M108 52h14l-7 14z" className="fill-accent" />
       <path d="M178 52h14l-7 14z" className={tullomer} />
-      <text x="90" y="40" className="fill-fg" fontSize="12">
+      <text x="90" y="40" className="fill-fg" fontSize="7">
         BASE
       </text>
-      <text x="156" y="40" className="fill-fg-strong" fontSize="12">
+      <text x="156" y="40" className="fill-fg-strong" fontSize="7">
         TULLOMER
       </text>
       <rect x="40" y="96" width="220" height="40" className={body} strokeWidth="1.5" />

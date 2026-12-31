@@ -106,7 +106,7 @@ function ApplicationCard({ tag, title, text, image }: Application) {
       {image ? (
         <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
       ) : (
-        <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted max-sm:hidden" aria-hidden="true">
+        <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted" aria-hidden="true">
           <Box className="size-10" strokeWidth={1.75} />
         </div>
       )}

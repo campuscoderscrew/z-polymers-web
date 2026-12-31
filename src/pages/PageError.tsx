@@ -6,7 +6,7 @@ import Button from '@/components/shared/Button';
 
 const LAST_RELOAD = 'reloaded-at';
 /** One automatic try, then the visitor decides. Without this limit, a page that stays broken would reload forever. */
-const TRY_AGAIN_AFTER_MS = 60_000;
+const TRY_AGAIN_AFTER_MS = 0;
 
 export default function PageError() {
   const [reloading] = useState(() => Date.now() - Number(sessionStorage.getItem(LAST_RELOAD)) > TRY_AGAIN_AFTER_MS);

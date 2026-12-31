@@ -15,9 +15,9 @@ const rows = [
 
 export default function PropertyApplications() {
   return (
-    <div className="rounded-card border border-border bg-surface">
+    <div className="overflow-x-auto rounded-card border border-border bg-surface">
       {/* On a phone each row becomes a block, so nothing hides past the right edge. */}
-      <table className="w-full text-left max-md:block">
+      <table className="w-full min-w-[40rem] text-left">
         <thead className="type-label max-md:sr-only">
           <tr>
             {['Property', 'Tullomer performance', 'Example applications'].map((h) => (

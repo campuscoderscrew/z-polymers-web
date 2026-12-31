@@ -60,7 +60,7 @@ export default function StrengthBarChart() {
             {Array.from({ length: TICKS + 1 }, (_, i) => (
               <span
                 key={i}
-                className={`type-caption absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
+                className={`type-caption mr-9 absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
                 style={{ left: `${(i / TICKS) * 100}%` }}
               >
                 {Math.round((max / TICKS) * i)}
