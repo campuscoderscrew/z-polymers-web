@@ -1,6 +1,6 @@
 /** Draws every page to HTML, the way a visitor first gets it, and checks what the words and buttons promise. */
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createElement, type ComponentType } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -86,5 +86,65 @@ test('a page has one filled button for each place it sends people', () => {
     const filled = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => /\bbg-steel\b/.test(attribute(tag, 'class') ?? '')).map(([tag]) => attribute(tag, 'href'));
     const twice = filled.filter((to, i) => filled.indexOf(to) !== i);
     assert.deepEqual(twice, [], `${part}: two filled buttons open the same place, so neither stands out. Make one variant="outline".`);
+  }
+});
+
+test('a label above a heading adds something the page title has not said', () => {
+  for (const [part, html] of drawn) {
+    const page = html.match(/aria-current="page"[^>]*>([^<]+)/)?.[1];
+    const labels = [...html.matchAll(/<p class="type-label[^>]*>([^<]+)<\/p>/g)].map(([, label]) => label);
+    assert.ok(!page || !labels.includes(page), `${part}: a section is labeled "${page}", which is already the title of the page. Remove the label.`);
+  }
+});
+
+/** What Z-Polymers asked the site to say, and where. A redesign may move these. Nothing may drop them. */
+const ASKED_FOR: [what: string, parts: string[], wanted: RegExp][] = [
+  ['both products are on Home', ['Home'], /Filament for 3D printing.*Fiber for textiles/],
+  ['reinforcement is the most economical way', ['Home', 'ZCad'], /most economical way to make continuous-fiber-strength parts on stock, open-source hardware/],
+  ['the outgassing claim has its approved limit', ['Home', 'Applications'], /of any commercially available 3D printed polymer/],
+  ['heat deflection temperature is 180 °C', ['Home', 'Material'], /Heat deflection temperature 180 °C/],
+  ['the strength comparison is public', ['Home'], /250 MPa PEI GF30 145 PEEK CF20 126 PEEK 100/],
+  ['the reinforcement chart shows averages', ['ZCad'], /111 MPa.*140 MPa.*168 MPa.*137 MPa.*Average tensile strength/],
+  ['the strength next to steel is about the fiber', ['Fiber'], /6 times stronger than common steel/],
+  ['the founder and the Innovation Hub', ['Home', 'About'], /founded by Mike Zimmerman, PhD.*UMass Lowell Innovation Hub/],
+  ['the address is Suite 103', ['Contact'], /110 Canal Street, Suite 103/],
+];
+const LINKS_ASKED_FOR: [what: string, parts: string[], to: string][] = [
+  ['the free Z-CAD app', ['Home', 'ZCad'], 'https://z-cad.com'],
+  ['printing guides and profiles are on Z-CAD', ['Material', 'Resources'], 'https://z-cad.com/docs'],
+  ['the outgassing study is a download', ['Home', 'Material', 'Resources'], '/downloads/lund-tullomer-outgassing-2025.pdf'],
+  ['the chemical table is a download', ['Material', 'Resources'], '/downloads/tullomer-chemical-resistance-v1.pdf'],
+  ['the 50 g sample', ['WhereToBuy'], 'https://www.dynamism.com/material/material-brands/z-polymers/z-polymers-tullomer-50g.html'],
+  ['5 m lengths', ['WhereToBuy'], 'https://3dprintingcanada.com/products/z-polymers-tullomer-high-strength-filament-1-75mm-5-metres'],
+  ['messages go to the info inbox', ['Contact'], 'mailto:info@z-polymers.com'],
+];
+
+test('the site still says what Z-Polymers asked for', () => {
+  const page = (name: string) => drawn.get(`src/pages/${name}.tsx`) ?? assert.fail(`There is no page called ${name}`);
+  for (const [what, parts, wanted] of ASKED_FOR) {
+    for (const part of parts) assert.match(plain(page(part)), wanted, `${part} no longer says it: ${what}`);
+  }
+  for (const [what, parts, to] of LINKS_ASKED_FOR) {
+    for (const part of parts) assert.ok(page(part).includes(`href="${to}"`), `${part} no longer links to ${to}: ${what}`);
+  }
+  for (const [part, html] of drawn) {
+    if (!part.endsWith('/Fiber.tsx')) assert.doesNotMatch(plain(html), /times (?:stronger|the strength).{0,20}steel/i, `${part}: only the fiber is compared with steel this way`);
+  }
+  assert.ok(page('Resources').includes('/8T_hWH_OKig/'), 'Resources lost the 3D Printing Canada video');
+});
+
+test('text follows the sizes and spacing in the Z-Polymers brand guide', () => {
+  const styles = readFileSync('src/styles/global.css', 'utf8');
+  const wanted = {
+    'type-hero': ['weight: 600', '48–62px', 'line-height: 1.1;'],
+    'type-section': ['weight: 500', '30–38px', 'line-height: 1.2;'],
+    'type-card': ['weight: 600', '18–22px', 'line-height: 1.3;'],
+    'type-label': ['weight: 600', '0.8125rem', 'letter-spacing: 0.14em', 'uppercase'],
+    'type-body': ['weight: 400', 'font-size: 1rem', 'line-height: 1.75', 'max-width: 68ch'],
+    'type-caption': ['weight: 400', '0.8125rem', 'line-height: 1.6;', 'max-width: 68ch'],
+  };
+  for (const [name, rules] of Object.entries(wanted)) {
+    const style = styles.split(`@utility ${name} {`)[1]?.split('}')[0] ?? '';
+    for (const rule of rules) assert.ok(style.includes(rule), `${name} in global.css should have ${rule}, from page 3 of the brand guide`);
   }
 });
