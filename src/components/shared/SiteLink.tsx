@@ -5,16 +5,17 @@ type Props = { to: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'hre
 
 /** A link to a page of this site, a file in /downloads/ or another site. Only this component needs to know the difference. */
 export default function SiteLink({ to, children, ...props }: Props) {
-  if (to.startsWith('/downloads/') || !to.startsWith('/')) {
+  const isFile = to.startsWith('/downloads/');
+  if (to.startsWith('/') && !isFile) {
     return (
-      <a href={to} download={to.startsWith('/') || undefined} {...props}>
+      <Link to={to} {...props}>
         {children}
-      </a>
+      </Link>
     );
   }
   return (
-    <Link to={to} {...props}>
+    <a href={to} download={isFile || undefined} {...props}>
       {children}
-    </Link>
+    </a>
   );
 }

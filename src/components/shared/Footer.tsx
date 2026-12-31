@@ -1,8 +1,8 @@
 import Logo from '@/components/Logo';
 import { ADDRESS } from '@/lib/contact';
 import { DATA_SHEET } from '@/lib/downloads';
-import SiteLink from './SiteLink';
 import { ZCAD_APP, ZCAD_DOCS } from '@/lib/links';
+import SiteLink from './SiteLink';
 
 const columns: { heading: string; links: [string, string][] }[] = [
   {
