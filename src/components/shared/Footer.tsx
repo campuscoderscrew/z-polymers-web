@@ -29,7 +29,7 @@ export default function Footer() {
           <p className="mt-4 max-w-xs text-sm">
             Advanced polymers for demanding applications. Developed in Lowell, Massachusetts. Made in the USA.
           </p>
-          <ul className="mt-2 flex flex-wrap gap-x-4 text-sm">
+          <ul className="mt-2 grid w-fit grid-cols-2 gap-x-6 text-sm">
             {social.map(([href, label]) => (
               <li key={label}>
                 <a href={href} className="tap-target text-fg no-underline hover:text-link-hover">

@@ -10,7 +10,8 @@ type Application = {
   tag: Use;
   title: string;
   text: string;
-  image?: { src: string; alt: string; caption?: string };
+  /** Square, with the whole part inside the circle it's shown in. */
+  image?: { src: string; alt: string };
   /** Shown on Home. */
   featured?: boolean;
 };
@@ -32,7 +33,7 @@ const applications: Application[] = [
     tag: 'Pure Tullomer',
     title: 'Gears, pulleys and sprockets',
     featured: true,
-    image: { src: '/images/applications/gears.jpg', alt: 'Two 3D printed gears with raised hubs, side by side', caption: 'Left: pure Tullomer. Right: polycarbonate reinforced with Tullomer.' },
+    image: { src: '/images/applications/gears.jpg', alt: 'Cream 3D printed gear with a raised hub' },
     text: 'Strong, wear-resistant gears printed on demand instead of machined.',
   },
   {
@@ -112,7 +113,6 @@ function ApplicationCard({ tag, title, text, image }: Application) {
             <Box className="size-10" strokeWidth={1.75} />
           </div>
         )}
-        {image?.caption && <p className="type-caption">{image.caption}</p>}
         <p className="type-label">{tag}</p>
         <h3 className="type-card">{title}</h3>
       </div>

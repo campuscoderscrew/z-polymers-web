@@ -33,9 +33,9 @@ const groups: { title: string; rows: { label: string; path: string }[] }[] = [
 
 export default function SpecTable() {
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid gap-6 lg:grid-cols-2">
       {groups.map((group) => (
-        <article key={group.title} className="rounded-card border border-border bg-surface p-6 md:p-8">
+        <article key={group.title} className="rounded-card border border-border bg-surface p-6 md:p-8 lg:first:row-span-2">
           <h3 className="type-card">{group.title}</h3>
           <dl className="mt-4 divide-y divide-border">
             {group.rows.map(({ label, path }) => {
@@ -56,7 +56,7 @@ export default function SpecTable() {
           </dl>
         </article>
       ))}
-      <p className="type-caption lg:col-span-3">
+      <p className="type-caption lg:col-span-2">
         Mechanical values are minimums measured on printed specimens. Tullomer is strongest along its printed layers (X
         and Y); strength between layers (Z) is significantly lower. Full test conditions are in the data sheet.
       </p>

@@ -114,7 +114,7 @@ export default function PrinterChecker() {
                 return (
                   <li key={check.label} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-3 border-t border-border py-3">
                     <Icon className={cx('mt-0.5 size-5', className)} strokeWidth={1.75} aria-hidden="true" />
-                    <p className="font-semibold text-fg-strong">
+                    <p className="font-display font-semibold text-fg-strong">
                       {check.label} <span className={cx('type-caption', className)}>· {word}</span>
                     </p>
                   </li>

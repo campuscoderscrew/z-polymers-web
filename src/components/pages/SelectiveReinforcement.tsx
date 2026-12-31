@@ -33,8 +33,8 @@ export default function SelectiveReinforcement() {
             <img
               src="/images/applications/wing-section.jpg"
               alt="Cut end of a 3D printed wing section showing its internal ribs"
-              width={1200}
-              height={900}
+              width={640}
+              height={640}
               loading="lazy"
               decoding="async"
               className="size-48 rounded-full object-cover"
