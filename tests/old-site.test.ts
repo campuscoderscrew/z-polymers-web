@@ -51,7 +51,7 @@ test('a redirect never hides a page or leads to another redirect', () => {
 });
 
 test('the host and the router send old addresses to the same page', () => {
-  for (const [from, to] of movedPages) {
+  for (const [from, to] of Object.entries(movedPages)) {
     // Some browsers and servers write "™" as "%E2%84%A2".
     for (const address of [from, encodeURI(from)]) assert.equal(redirectFor(address), to, `${address} in vercel.json`);
   }

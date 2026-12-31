@@ -28,7 +28,7 @@ export const router = createBrowserRouter([
           { path: '/contact', lazy: page(() => import('./pages/Contact')) },
           { path: '/careers', lazy: page(() => import('./pages/Careers')) },
           { path: '/where-to-buy', lazy: page(() => import('./pages/WhereToBuy')) },
-          ...movedPages.map(([path, to]) => ({ path, element: <Moved to={to} /> })),
+          ...Object.entries(movedPages).map(([path, to]) => ({ path, element: <Moved to={to} /> })),
           { path: '*', element: <NotFound /> },
         ],
       },
