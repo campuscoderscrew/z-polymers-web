@@ -27,15 +27,19 @@ export default function PrinterChecker() {
   const [enclosed, setEnclosed] = useState(false);
   const [dual, setDual] = useState(false);
 
+  // An empty form hasn't failed anything yet.
+  const started = Boolean(nozzle || bed || enclosed || dual);
+  const ticked = (yes: boolean): Status => (yes ? 'ok' : started ? 'bad' : 'unknown');
+
   const checksFor = (way: 'pure' | 'reinforcement'): Check[] => [
     { label: `Nozzle reaches ${spec(`filament.printerRequirements.${way}.nozzleTemp`)}`, status: atLeast(nozzle, needs[way].nozzleTemp.value) },
     { label: `Bed reaches ${spec(`filament.printerRequirements.${way}.bedTemp`)}`, status: atLeast(bed, needs[way].bedTemp.value) },
-    { label: 'Enclosure', status: enclosed ? 'ok' : 'bad' },
+    { label: 'Enclosure', status: ticked(enclosed) },
   ];
   const pure = checksFor('pure');
   const reinforcement: Check[] = [
     ...checksFor('reinforcement'),
-    { label: 'Two nozzles or a tool changer', status: dual ? 'ok' : 'bad' },
+    { label: 'Two nozzles or a tool changer', status: ticked(dual) },
   ];
   const ways = [
     { title: 'Pure Tullomer parts', note: 'Pure Tullomer prints from one nozzle.', checks: pure },

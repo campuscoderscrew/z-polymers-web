@@ -118,8 +118,10 @@ test('the printer check follows the published limits', async ({ page }) => {
   const nozzle = form.getByLabel(/nozzle temperature/);
   const bed = form.getByLabel(/bed temperature/);
   await expect(page.getByText(/Enter your nozzle and bed temperatures/)).toBeVisible();
+  await expect(page.getByText('· Not met'), 'nothing is entered, so nothing has failed').toHaveCount(0);
 
   await nozzle.fill('325');
+  await expect(page.getByText('· Not met').first()).toBeVisible();
   await bed.fill('120');
   await form.getByLabel('It has an enclosure').check();
   await expect(page.getByText('Your printer can print pure Tullomer.')).toBeVisible();
