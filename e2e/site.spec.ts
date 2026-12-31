@@ -130,7 +130,7 @@ test('the contact form reports errors and never shows an outdated message', asyn
   const copy = form.locator('pre');
 
   await submit.click();
-  await expect(form.getByLabel(/^Name/)).toBeFocused();
+  await expect(form.getByLabel(/^Job title/)).toBeFocused();
   await expect(form.getByText('Enter your job title.')).toBeVisible();
 
   await form.getByLabel(/^Name/).fill('Ana');

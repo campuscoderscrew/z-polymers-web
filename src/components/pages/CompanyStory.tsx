@@ -32,10 +32,10 @@ export default function CompanyStory() {
           <p className="type-caption">Developed in Lowell, Massachusetts. Made in the USA.</p>
         </div>
         <img
-          src="/images/printing-tullomer.jpg"
-          alt="A desktop 3D printer laying down a honeycomb panel in Tullomer"
-          width={1200}
-          height={900}
+          src="/images/team-measuring-filament.jpg"
+          alt="Two people in lab coats and gloves measuring filament from a spool with calipers"
+          width={1255}
+          height={598}
           loading="lazy"
           decoding="async"
           className="aspect-video w-full rounded-card object-cover"
