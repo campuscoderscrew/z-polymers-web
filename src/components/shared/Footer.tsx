@@ -2,13 +2,14 @@ import Logo from '@/components/Logo';
 import { ADDRESS } from '@/lib/contact';
 import { DATA_SHEET } from '@/lib/downloads';
 import SiteLink from './SiteLink';
+import { ZCAD_APP, ZCAD_DOCS } from '@/lib/links';
 
 const columns: { heading: string; links: [string, string][] }[] = [
   {
     heading: 'Tullomer',
     links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], [DATA_SHEET, 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
   },
-  { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], ['https://z-cad.com', 'Web app'], ['https://z-cad.com/docs', 'Printer profiles']] },
+  { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], [ZCAD_APP, 'Web app'], [ZCAD_DOCS, 'Printer profiles']] },
   { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact?topic=reseller', 'Become a reseller']] },
 ];
 

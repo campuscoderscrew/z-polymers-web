@@ -2,6 +2,7 @@ import { Globe, Monitor, type LucideIcon } from 'lucide-react';
 import ZcadPreview from '@/components/home/ZcadPreview';
 import CardLink from '@/components/shared/CardLink';
 import SectionHeading from '@/components/shared/SectionHeading';
+import { ZCAD_APP } from '@/lib/links';
 
 const chips = ['Free', 'Exports 3MF', 'Stock printer hardware'];
 
@@ -11,7 +12,7 @@ const forms: { icon: LucideIcon; status: string; title: string; text: string; ct
     status: 'Live',
     title: 'Z-CAD Web App',
     text: 'The full Z-CAD toolset in your browser: ranges, pillars, keep-out zones, per-layer overrides and reinforcement statistics. Needs a free account.',
-    cta: { label: 'Open the web app', to: 'https://z-cad.com' },
+    cta: { label: 'Open the web app', to: ZCAD_APP },
   },
   {
     icon: Monitor,

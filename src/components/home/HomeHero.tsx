@@ -4,6 +4,7 @@ import ZcadPreview from '@/components/home/ZcadPreview';
 import { DATA_SHEET } from '@/lib/downloads';
 import { spec } from '@/lib/specs';
 import Eyebrow from '@/components/shared/Eyebrow';
+import { ZCAD_APP } from '@/lib/links';
 
 const chips = ['Dual-nozzle or tool changer', `${spec('filament.printerRequirements.nozzleTemp')} nozzle`, 'No dry box needed'];
 const rise = 'block motion-safe:animate-[rise_0.8s_cubic-bezier(.2,.7,.2,1)_both]';
@@ -26,7 +27,7 @@ export default function HomeHero() {
           {spec('filament.weightVsSteel')} the weight of steel. Print it pure to replace PEEK and ULTEM, or use Z-CAD to reinforce the parts you already make.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button href="https://z-cad.com">
+          <Button href={ZCAD_APP}>
             Reinforce a part, free <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
           </Button>
           <Button variant="outline" href={DATA_SHEET} className="max-sm:hidden">
