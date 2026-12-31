@@ -2,6 +2,8 @@ import Seo from '@/components/Seo';
 import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
 import SpecRail from '@/components/shared/SpecRail';
+import StrengthBarChart from '@/components/shared/StrengthBarChart';
+import PureVsMmpCards from '@/components/home/PureVsMmpCards';
 import SpecTable from '@/components/material/SpecTable';
 import WhyReplaceMetals from '@/components/material/WhyReplaceMetals';
 import DownloadsList from '@/components/material/DownloadsList';
@@ -33,13 +35,17 @@ export default function Material() {
       <Band heading={{ label: 'Specifications', title: 'At a glance' }}>
         <SpecTable />
       </Band>
-      <Band tone="alt" heading={{
+      <Band tone="alt">
+        <StrengthBarChart />
+      </Band>
+      <Band heading={{
           label: 'Compared with metals',
           title: 'Why replace aluminum and steel',
           intro: 'Against aluminum, stainless steel and magnesium, Tullomer parts are lighter, resist corrosion and come off the printer ready to use.',
         }}>
         <WhyReplaceMetals />
       </Band>
+      <PureVsMmpCards tone="alt" />
       <Band heading={{
           label: 'Applications',
           title: 'What each property is good for',
