@@ -24,6 +24,14 @@ const learnedTheHardWay = [
     selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
     message: 'This runs whatever HTML it is given. Render text or components instead.',
   },
+  {
+    selector: "JSXAttribute[name.name='target']",
+    message: 'Links on this site open in the same tab, so the Back button always works. Leave the choice to the visitor.',
+  },
+  {
+    selector: "CallExpression[callee.property.name='open'][callee.object.name='window']",
+    message: 'This opens a new tab, so the Back button stops working. Use a link.',
+  },
 ];
 
 export default defineConfig([

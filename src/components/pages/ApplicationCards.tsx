@@ -144,7 +144,7 @@ export default function ApplicationCards({ featured = false }: { featured?: bool
                 className="aspect-[16/10] w-full object-cover"
               />
             ) : (
-              <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted" aria-hidden="true">
+              <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted max-sm:hidden" aria-hidden="true">
                 <Box className="size-10" strokeWidth={1.75} />
               </div>
             )}

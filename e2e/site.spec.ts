@@ -225,3 +225,18 @@ test('link previews get the right words without running the site', async ({ page
   await expect(page.locator('meta[name=description]')).toHaveCount(1);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'About | Z-Polymers');
 });
+
+test('playing a video keeps the keyboard where it was', async ({ page }) => {
+  await page.goto('/resources');
+  await page.getByRole('button', { name: /^Play video/ }).first().press('Enter');
+  await expect(page.locator('iframe')).toBeFocused();
+});
+
+test('the scale under the strength chart is as wide as its bars', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const chart = page.locator('figure', { hasText: 'Tensile strength, MPa' });
+  const longestBar = (await chart.getByRole('listitem').first().locator('[style*="width: 100%"]').boundingBox())!;
+  const lastMark = (await chart.getByText('250 MPa').last().boundingBox())!;
+  expect(Math.abs(longestBar.x + longestBar.width - (lastMark.x + lastMark.width))).toBeLessThan(2);
+});

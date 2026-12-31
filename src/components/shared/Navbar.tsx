@@ -13,7 +13,7 @@ export default function Navbar() {
               end
               className={({ isActive }) =>
                 cx(
-                  'font-display font-semibold',
+                  'tap-target font-display font-semibold',
                   isActive
                     ? 'text-fg-strong underline decoration-accent decoration-2 underline-offset-8'
                     : 'text-fg no-underline hover:text-link-hover',

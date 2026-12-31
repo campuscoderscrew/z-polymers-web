@@ -19,7 +19,6 @@ export default function Applications() {
         />
       </Band>
       <Band tone="alt" heading={{
-          label: 'Applications',
           title: 'Parts already in development',
           intro: 'From UHV fixtures to reinforced TPU belts, these are the parts engineers are printing and testing in Tullomer today.',
         }}>

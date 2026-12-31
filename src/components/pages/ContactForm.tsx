@@ -132,7 +132,7 @@ export default function ContactForm() {
             Up to 1,000 characters.
           </p>
         </div>
-        <label className="flex items-center gap-3 text-fg">
+        <label className="flex min-h-11 items-center gap-3 text-fg">
           <input type="checkbox" name="updates" className="size-5 accent-steel" />
           Send me product updates and news.
         </label>

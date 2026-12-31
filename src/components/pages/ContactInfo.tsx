@@ -26,16 +26,16 @@ export default function ContactInfo() {
         <p className="type-caption">Visitors are welcome during normal business hours.</p>
       </Block>
       <Block icon={MessageCircle} label="Message">
-        <a href="https://wa.me/16179575058" className="text-accent hover:text-link-hover">
+        <a href="https://wa.me/16179575058" className="tap-target text-accent hover:text-link-hover">
           Message us on WhatsApp
         </a>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent [overflow-wrap:anywhere] hover:text-link-hover">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="tap-target text-accent [overflow-wrap:anywhere] hover:text-link-hover">
           {CONTACT_EMAIL}
         </a>
       </Block>
       <Block icon={Megaphone} label="Social and creators">
         <p className="type-body">Interested in collaborating on social media?</p>
-        <a href="mailto:socialmedia@z-polymers.com" className="text-accent [overflow-wrap:anywhere] hover:text-link-hover">
+        <a href="mailto:socialmedia@z-polymers.com" className="tap-target text-accent [overflow-wrap:anywhere] hover:text-link-hover">
           socialmedia@z-polymers.com
         </a>
       </Block>

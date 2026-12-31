@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg">
       <div className="container-site flex min-h-16 items-center justify-between gap-6 py-2">
-        <Link to="/" className="text-logo no-underline" aria-label="Z-Polymers home">
+        <Link to="/" className="tap-target text-logo no-underline" aria-label="Z-Polymers home">
           <Logo className="h-8" title="" />
         </Link>
         <div className="hidden items-center gap-8 min-[1000px]:flex">

@@ -122,6 +122,8 @@ test('the lint rules notice the mistake they are for', async () => {
   assert.match(await messages('src/lib/a.ts', "const link = 'x';\nwindow.location.href = link;"), /email app/);
   assert.match(await messages('src/lib/a.tsx', 'export const A = () => <video autoPlay muted />;'), /way to pause/);
   assert.match(await messages('src/lib/a.tsx', '/* eslint-disable */\nexport const A = () => <video autoPlay muted />;'), /way to pause/);
+  assert.match(await messages('src/lib/a.tsx', 'export const A = () => <a href="https://a.example" target="_blank">A</a>;'), /same tab/);
+  assert.match(await messages('src/lib/a.ts', "window.open('https://a.example');"), /new tab/);
   for (const off of ['skip', 'only', 'todo', 'fixme']) assert.match(await messages('tests/a.test.ts', `test.${off}('a', () => {});`), /switched-off/);
   assert.equal(await messages('tests/a.test.ts', "test('a', () => {});"), '');
 });
