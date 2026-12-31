@@ -22,6 +22,13 @@ const mistakes: Record<string, Mistake> = {
     from: "'Negligible",
     to: "'Up to 6 times stronger than common steel', 'Negligible",
   },
+  'a brand guide class that was renamed': {
+    script: 'brand',
+    expect: /BRAND\.md:\d+.*type-lede is not in/,
+    file: 'src/styles/global.css',
+    from: '@utility type-lede ',
+    to: '@utility type-intro ',
+  },
   'a script from another site': {
     script: 'content',
     expect: /csp \| index\.html \| https:\/\/stats\.example/,

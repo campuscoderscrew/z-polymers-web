@@ -103,6 +103,14 @@ for (const doc of ['README.md', 'BRAND.md', 'docs/HANDOFF.md']) {
   }
 }
 
+// The brand guide lists the classes by name, so a class that is renamed has to be renamed there too.
+const styles = readFileSync(join(root, 'src/styles/global.css'), 'utf8');
+const guide = readFileSync(join(root, 'BRAND.md'), 'utf8');
+for (const [, kind, name, at] of guide.matchAll(/`(bg|text|border|rounded|type)-([\w-]+)`/g).map((m) => [...m, m.index])) {
+  const source = { type: `@utility type-${name} `, rounded: `--radius-${name}:` }[kind] ?? `--color-${name}:`;
+  if (!styles.includes(source)) report(join(root, 'BRAND.md'), lineOf(guide, at), `${kind}-${name} is not in src/styles/global.css`);
+}
+
 if (errors.length) {
   console.error(`Brand check failed (${errors.length}):\n  ${errors.join('\n  ')}`);
   process.exit(1);
