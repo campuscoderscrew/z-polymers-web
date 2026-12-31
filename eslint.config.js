@@ -21,6 +21,10 @@ const learnedTheHardWay = [
     message: 'A video that starts by itself needs a way to pause it (WCAG 2.2.2). Add controls.',
   },
   {
+    selector: "JSXOpeningElement[name.name='a'] > JSXAttribute[name.name='href'][value.value=/^\\//]",
+    message: 'A plain <a> to our own page loads the whole site again. Use SiteLink.',
+  },
+  {
     selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
     message: 'This runs whatever HTML it is given. Render text or components instead.',
   },

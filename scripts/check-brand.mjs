@@ -75,6 +75,8 @@ const RETIRED = [
   [/wsimg\.com/, 'host files in public/downloads, not on GoDaddy'],
   [/Cathy Cecere|First published in Textile Technology Source/, 'no permission to repost this article yet'],
 ];
+/** Each outside address in the code, and the first file that typed it. */
+const typedIn = new Map();
 for (const file of walk(join(root, 'src'))) {
   const src = readFileSync(file, 'utf8');
   for (const m of src.matchAll(/['"](\/(?:images|downloads)\/[^'"]+)['"]/g)) {
@@ -90,6 +92,14 @@ for (const file of walk(join(root, 'src'))) {
   }
   const fact = !file.endsWith(join('lib', 'contact.ts')) && src.match(/Canal Street|info@z-polymers\.com/);
   if (fact) report(file, lineOf(src, fact.index), `"${fact[0]}": import it from @/lib/contact`);
+  if (/\.tsx?$/.test(file)) {
+    for (const m of src.matchAll(/(['"])(https:\/\/[^'"\s]+)\1/g)) {
+      const address = m[2];
+      if (!typedIn.has(address)) typedIn.set(address, file);
+      const first = typedIn.get(address);
+      if (first !== file) report(file, lineOf(src, m.index), `${address} is also in ${relative(root, first)}: put it in src/lib/links.ts`);
+    }
+  }
   for (const [pattern, why] of RETIRED) {
     const m = src.match(pattern);
     if (m) report(file, lineOf(src, m.index), `"${m[0]}": ${why}`);
