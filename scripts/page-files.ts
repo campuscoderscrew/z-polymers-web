@@ -54,11 +54,10 @@ export function pageFiles(root: string): { file: string; page: SeoProps; source:
       .filter((name) => name.endsWith(end))
       .map((name) => ({ name, source: readFileSync(join(root, folder, name), 'utf8') }));
 
-  const files = read('src/pages', '.tsx').flatMap(({ name, source }) => {
-    const page = readSeo(source);
-    if (page && name === 'NotFound.tsx') return [{ file: '404.html', page, source: `src/pages/${name}` }];
-    if (!page?.path) return [];
-    return [{ file: page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`, page, source: `src/pages/${name}` }];
+  const files = read('src/pages', '.tsx').flatMap(({ name, source: code }) => {
+    const page = readSeo(code);
+    const file = name === 'NotFound.tsx' ? '404.html' : page?.path === '/' ? 'index.html' : page?.path && `${page.path.slice(1)}.html`;
+    return page && file ? [{ file, page, source: `src/pages/${name}` }] : [];
   });
   const posts = read('src/content/news', '.md').map(({ name, source }) => {
     const { slug, title, summary } = parsePost(name, source);
