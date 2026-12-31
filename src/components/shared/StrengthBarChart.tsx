@@ -2,6 +2,8 @@ import { comparison, data, specMethod } from '@/lib/specs';
 import Eyebrow from '@/components/shared/Eyebrow';
 
 const TICKS = 5;
+/** A bar longer than this share of the chart has no room beside it, so its number goes inside. */
+const LONG_BAR = 0.85;
 
 export default function StrengthBarChart() {
   const others = comparison('tensileStrength');
@@ -41,7 +43,7 @@ export default function StrengthBarChart() {
                     r.us ? 'font-semibold text-bg' : 'text-fg-strong'
                   }`}
                   style={
-                    r.us || r.value > max * 0.85
+                    r.us || r.value > max * LONG_BAR
                       ? { right: `calc(100% - ${pct(r.value)} + 0.75rem)` }
                       : { left: `calc(${pct(r.value)} + 0.625rem)` }
                   }
