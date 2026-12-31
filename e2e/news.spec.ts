@@ -14,8 +14,10 @@ test('links in a news post show words, not an address', async ({ page }) => {
 for (const path of ['/resources', ...posts]) {
   test(`${path} never splits the company name in its news text`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator('article').first()).toBeVisible();
-    const canSplit = await page.locator('article :is(h1, h2, h3, p)').evaluateAll((blocks) =>
+    // A post, or the cards that lead to posts. Resources has cards for videos too.
+    const news = page.locator('article:has(h1, a[href^="/news/f/"])');
+    await expect(news.first()).toBeVisible();
+    const canSplit = await news.locator('h1, h2, h3, p').evaluateAll((blocks) =>
       blocks.flatMap((block) => {
         const texts = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
         const found: string[] = [];
