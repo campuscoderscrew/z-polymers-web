@@ -9,6 +9,9 @@ const videos: { title: string; source: string; youtubeId?: string }[] = [
   { title: 'This new filament is ridiculously strong', source: '3D Printing Canada', youtubeId: '8T_hWH_OKig' },
 ];
 
+/** The play button goes away when the video starts, so the video takes over the keyboard. */
+const takeFocus = (frame: HTMLIFrameElement | null) => frame?.focus();
+
 function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
   const [playing, setPlaying] = useState(false);
   return (
@@ -16,6 +19,7 @@ function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
       <div className="relative aspect-video bg-bg-alt">
         {playing && youtubeId ? (
           <iframe
+            ref={takeFocus}
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`}
             title={title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
