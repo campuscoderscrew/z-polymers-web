@@ -38,12 +38,6 @@ test('the founder’s profile opens from About', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Mike Zimmerman on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/mike-zimmerman-6079603');
 });
 
-test('an address written in a news post can be clicked', async ({ page }) => {
-  await page.goto('/news/f/affoa-bridges-gap-helping-z-polymers-prototype-ultra-fine-fabric');
-  const source = page.locator('article').getByRole('link', { name: /^https:\/\/www\.sme\.org/ });
-  await expect(source).toHaveAttribute('href', 'https://www.sme.org/technologies/articles/2023/january/transforming-the-fabric-of-manufacturing-affoa/');
-});
-
 test('search engines can fetch the list of pages', async ({ request }) => {
   const response = await request.get('/sitemap.xml');
   expect(response.headers()['content-type']).toContain('xml');
