@@ -10,7 +10,7 @@ const groups: { title: string; rows: { label: string; path: string }[] }[] = [
       { label: 'Flexural modulus', path: 'filament.flexuralModulus' },
       { label: 'Elongation at break', path: 'filament.elongationAtBreak' },
       { label: 'Density', path: 'filament.density' },
-      { label: 'Weight vs steel', path: 'filament.weightVsSteel' },
+      { label: 'Weight vs steel, approximate', path: 'filament.weightVsSteel' },
     ],
   },
   {

@@ -44,16 +44,7 @@ export default function Home() {
       <Band tone="alt">
         <StrengthBarChart />
       </Band>
-      <Band
-        heading={{
-          label: 'Two ways to use it',
-          title: 'Print it pure, or build it in',
-          intro:
-            'Pure Tullomer keeps every property of the material. Selective reinforcement puts Tullomer only where the strength is needed. It is the most economical way to make continuous-fiber-strength parts on stock, open-source hardware.',
-        }}
-      >
-        <PureVsMmpCards />
-      </Band>
+      <PureVsMmpCards />
       <Band
         tone="alt"
         heading={{

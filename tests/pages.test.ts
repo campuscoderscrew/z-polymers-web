@@ -100,13 +100,15 @@ test('a label above a heading adds something the page title has not said', () =>
 /** What Z-Polymers asked the site to say, and where. A redesign may move these. Nothing may drop them. */
 const ASKED_FOR: [what: string, parts: string[], wanted: RegExp][] = [
   ['both products are on Home', ['Home'], /Filament for 3D printing.*Fiber for textiles/],
-  ['reinforcement is the most economical way', ['Home', 'ZCad'], /most economical way to make continuous-fiber-strength parts on stock, open-source hardware/],
+  ['reinforcement is the most economical way', ['Home', 'Material', 'ZCad'], /most economical way to make continuous-fiber-strength parts on stock, open-source hardware/],
   ['the outgassing claim has its approved limit', ['Home', 'Applications'], /of any commercially available 3D printed polymer/],
   ['heat deflection temperature is 180 °C', ['Home', 'Material'], /Heat deflection temperature 180 °C/],
-  ['the strength comparison is public', ['Home'], /250 MPa PEI GF30 145 PEEK CF20 126 PEEK 100/],
+  ['the strength comparison is public', ['Home', 'Material'], /250 MPa PEI GF30 145 PEEK CF20 126 PEEK 100/],
   ['the reinforcement chart shows averages', ['ZCad'], /111 MPa.*140 MPa.*168 MPa.*137 MPa.*Average tensile strength/],
   ['the strength next to steel is about the fiber', ['Fiber'], /6 times stronger than common steel/],
   ['the founder and the Innovation Hub', ['Home', 'About'], /founded by Mike Zimmerman, PhD.*UMass Lowell Innovation Hub/],
+  ['the weight next to steel is "about" one sixth', ['Home'], /about 1\/6 the weight of steel/],
+  ['pure parts and reinforced parts need different printers', ['Home'], /325 °C to 350 °C and a bed at 120 °C.*300 °C nozzle and a 110 °C bed/],
   ['the three partners', ['Home', 'About'], /Our partners in growth AFFOA Advanced Functional Fabrics of America UMass Lowell Innovation Hub UMass Lowell/],
   ['the address is Suite 103', ['Contact'], /110 Canal Street, Suite 103/],
 ];
@@ -132,6 +134,7 @@ test('the site still says what Z-Polymers asked for', () => {
     if (!part.endsWith('/Fiber.tsx')) assert.doesNotMatch(plain(html), /times (?:stronger|the strength).{0,20}steel/i, `${part}: only the fiber is compared with steel this way`);
   }
   assert.ok(page('Resources').includes('/8T_hWH_OKig/'), 'Resources lost the 3D Printing Canada video');
+  assert.ok(page('Fiber').includes('/cSQTCAYllfw/'), 'Fiber lost the video that z-polymers.com shows under "Stronger than steel"');
 });
 
 test('text follows the sizes and spacing in the Z-Polymers brand guide', () => {

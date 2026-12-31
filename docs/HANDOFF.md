@@ -5,6 +5,8 @@ How to update z-polymers.com after the Campus Coders Crew team hands it over. Se
 ## What the site is
 
 - Static pages built with React, TypeScript, Tailwind CSS and Vite. There is no WordPress, PHP, database, login or plug-in.
+- Code by others that reaches the visitor: React, React Router, the Lucide icons, and the Quicksand and Nunito Sans fonts. Tailwind CSS and Vite only help build the pages. `package.json` lists every package.
+- AI tools: the team used Claude Code, by Anthropic, to write and check parts of the code.
 - `npm run build` turns the code into the `dist/` folder. That folder is the whole website and can go on any static host that opens `/material` from `material.html` (Vercel does, through `cleanUrls`) and sends unknown addresses to `404.html`. Two things do **not** travel inside that folder: the preview password (`middleware.ts`) and the security headers (`vercel.json`). Both run only on Vercel, so a build served from anywhere else has no password and no security headers. Deploy to Vercel until launch — see "Private test site (Vercel only)" below.
 - The site loads video thumbnails and videos from YouTube. Everything else, fonts included, comes from the site itself.
 
@@ -63,7 +65,9 @@ Every number lives in `src/data/tullomer.json`. Change it there and every page u
 - `method` is the test method shown beside the number.
 - `source` marks a number the data sheet does not back yet. The spec table shows it as "Unconfirmed". Delete the field once it's confirmed.
 - `reinforcement` and `chemicalResistance` feed the Z-CAD chart and the chemical lookup.
-- Printer profiles and print settings are not kept here. The site links to z-cad.com for them.
+- `note` explains a number to whoever edits the file. Visitors don't see it.
+- `printerRequirements` has two sets of temperatures: `pure` for parts made only of Tullomer, and `reinforcement` for Tullomer inside another material. Always say which one a page is about.
+- Printing guides, printer profiles and print settings are not kept here. The site links to z-cad.com for them.
 
 ## Change other content
 
@@ -133,16 +137,13 @@ Handover date: to be agreed with Z-Polymers. If the site isn't ready by then, th
 
 Waiting on Z-Polymers:
 
-- [ ] Updated printing guide PDF. The June 2025 edition gives a 230 °C heat deflection temperature, so its row in `DownloadsList.tsx` says "Coming soon".
-- [ ] Handout on the two types of Tullomer printing. Received Dec 23. It names a partner's demo and a personal email address, so ask for a clean copy before hosting it.
-- [ ] Chemical resistance PDF without the "Confidential" footer.
-- [ ] Confirm "1/6 the weight of steel". The data sheet's density works out to about 18%.
-- [ ] Minimum nozzle and bed temperatures for pure Tullomer. The product guide and data sheet differ.
-- [ ] Confirm which application photos show pure Tullomer: the wing section, and one gear on its own.
+- [ ] Chemical resistance PDF without the "Confidential" footer. Z-Polymers cleared this one for sharing on Dec 23, so a clean copy would only look better.
+- [ ] Confirm the wording "about 1/6 the weight of steel". Z-Polymers writes "one sixth"; the data sheet's density works out to about 18%.
+- [ ] Confirm that the wing section shows reinforcement and not pure Tullomer. The Dec 23 handout calls it "single-wall reinforcement", so its photo is on the Z-CAD page.
 - [ ] Original photos for the seven application cards without one.
+- [ ] Confirm that the cream wing section is pure Tullomer. Its photo is on the drone card.
 - [ ] Confirm the pictures taken from the current z-polymers.com, and send the originals, which are sharper: `lab-lowell.jpg` and `team-measuring-filament.jpg` (the people in them should agree too), `printed-parts.jpg`, and the AFFOA and UMass Lowell Innovation Hub logos in `public/images/partners/`.
 - [ ] A UMass Lowell logo that Z-Polymers may use. Until then an icon stands in for it.
-- [ ] Which data sheet to publish: Rev 1.8, or the one-page version.
 - [ ] Test data for the 100 GHz claim. It is not shown on the site.
 - [ ] Permission to repost the ASME and Textile Technology Source articles. Both are kept out of the repository and the site. Once approved, put each file in `src/content/news/`.
 - [ ] Test behind "6 times stronger than steel" (fiber page).

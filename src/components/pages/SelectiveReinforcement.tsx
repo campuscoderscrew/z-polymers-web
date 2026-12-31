@@ -29,10 +29,21 @@ export default function SelectiveReinforcement() {
             {spec('reinforcement.earlyTest.strength')}, close to pure PEEK, with good strength between layers. These are
             early results, test method pending.
           </p>
-          <p className="type-body">
-            For lightweight parts, thin Tullomer walls and internal ribs can do the reinforcing, as in a hollow wing
-            section.
-          </p>
+          <figure className="flex flex-col items-center gap-3 text-center">
+            <img
+              src="/images/applications/wing-section.jpg"
+              alt="Cut end of a 3D printed wing section showing its internal ribs"
+              width={640}
+              height={640}
+              loading="lazy"
+              decoding="async"
+              className="size-48 rounded-full object-cover"
+            />
+            <figcaption className="type-caption">
+              For lightweight parts, thin Tullomer walls and internal ribs can do the reinforcing, as in this hollow wing
+              section.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>

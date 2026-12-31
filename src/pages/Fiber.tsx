@@ -3,6 +3,7 @@ import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
 import ChecklistCard from '@/components/shared/ChecklistCard';
 import Button from '@/components/shared/Button';
+import { VideoCard } from '@/components/material/VideoSection';
 
 export default function Fiber() {
   return (
@@ -43,6 +44,11 @@ export default function Fiber() {
             />
             <Button href="/contact?topic=fiber">Request fiber information</Button>
           </div>
+        </div>
+      </Band>
+      <Band heading={{ title: 'See the fiber' }}>
+        <div className="mx-auto max-w-3xl">
+          <VideoCard title="Z-Polymers introduces Tullomer™ ultra-fine monofilament fiber" source="Z-Polymers" youtubeId="cSQTCAYllfw" />
         </div>
       </Band>
     </>
