@@ -1,18 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { pageFiles } from '../scripts/page-files.ts';
 
-const pages = [
-  '/',
-  '/material',
-  '/material/fiber',
-  '/applications',
-  '/z-cad',
-  '/where-to-buy',
-  '/resources',
-  '/news/f/z-polymers-successfully-graduated-from-cdl-program',
-  '/about',
-  '/contact',
-  '/nope',
-];
+/** Every page the build writes, so a new page is looked at too. The 404 page has no address of its own. */
+const paths = pageFiles(process.cwd()).map(({ page }) => page.path ?? '/nope');
 
 /** What a thumb can hit without zooming in, and the WCAG 2.2 minimum for a mouse. */
 const THUMB = 44;
@@ -20,7 +10,7 @@ const MOUSE = 24;
 /** Past this many characters, the eye loses its place on the way back to the next line. */
 const LONGEST_LINE = 95;
 
-for (const path of pages) {
+for (const path of paths) {
   test(`${path} is easy to read and tap`, async ({ page, hasTouch }, { project }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // Shows every entrance animation at its end.
     await page.goto(path);
