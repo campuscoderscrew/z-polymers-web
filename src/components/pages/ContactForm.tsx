@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import Button from '@/components/shared/Button';
 import { cx } from '@/lib/cx';
@@ -15,6 +15,7 @@ const required: Record<Field, string> = {
   email: 'Enter an email address like name@company.com.',
   interest: "Tell us what you're working on.",
 };
+const LONGEST_MESSAGE = 1000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(data: FormData) {
@@ -38,6 +39,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState({ text: '', link: '' });
   const sending = status === 'sending';
+  const answer = useRef<HTMLDivElement>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -62,6 +64,8 @@ export default function ContactForm() {
     const sent = await sendContact(endpoint, data);
     if (sent) form.reset();
     setStatus(sent ? 'sent' : 'failed');
+    // The fields were switched off while sending, which drops the keyboard's place on the page.
+    answer.current?.focus();
   };
 
   const requiredField = (f: Field, label: string, input: (props: InputHTMLAttributes<HTMLInputElement>) => ReactNode) => (
@@ -124,12 +128,12 @@ export default function ContactForm() {
           <label htmlFor={`${id}-message`} className={labelClass}>
             Message
           </label>
-          <textarea id={`${id}-message`} name="message" rows={5} maxLength={1000} aria-describedby={`${id}-message-hint`} className={fieldClass} />
+          <textarea id={`${id}-message`} name="message" rows={5} maxLength={LONGEST_MESSAGE} aria-describedby={`${id}-message-hint`} className={fieldClass} />
           <p id={`${id}-message-hint`} className="type-caption">
-            Up to 1,000 characters.
+            Up to {LONGEST_MESSAGE.toLocaleString('en-US')} characters.
           </p>
         </div>
-        <label className="flex items-center gap-3 text-fg">
+        <label className="flex min-h-11 items-center gap-3 text-fg">
           <input type="checkbox" name="updates" className="size-5 accent-steel" />
           Send me product updates and news.
         </label>
@@ -144,7 +148,7 @@ export default function ContactForm() {
           </p>
         </div>
       </fieldset>
-      <div role="status">
+      <div role="status" ref={answer} tabIndex={-1}>
         {status === 'sent' && (
           <p className="rounded-btn border border-border-control p-4 font-semibold text-fg-strong">
             Message sent. Thank you.

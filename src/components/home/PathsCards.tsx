@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
-import { ArrowRight, Factory, Layers, Scale, type LucideIcon } from 'lucide-react';
+import { Factory, Layers, Scale, type LucideIcon } from 'lucide-react';
+import CardLink from '@/components/shared/CardLink';
 
 const paths: { icon: LucideIcon; title: string; text: string; meta: string; cta: string; to: string }[] = [
   {
@@ -42,17 +42,7 @@ export default function PathsCards() {
           <h3 className="type-card">{title}</h3>
           <p className="type-body">{text}</p>
           <p className="type-caption mt-auto pt-2 uppercase tracking-wider">{meta}</p>
-          <Link
-            to={to}
-            className="inline-flex items-center gap-2 font-display font-semibold text-accent no-underline after:absolute after:inset-0 after:rounded-card hover:text-link-hover"
-          >
-            {cta}
-            <ArrowRight
-              className="size-4 motion-safe:transition-transform group-hover:translate-x-1"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </Link>
+          <CardLink to={to}>{cta}</CardLink>
         </article>
       ))}
     </div>

@@ -12,6 +12,7 @@
     "printer-fact | src/components/material/PrinterChecker.tsx | enclosure, one nozzle, tool changer, two nozzles",
     "printer-fact | src/components/pages/ApplicationCards.tsx | dual-nozzle"
   ],
+  "files": [],
   "pdfs": [
     "marked | tullomer-chemical-resistance-v1.pdf | Confidential",
     "mismatch | tullomer-tds-1.8.pdf | lowest nozzle temperature: 290 in the PDF, 325 on the site"

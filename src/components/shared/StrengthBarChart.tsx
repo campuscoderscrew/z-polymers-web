@@ -1,6 +1,9 @@
 import { comparison, data, specMethod } from '@/lib/specs';
+import Eyebrow from './Eyebrow';
 
 const TICKS = 5;
+/** A bar longer than this share of the chart has no room beside it, so its number goes inside. */
+const LONG_BAR = 0.85;
 
 export default function StrengthBarChart() {
   const others = comparison('tensileStrength');
@@ -15,7 +18,7 @@ export default function StrengthBarChart() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
       <div className="flex flex-col gap-5">
-        <p className="type-label flex items-center gap-3 before:h-px before:w-6 before:bg-current">Tensile strength</p>
+        <Eyebrow>Tensile strength</Eyebrow>
         <h2 className="type-section text-left">Stronger than the filaments it replaces</h2>
         <p className="type-lede">
           Tullomer prints at a lower temperature than PEEK, needs no annealing, and comes off the bed with a higher
@@ -40,7 +43,7 @@ export default function StrengthBarChart() {
                     r.us ? 'font-semibold text-bg' : 'text-fg-strong'
                   }`}
                   style={
-                    r.us || r.value > max * 0.85
+                    r.us || r.value > max * LONG_BAR
                       ? { right: `calc(100% - ${pct(r.value)} + 0.75rem)` }
                       : { left: `calc(${pct(r.value)} + 0.625rem)` }
                   }
@@ -53,11 +56,11 @@ export default function StrengthBarChart() {
         </div>
         <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4" aria-hidden="true">
           <span />
-          <div className="type-caption relative h-5">
+          <div className="relative h-5">
             {Array.from({ length: TICKS + 1 }, (_, i) => (
               <span
                 key={i}
-                className={`absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
+                className={`type-caption absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
                 style={{ left: `${(i / TICKS) * 100}%` }}
               >
                 {Math.round((max / TICKS) * i)}

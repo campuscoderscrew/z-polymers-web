@@ -21,6 +21,7 @@ test('a message is sent from the page and confirmed there', async ({ page }) => 
   });
   const form = await fillAndSend(page);
   await expect(form.getByText('Message sent.')).toBeVisible();
+  await expect(form.getByRole('status')).toBeFocused();
   await expect(form.getByLabel(/^Name/)).toHaveValue('');
   expect(body).toMatchObject({ name: 'Ana', email: 'ana@example.com', interest: 'Gears' });
 });
@@ -36,6 +37,7 @@ for (const [reason, reply] of Object.entries(failures)) {
     const form = await fillAndSend(page);
     await expect(form.getByText("Your message didn't send.")).toBeVisible();
     await expect(form.getByText('Message sent.')).toHaveCount(0);
+    await expect(form.getByRole('status')).toBeFocused();
     await expect(form.getByLabel(/^Name/)).toHaveValue('Ana');
     await expect(form.locator('pre')).toContainText('Name: Ana');
   });

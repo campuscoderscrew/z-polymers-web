@@ -20,7 +20,7 @@ export default function Fiber() {
           lede="Ultra-fine monofilament for functional fabrics and technical textiles. You have to feel it to believe it."
         />
       </Band>
-      <Band tone="alt" heading={{ label: 'Fiber', title: 'Fiber attributes' }}>
+      <Band tone="alt" heading={{ title: 'Fiber attributes' }}>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
           <img
             src="/images/tullomer-fiber.jpg"

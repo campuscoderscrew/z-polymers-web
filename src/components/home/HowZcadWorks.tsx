@@ -14,7 +14,7 @@ const figures: Record<string, ReactNode> = {
       {holes.map((x) => (
         <rect key={x} x={x} y="62" width="16" height="56" className={hole} strokeWidth="1.2" />
       ))}
-      <text x="40" y="148" className="fill-fg-muted" fontSize="11">
+      <text x="40" y="148" className="fill-fg-muted" fontSize="13">
         bracket.stl · section view
       </text>
     </>
@@ -31,7 +31,7 @@ const figures: Record<string, ReactNode> = {
       {holes.map((x) => (
         <rect key={x} x={x - 4} y="66" width="24" height="48" fill="none" className="stroke-fg-strong" strokeWidth="2" />
       ))}
-      <text x="40" y="148" className="fill-fg-strong" fontSize="11">
+      <text x="40" y="148" className="fill-fg-strong" fontSize="13">
         + reinforcement body · optimized
       </text>
     </>
@@ -41,17 +41,17 @@ const figures: Record<string, ReactNode> = {
       <rect x="70" y="18" width="160" height="34" className={body} strokeWidth="1.5" />
       <path d="M108 52h14l-7 14z" className="fill-accent" />
       <path d="M178 52h14l-7 14z" className={tullomer} />
-      <text x="96" y="40" className="fill-fg" fontSize="10">
+      <text x="90" y="40" className="fill-fg" fontSize="12">
         BASE
       </text>
-      <text x="164" y="40" className="fill-fg-strong" fontSize="10">
+      <text x="156" y="40" className="fill-fg-strong" fontSize="12">
         TULLOMER
       </text>
       <rect x="40" y="96" width="220" height="40" className={body} strokeWidth="1.5" />
       <rect x="44" y="104" width="212" height="4" className={tullomer} />
       <rect x="44" y="118" width="140" height="4" className={tullomer} />
       <line x1="40" y1="148" x2="260" y2="148" className="stroke-fg-muted" strokeWidth="1" />
-      <text x="40" y="164" className="fill-fg-muted" fontSize="11">
+      <text x="40" y="164" className="fill-fg-muted" fontSize="13">
         export 3MF · {nozzle}
       </text>
     </>

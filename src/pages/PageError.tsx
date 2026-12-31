@@ -4,14 +4,16 @@ import Band from '@/components/Band';
 import PageHero from '@/components/shared/PageHero';
 import Button from '@/components/shared/Button';
 
-const KEY = 'reloaded-at';
+const LAST_RELOAD = 'reloaded-at';
+/** One automatic try, then the visitor decides. Without this limit, a page that stays broken would reload forever. */
+const TRY_AGAIN_AFTER_MS = 60_000;
 
 export default function PageError() {
-  const [reloading] = useState(() => Date.now() - Number(sessionStorage.getItem(KEY)) > 60_000);
+  const [reloading] = useState(() => Date.now() - Number(sessionStorage.getItem(LAST_RELOAD)) > TRY_AGAIN_AFTER_MS);
 
   useEffect(() => {
     if (!reloading) return;
-    sessionStorage.setItem(KEY, String(Date.now()));
+    sessionStorage.setItem(LAST_RELOAD, String(Date.now()));
     window.location.reload();
   }, [reloading]);
 

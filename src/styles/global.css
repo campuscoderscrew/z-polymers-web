@@ -273,7 +273,7 @@
   font-weight: 600;
   font-size: 0.8125rem; /* 13px */
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--z-accent);
 }
@@ -301,8 +301,19 @@
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 0.8125rem; /* 13px */
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--z-fg-muted);
+  max-width: 68ch;
+}
+
+/* A link that stands alone, outside a sentence. On a phone it is tall enough for a thumb. */
+@utility tap-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  @media (width >= 48rem) {
+    min-height: 2rem;
+  }
 }
 
 /* Page-width container */

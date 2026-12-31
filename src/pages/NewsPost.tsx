@@ -14,7 +14,7 @@ export default function NewsPost() {
       <Seo title={post.title} description={post.summary} path={`/news/f/${encodeURIComponent(post.slug)}`} />
       <Band>
         <article className="card-light mx-auto max-w-3xl rounded-card p-6 md:p-12">
-          <Link to="/resources" className="font-display font-semibold">
+          <Link to="/resources" className="tap-target font-display font-semibold">
             All posts
           </Link>
           <h1 className="mt-6 [overflow-wrap:anywhere] text-3xl leading-tight font-semibold md:text-4xl">{post.title}</h1>

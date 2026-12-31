@@ -1,5 +1,6 @@
 import { TriangleAlert } from 'lucide-react';
 import Button from '@/components/shared/Button';
+import { ZCAD_DOCS } from '@/lib/links';
 
 export default function PrintHelp() {
   return (
@@ -12,7 +13,7 @@ export default function PrintHelp() {
       <p className="type-body">
         Tullomer needs an adhesive on the print bed. Z-Polymers recommends Magigoo PC.
       </p>
-      <Button href="https://z-cad.com/docs">Open the Z-CAD guides</Button>
+      <Button href={ZCAD_DOCS}>Open the Z-CAD guides</Button>
       <p className="type-caption">You need a free Z-CAD account to open them.</p>
     </div>
   );

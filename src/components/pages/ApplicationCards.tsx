@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
-import { ArrowRight, Box } from 'lucide-react';
+import { Box } from 'lucide-react';
+import CardLink from '@/components/shared/CardLink';
 import { cx } from '@/lib/cx';
 import { spec } from '@/lib/specs';
 
@@ -100,81 +100,80 @@ const applications: Application[] = [
   },
 ];
 
-const filters = ['All', 'Pure Tullomer', 'Multi-material'] as const;
+function ApplicationCard({ tag, title, text, image }: Application) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">
+      {image ? (
+        <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
+      ) : (
+        <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted max-sm:hidden" aria-hidden="true">
+          <Box className="size-10" strokeWidth={1.75} />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col gap-2 p-6">
+        {image?.caption && <p className="type-caption">{image.caption}</p>}
+        <p className="type-label">{tag}</p>
+        <h3 className="type-card">{title}</h3>
+        <p className="type-body">{text}</p>
+      </div>
+    </article>
+  );
+}
 
-export default function ApplicationCards({ featured = false }: { featured?: boolean }) {
-  const [filter, setFilter] = useState<(typeof filters)[number]>('All');
-  const inFilter = (name: (typeof filters)[number]) => applications.filter((a) => name === 'All' || a.tag === name);
-  const shown = featured ? applications.filter((a) => a.featured) : inFilter(filter);
+const gridClass = 'grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3';
+
+/** The few on Home. */
+export function FeaturedApplications() {
+  return (
+    <div className={gridClass}>
+      {applications.filter((a) => a.featured).map((a) => (
+        <ApplicationCard key={a.title} {...a} />
+      ))}
+    </div>
+  );
+}
+
+const filters = ['All', 'Pure Tullomer', 'Multi-material'] as const;
+type Filter = (typeof filters)[number];
+const matching = (filter: Filter) => applications.filter((a) => filter === 'All' || a.tag === filter);
+
+/** All of them, with a filter and an invitation to ask about your own part. */
+export default function ApplicationCards() {
+  const [filter, setFilter] = useState<Filter>('All');
 
   return (
     <div className="flex w-full flex-col gap-8">
-      {!featured && (
-        <div role="group" aria-label="Filter applications" className="flex flex-wrap gap-2">
-          {filters.map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={filter === name}
-              onClick={() => setFilter(name)}
-              className={cx(
-                'inline-flex min-h-11 items-center gap-2 rounded-btn border px-4 font-display font-semibold transition-colors',
-                filter === name
-                  ? 'border-steel bg-steel text-white'
-                  : 'border-border-control bg-transparent text-fg-strong hover:border-accent hover:text-accent',
-              )}
-            >
-              {name}
-              <span className="text-sm tabular-nums">{inFilter(name).length}</span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map(({ tag, title, text, image }) => (
-          <article key={title} className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">
-            {image ? (
-              <img
-                src={image.src}
-                alt={image.alt}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            ) : (
-              <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted" aria-hidden="true">
-                <Box className="size-10" strokeWidth={1.75} />
-              </div>
+      <div role="group" aria-label="Filter applications" className="flex flex-wrap gap-2">
+        {filters.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={filter === name}
+            onClick={() => setFilter(name)}
+            className={cx(
+              'inline-flex min-h-11 items-center gap-2 rounded-btn border px-4 font-display font-semibold transition-colors',
+              filter === name
+                ? 'border-steel bg-steel text-white'
+                : 'border-border-control bg-transparent text-fg-strong hover:border-accent hover:text-accent',
             )}
-            <div className="flex flex-1 flex-col gap-2 p-6">
-              {image?.caption && <p className="type-caption">{image.caption}</p>}
-              <p className="type-label">{tag}</p>
-              <h3 className="type-card">{title}</h3>
-              <p className="type-body">{text}</p>
-            </div>
-          </article>
+          >
+            {name}
+            <span className="text-sm tabular-nums">{matching(name).length}</span>
+          </button>
         ))}
+      </div>
 
-        {!featured && (
-          <article className="group relative flex flex-col justify-center gap-4 rounded-card border border-dashed border-border-control p-7 transition-colors hover:border-accent">
-            <p className="type-label">Your part?</p>
-            <p className="type-body">
-              If your application isn't listed, we'll review whether Tullomer fits and help you get a first part printed.
-            </p>
-            <Link
-              to="/contact?topic=review"
-              className="inline-flex items-center gap-2 font-display font-semibold text-accent no-underline after:absolute after:inset-0 after:rounded-card hover:text-link-hover"
-            >
-              Request an application review
-              <ArrowRight
-                className="size-4 motion-safe:transition-transform group-hover:translate-x-1"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Link>
-          </article>
-        )}
+      <div className={gridClass}>
+        {matching(filter).map((a) => (
+          <ApplicationCard key={a.title} {...a} />
+        ))}
+        <article className="group relative flex flex-col justify-center gap-4 rounded-card border border-dashed border-border-control p-7 transition-colors hover:border-accent">
+          <p className="type-label">Your part?</p>
+          <p className="type-body">
+            If your application isn't listed, we'll review whether Tullomer fits and help you get a first part printed.
+          </p>
+          <CardLink to="/contact?topic=review">Request an application review</CardLink>
+        </article>
       </div>
     </div>
   );

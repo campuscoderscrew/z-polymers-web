@@ -9,6 +9,7 @@
  *  6. No claim, address or article that Z-Polymers has ruled out.
  *  7. Every file named in the docs exists.
  *  8. Every image and download the site uses exists, and every news post can be read.
+ *  9. News posts use only the formatting the site can show.
  * Run: npm run lint:brand
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -63,6 +64,9 @@ for (const file of pages) {
   }
 }
 
+// The site shows these as raw symbols. See "Add a news post" in docs/HANDOFF.md.
+const UNSUPPORTED = /^(?:#(?!# )|[-*+] |\d+\. ).*$|!?\[[^\]\n]+\]\([^)\n]*\)|\*\*[^*\n]+\*\*/m;
+
 const RETIRED = [
   [/Suite 206/, 'the address is Suite 103'],
   [/\b230 °C|"heatDeflectionTemp": \{ "value": (?!180\b)/, 'heat deflection temperature is published as 180 °C'],
@@ -71,6 +75,8 @@ const RETIRED = [
   [/wsimg\.com/, 'host files in public/downloads, not on GoDaddy'],
   [/Cathy Cecere|First published in Textile Technology Source/, 'no permission to repost this article yet'],
 ];
+/** Each outside address in the code, and the first file that typed it. */
+const typedIn = new Map();
 for (const file of walk(join(root, 'src'))) {
   const src = readFileSync(file, 'utf8');
   for (const m of src.matchAll(/['"](\/(?:images|downloads)\/[^'"]+)['"]/g)) {
@@ -78,13 +84,22 @@ for (const file of walk(join(root, 'src'))) {
   }
   if (file.endsWith('.md')) {
     try {
-      parsePost(file, src);
+      const symbols = parsePost(file, src).body.match(UNSUPPORTED);
+      if (symbols) report(file, lineOf(src, src.indexOf(symbols[0])), `"${symbols[0].slice(0, 40)}": posts can only have paragraphs and ## headings`);
     } catch (error) {
       report(file, 1, error.message.replace(file, '').replace('  ', ' '));
     }
   }
   const fact = !file.endsWith(join('lib', 'contact.ts')) && src.match(/Canal Street|info@z-polymers\.com/);
   if (fact) report(file, lineOf(src, fact.index), `"${fact[0]}": import it from @/lib/contact`);
+  if (/\.tsx?$/.test(file)) {
+    for (const m of src.matchAll(/(['"])(https:\/\/[^'"\s]+)\1/g)) {
+      const address = m[2];
+      if (!typedIn.has(address)) typedIn.set(address, file);
+      const first = typedIn.get(address);
+      if (first !== file) report(file, lineOf(src, m.index), `${address} is also in ${relative(root, first)}: put it in src/lib/links.ts`);
+    }
+  }
   for (const [pattern, why] of RETIRED) {
     const m = src.match(pattern);
     if (m) report(file, lineOf(src, m.index), `"${m[0]}": ${why}`);

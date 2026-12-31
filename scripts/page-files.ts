@@ -23,7 +23,7 @@ export function pageHtml(template: string, page: SeoProps): string {
       return `<meta data-seo ${name}="${value}" content="${escape(content)}" />`;
     }),
   ];
-  const bare = template.replace(/\s*<title>[\s\S]*?<\/title>/, '').replace(/\s*<(?:meta|link) data-seo\b[^>]*>/g, '');
+  const bare = template.replace(/\s*<title>[\s\S]*?<\/title>/, '').replace(/\s*<(?:meta|link)\s+data-seo\b[^>]*>/g, '');
   // A function, because "$&" in a news title would mean something special in a plain replacement string.
   return bare.replace('</head>', () => `  ${tags.join('\n    ')}\n  </head>`);
 }
@@ -34,6 +34,8 @@ export function readSeo(source: string): SeoProps | undefined {
   const value = (name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
   const title = value('title');
   const description = value('description');
+  const [code] = `${title} ${description}`.match(/&#?\w+;/) ?? [];
+  if (code) throw new Error(`<Seo title="${title}">: type the character itself, not "${code}". Link previews would show the code.`);
   return title && description ? { title, description, path: value('path'), noindex: /\snoindex\b/.test(tag) } : undefined;
 }
 

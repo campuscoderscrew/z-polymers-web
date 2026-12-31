@@ -24,7 +24,7 @@ export default function SpecRail({ variant = 'headline' }: { variant?: 'headline
     <>
     <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
       {(filament ? filamentStats : stats).map(({ value, note }) => (
-        <div key={note} className="flex flex-col-reverse gap-1.5 bg-bg-alt px-5 py-6">
+        <div key={note} className="flex flex-col-reverse justify-end gap-1.5 bg-bg-alt px-5 py-6 text-center">
           <dt className="type-caption">{note}</dt>
           <dd className="font-display text-xl font-semibold leading-tight text-fg-strong tabular-nums md:text-2xl">
             {value}

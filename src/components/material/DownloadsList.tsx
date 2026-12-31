@@ -1,12 +1,14 @@
 import { FileText } from 'lucide-react';
 import Button from '@/components/shared/Button';
+import { DATA_SHEET } from '@/lib/downloads';
+import { ZCAD_DOCS } from '@/lib/links';
 
 const downloads: { name: string; type: string; revision: string; href?: string }[] = [
   {
     name: 'Tullomer™ technical data sheet',
     type: 'PDF',
     revision: 'Rev 1.8, June 2025',
-    href: '/downloads/tullomer-tds-1.8.pdf',
+    href: DATA_SHEET,
   },
   {
     name: 'Tullomer™ product guide',
@@ -18,7 +20,7 @@ const downloads: { name: string; type: string; revision: string; href?: string }
     name: 'Printing guides, print settings and printer profiles',
     type: 'Web page',
     revision: 'On z-cad.com, free account needed',
-    href: 'https://z-cad.com/docs',
+    href: ZCAD_DOCS,
   },
   {
     name: 'Chemical resistance table',

@@ -172,6 +172,14 @@ test('the phone menu opens, closes and navigates', async ({ page }) => {
   await page.locator('#mobile-menu').getByRole('link', { name: 'Contact' }).click();
   await expect(page).toHaveURL('/contact');
   await expect(page.locator('#mobile-menu')).toBeHidden();
+  // A link to the page you're on, and the browser's Back button, close it too.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.locator('#mobile-menu').getByRole('link', { name: 'Contact' }).click();
+  await expect(page.locator('#mobile-menu')).toBeHidden();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.goBack();
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('#mobile-menu')).toBeHidden();
 });
 
 test('the whole phone menu can be reached in landscape', async ({ page }) => {
@@ -231,4 +239,19 @@ test('link previews get the right words without running the site', async ({ page
   await expect(page).toHaveTitle('About | Z-Polymers');
   await expect(page.locator('meta[name=description]')).toHaveCount(1);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'About | Z-Polymers');
+});
+
+test('playing a video keeps the keyboard where it was', async ({ page }) => {
+  await page.goto('/resources');
+  await page.getByRole('button', { name: /^Play video/ }).first().press('Enter');
+  await expect(page.locator('iframe')).toBeFocused();
+});
+
+test('the scale under the strength chart is as wide as its bars', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const chart = page.locator('figure', { hasText: 'Tensile strength, MPa' });
+  const longestBar = (await chart.getByRole('listitem').first().locator('[style*="width: 100%"]').boundingBox())!;
+  const lastMark = (await chart.getByText('250 MPa').last().boundingBox())!;
+  expect(Math.abs(longestBar.x + longestBar.width - (lastMark.x + lastMark.width))).toBeLessThan(2);
 });

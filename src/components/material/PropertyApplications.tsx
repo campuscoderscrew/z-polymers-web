@@ -15,14 +15,10 @@ const rows = [
 
 export default function PropertyApplications() {
   return (
-    <div
-      className="overflow-x-auto rounded-card border border-border bg-surface"
-      tabIndex={0}
-      role="region"
-      aria-label="Properties and applications"
-    >
-      <table className="w-full min-w-[40rem] text-left">
-        <thead className="type-label">
+    <div className="rounded-card border border-border bg-surface">
+      {/* On a phone each row becomes a block, so nothing hides past the right edge. */}
+      <table className="w-full text-left max-md:block">
+        <thead className="type-label max-md:sr-only">
           <tr>
             {['Property', 'Tullomer performance', 'Example applications'].map((h) => (
               <th key={h} scope="col" className="px-6 py-4 font-semibold">
@@ -31,14 +27,17 @@ export default function PropertyApplications() {
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="max-md:block">
           {rows.map(([property, performance, examples]) => (
-            <tr key={property} className="border-t border-border align-top">
-              <th scope="row" className="px-6 py-4 font-display font-semibold text-fg-strong">
+            <tr key={property} className="border-t border-border align-top max-md:block max-md:px-6 max-md:py-4 max-md:first:border-t-0">
+              <th scope="row" className="font-display font-semibold text-fg-strong max-md:block md:px-6 md:py-4">
                 {property}
               </th>
-              <td className="px-6 py-4">{performance}</td>
-              <td className="px-6 py-4">{examples}</td>
+              <td className="max-md:block md:px-6 md:py-4">{performance}</td>
+              <td className="max-md:block md:px-6 md:py-4">
+                <span className="font-semibold md:hidden">Good for: </span>
+                {examples}
+              </td>
             </tr>
           ))}
         </tbody>

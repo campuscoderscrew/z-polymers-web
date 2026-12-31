@@ -1,13 +1,15 @@
-import { Link } from 'react-router';
 import Logo from '@/components/Logo';
 import { ADDRESS } from '@/lib/contact';
+import { DATA_SHEET } from '@/lib/downloads';
+import { ZCAD_APP, ZCAD_DOCS } from '@/lib/links';
+import SiteLink from './SiteLink';
 
 const columns: { heading: string; links: [string, string][] }[] = [
   {
     heading: 'Tullomer',
-    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], ['/downloads/tullomer-tds-1.8.pdf', 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
+    links: [['/material', 'Filament'], ['/material/fiber', 'Fiber'], ['/applications', 'Applications'], [DATA_SHEET, 'Data sheet (PDF)'], ['/where-to-buy', 'Where to buy']],
   },
-  { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], ['https://z-cad.com', 'Web app'], ['https://z-cad.com/docs', 'Printer profiles']] },
+  { heading: 'Z-CAD', links: [['/z-cad', 'About Z-CAD'], [ZCAD_APP, 'Web app'], [ZCAD_DOCS, 'Printer profiles']] },
   { heading: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/contact?topic=reseller', 'Become a reseller']] },
 ];
 
@@ -27,10 +29,10 @@ export default function Footer() {
           <p className="mt-4 max-w-xs text-sm">
             Advanced polymers for demanding applications. Developed in Lowell, Massachusetts. Made in the USA.
           </p>
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <ul className="mt-2 flex flex-wrap gap-x-4 text-sm">
             {social.map(([href, label]) => (
               <li key={label}>
-                <a href={href} className="text-fg no-underline hover:text-link-hover">
+                <a href={href} className="tap-target text-fg no-underline hover:text-link-hover">
                   {label}
                 </a>
               </li>
@@ -40,18 +42,12 @@ export default function Footer() {
         {columns.map(({ heading, links }) => (
           <div key={heading}>
             <h2 className="font-display text-sm font-semibold tracking-wide text-fg-strong uppercase">{heading}</h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-2 md:space-y-1">
               {links.map(([to, label]) => (
                 <li key={label}>
-                  {to.startsWith('/downloads/') ? (
-                    <a href={to} download className="text-fg no-underline hover:text-link-hover">
-                      {label}
-                    </a>
-                  ) : (
-                    <Link to={to} className="text-fg no-underline hover:text-link-hover">
-                      {label}
-                    </Link>
-                  )}
+                  <SiteLink to={to} className="tap-target text-fg no-underline hover:text-link-hover">
+                    {label}
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -59,7 +55,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-fg-muted md:flex-row md:justify-between">
-        <p>© 2026 Z-Polymers</p>
+        <p>© {new Date().getFullYear()} Z-Polymers</p>
         <p>{ADDRESS.street}, {ADDRESS.city}</p>
       </div>
     </>

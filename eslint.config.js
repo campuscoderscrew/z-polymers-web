@@ -21,13 +21,27 @@ const learnedTheHardWay = [
     message: 'A video that starts by itself needs a way to pause it (WCAG 2.2.2). Add controls.',
   },
   {
+    selector: "JSXOpeningElement[name.name='a'] > JSXAttribute[name.name='href'][value.value=/^\\//]",
+    message: 'A plain <a> to our own page loads the whole site again. Use SiteLink.',
+  },
+  {
     selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
     message: 'This runs whatever HTML it is given. Render text or components instead.',
+  },
+  {
+    selector: "JSXAttribute[name.name='target']",
+    message: 'Links on this site open in the same tab, so the Back button always works. Leave the choice to the visitor.',
+  },
+  {
+    selector: "CallExpression[callee.property.name='open'][callee.object.name='window']",
+    message: 'This opens a new tab, so the Back button stops working. Use a link.',
   },
 ];
 
 export default defineConfig([
   globalIgnores(['dist', 'test-results', 'playwright-report']),
+  // No "eslint-disable" comments. An old problem goes in eslint-suppressions.json, where a reviewer sees it.
+  { linterOptions: { noInlineConfig: true } },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -38,6 +52,18 @@ export default defineConfig([
       'no-restricted-syntax': ['error', ...learnedTheHardWay],
       // Areas that scroll need keyboard focus, and this rule can't tell which ones scroll.
       'jsx-a11y/no-noninteractive-tabindex': 'off',
+    },
+  },
+  {
+    files: ['tests/**', 'e2e/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "CallExpression[callee.property.name=/^(?:skip|only|todo|fixme)$/]",
+          message: 'A switched-off test looks like a passing one. Fix the test, or delete it and say why.',
+        },
+      ],
     },
   },
   { files: ['scripts/**'], languageOptions: { globals: globals.node } },

@@ -10,7 +10,7 @@ const router = readFileSync('src/router.tsx', 'utf8');
 const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
 
 test('every address in the router has its own HTML file, or a redirect on the host', () => {
-  const addresses = [...router.matchAll(/path: '([^']+)'/g)].map(([, path]) => path);
+  const addresses = [...router.matchAll(/path:\s*['"`]([^'"`]+)/g)].map(([, path]) => path);
   assert.ok(addresses.length > 9);
   const redirects = vercel.redirects.map(({ source }: { source: string }) => source);
   const written = files.map(({ page }) => page.path);
@@ -40,6 +40,13 @@ test('every page describes itself in its own words, with a picture that exists',
   }
 });
 
+test('fallback tags are replaced, however the HTML is laid out', () => {
+  const spread = template.replaceAll('<meta data-seo ', '<meta\n      data-seo\n      ');
+  assert.notEqual(spread, template);
+  const html = pageHtml(spread, { title: 'T', description: 'D' });
+  assert.equal(html.split('name="description"').length, 2);
+});
+
 test('titles with quotes, tags or dollar signs stay plain text', () => {
   const html = pageHtml(template, { title: `"R&D" <script>alert(1)</script> $& $'`, description: `A "quoted" line` });
   assert.ok(html.includes('<title>&quot;R&amp;D&quot; &lt;script&gt;alert(1)&lt;/script&gt; $&amp; $\' | Z-Polymers</title>'));
@@ -49,4 +56,9 @@ test('titles with quotes, tags or dollar signs stay plain text', () => {
 
 test('a page whose words are only known later is not guessed at', () => {
   assert.equal(readSeo('<Seo title={post.title} description={post.summary} />'), undefined);
+});
+
+test('a character written as code is refused, because a link preview would show the code', () => {
+  assert.throws(() => readSeo('<Seo title="News &amp; resources" description="d" />'), /&amp;/);
+  assert.equal(readSeo('<Seo title="News & resources" description="d" />')?.title, 'News & resources');
 });

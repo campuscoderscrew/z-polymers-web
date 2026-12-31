@@ -1,4 +1,5 @@
 import Button from '@/components/shared/Button';
+import { CANADA_BY_LENGTH } from '@/lib/links';
 
 const samples = [
   {
@@ -7,7 +8,7 @@ const samples = [
   },
   {
     label: '5 m lengths at 3D Printing Canada',
-    href: 'https://3dprintingcanada.com/products/z-polymers-tullomer-high-strength-filament-1-75mm-5-metres',
+    href: CANADA_BY_LENGTH,
   },
 ];
 

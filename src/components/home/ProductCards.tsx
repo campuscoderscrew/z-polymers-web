@@ -1,5 +1,4 @@
-import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
+import CardLink from '@/components/shared/CardLink';
 import SectionHeading from '@/components/shared/SectionHeading';
 
 const products = [
@@ -33,17 +32,9 @@ export default function ProductCards() {
             <div className="flex flex-1 flex-col gap-3 p-7">
               <h3 className="type-card">{title}</h3>
               <p className="type-body">{text}</p>
-              <Link
-                to={to}
-                className="mt-auto inline-flex items-center gap-2 pt-2 font-display font-semibold text-accent no-underline after:absolute after:inset-0 after:rounded-card hover:text-link-hover"
-              >
+              <CardLink to={to} className="mt-auto pt-2">
                 {cta}
-                <ArrowRight
-                  className="size-4 motion-safe:transition-transform group-hover:translate-x-1"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </Link>
+              </CardLink>
             </div>
           </article>
         ))}
