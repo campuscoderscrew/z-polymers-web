@@ -84,11 +84,11 @@ export default function PrinterChecker() {
             className={fieldClass}
           />
         </div>
-        <label className="flex items-center gap-3 text-fg">
+        <label className="flex min-h-11 items-center gap-3 text-fg">
           <input type="checkbox" checked={enclosed} onChange={(e) => setEnclosed(e.target.checked)} className="size-5 accent-steel" />
           It has an enclosure
         </label>
-        <label className="flex items-center gap-3 text-fg">
+        <label className="flex min-h-11 items-center gap-3 text-fg">
           <input type="checkbox" checked={dual} onChange={(e) => setDual(e.target.checked)} className="size-5 accent-steel" />
           It has two nozzles or a tool changer
         </label>

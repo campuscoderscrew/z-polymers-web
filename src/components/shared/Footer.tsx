@@ -28,10 +28,10 @@ export default function Footer() {
           <p className="mt-4 max-w-xs text-sm">
             Advanced polymers for demanding applications. Developed in Lowell, Massachusetts. Made in the USA.
           </p>
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <ul className="mt-2 flex flex-wrap gap-x-4 text-sm">
             {social.map(([href, label]) => (
               <li key={label}>
-                <a href={href} className="text-fg no-underline hover:text-link-hover">
+                <a href={href} className="tap-target text-fg no-underline hover:text-link-hover">
                   {label}
                 </a>
               </li>
@@ -41,15 +41,15 @@ export default function Footer() {
         {columns.map(({ heading, links }) => (
           <div key={heading}>
             <h2 className="font-display text-sm font-semibold tracking-wide text-fg-strong uppercase">{heading}</h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-2 md:space-y-1">
               {links.map(([to, label]) => (
                 <li key={label}>
                   {to.startsWith('/downloads/') ? (
-                    <a href={to} download className="text-fg no-underline hover:text-link-hover">
+                    <a href={to} download className="tap-target text-fg no-underline hover:text-link-hover">
                       {label}
                     </a>
                   ) : (
-                    <Link to={to} className="text-fg no-underline hover:text-link-hover">
+                    <Link to={to} className="tap-target text-fg no-underline hover:text-link-hover">
                       {label}
                     </Link>
                   )}

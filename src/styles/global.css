@@ -305,6 +305,16 @@
   color: var(--z-fg-muted);
 }
 
+/* A link that stands alone, outside a sentence. On a phone it is tall enough for a thumb. */
+@utility tap-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  @media (width >= 48rem) {
+    min-height: 2rem;
+  }
+}
+
 /* Page-width container */
 @utility container-site {
   width: 100%;
