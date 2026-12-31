@@ -10,7 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { ESLint } from 'eslint';
 
-const PARTS = ['src', 'public', 'docs', 'README.md', 'index.html', 'vercel.json', 'vite.config.ts', 'scripts', 'tests', 'e2e'];
+const PARTS = ['src', 'public', 'docs', 'README.md', 'BRAND.md', 'index.html', 'vercel.json', 'vite.config.ts', 'scripts', 'tests', 'e2e'];
 const photo = 'public/images/sample-pack.jpg';
 
 type Mistake = { script: 'content' | 'files' | 'brand'; expect: RegExp; file: string; from?: string; to: string | Buffer };
