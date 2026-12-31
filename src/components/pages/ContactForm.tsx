@@ -15,6 +15,7 @@ const required: Record<Field, string> = {
   email: 'Enter an email address like name@company.com.',
   interest: "Tell us what you're working on.",
 };
+const LONGEST_MESSAGE = 1000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(data: FormData) {
@@ -127,9 +128,9 @@ export default function ContactForm() {
           <label htmlFor={`${id}-message`} className={labelClass}>
             Message
           </label>
-          <textarea id={`${id}-message`} name="message" rows={5} maxLength={1000} aria-describedby={`${id}-message-hint`} className={fieldClass} />
+          <textarea id={`${id}-message`} name="message" rows={5} maxLength={LONGEST_MESSAGE} aria-describedby={`${id}-message-hint`} className={fieldClass} />
           <p id={`${id}-message-hint`} className="type-caption">
-            Up to 1,000 characters.
+            Up to {LONGEST_MESSAGE.toLocaleString('en-US')} characters.
           </p>
         </div>
         <label className="flex min-h-11 items-center gap-3 text-fg">
