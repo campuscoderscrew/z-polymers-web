@@ -31,6 +31,7 @@ jobs:
         with:
           globs: |
             README.md
+            BRAND.md
             docs/**/*.md
 
   pdfs:
@@ -56,4 +57,4 @@ jobs:
       - uses: actions/checkout@v7
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --scheme https --extensions md,ts,tsx --exclude '%7B' --accept 200..=299,403,429,999 README.md docs src
+          args: --no-progress --scheme https --extensions md,ts,tsx --exclude '%7B' --accept 200..=299,403,429,999 README.md BRAND.md docs src

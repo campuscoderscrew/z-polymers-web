@@ -96,7 +96,7 @@ for (const file of walk(join(root, 'src'))) {
   }
 }
 
-for (const doc of ['README.md', 'docs/HANDOFF.md']) {
+for (const doc of ['README.md', 'BRAND.md', 'docs/HANDOFF.md']) {
   const text = readFileSync(join(root, doc), 'utf8');
   for (const m of text.matchAll(/`((?:src|scripts|public|tests|e2e)\/[\w./-]+\.\w+)`/g)) {
     if (!m[1].includes('your-') && !existsSync(join(root, m[1]))) report(join(root, doc), lineOf(text, m.index), `${m[1]} does not exist`);
