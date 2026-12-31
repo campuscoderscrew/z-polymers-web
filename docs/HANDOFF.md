@@ -44,6 +44,8 @@ The numbers are from December 31, 2026, in Chrome with a simulated slow phone (1
 
 3. Add the file only when the post is ready and you have permission to publish it. Everything in that folder is public.
 
+To send people to the full story, add two more lines to the block: `link: https://…` and `linkLabel: Listen at ASME`. They become a button under the post.
+
 Links, lists, bold text and images inside a post are not supported yet. `npm run check` stops a post that uses them.
 
 ## Titles and link previews

@@ -53,7 +53,7 @@ export default function ChemicalLookup() {
         <ul id={`${id}-list`} tabIndex={0} aria-label="Chemicals tested" className="flex max-h-112 flex-col overflow-y-auto pr-2">
           {matches.map(([chemical, tests]) => (
             <li key={chemical} className="grid gap-x-6 gap-y-1 border-t border-border py-3 sm:grid-cols-2">
-              <span className="font-semibold text-fg-strong">{chemical}</span>
+              <span className="font-display font-semibold text-fg-strong">{chemical}</span>
               <ul>
                 {tests.map(({ condition, rating }) => {
                   const pass = rating === 'Pass';
@@ -61,7 +61,7 @@ export default function ChemicalLookup() {
                   return (
                     <li key={condition} className="flex items-center justify-between gap-4">
                       <span className="type-caption">{condition}</span>
-                      <span className={cx('flex items-center gap-1.5 text-sm font-semibold', pass ? 'text-ok' : 'text-fg-muted')}>
+                      <span className={cx('flex items-center gap-1.5 font-display text-sm font-semibold', pass ? 'text-ok' : 'text-fg-muted')}>
                         <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
                         {rating}
                       </span>

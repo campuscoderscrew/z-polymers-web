@@ -17,7 +17,7 @@ export default function OriginStory({ children }: { children?: ReactNode }) {
         <h3 className="type-label">Our partners in growth</h3>
         <ul className="mt-2 flex flex-col divide-y divide-border">
           {partners.map((name) => (
-            <li key={name} className="py-3 font-semibold text-fg-strong">
+            <li key={name} className="py-3 font-display font-semibold text-fg-strong">
               {name}
             </li>
           ))}
