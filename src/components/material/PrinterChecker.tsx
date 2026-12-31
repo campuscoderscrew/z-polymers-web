@@ -105,7 +105,7 @@ export default function PrinterChecker() {
               <li key={r.label} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-3 border-t border-border py-3">
                 <Icon className={cx('mt-0.5 size-5', className)} strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-fg-strong">
+                  <p className="font-display font-semibold text-fg-strong">
                     {r.label} <span className={cx('type-caption', className)}>· {word}</span>
                   </p>
                   {'note' in r && <p className="type-caption">{r.note}</p>}

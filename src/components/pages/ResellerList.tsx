@@ -13,29 +13,25 @@ export default function ResellerList({ headingLevel: Heading = 'h2' }: { heading
       {resellers.map(({ name, region, url, offer, logo }) => (
         <li
           key={name}
-          className="group relative flex flex-col gap-3 rounded-card border border-border bg-surface p-6 transition-colors hover:border-accent"
+          className="flex flex-col items-start gap-4 rounded-card border border-border bg-surface p-6"
         >
-          {logo && <img src={logo} alt="" loading="lazy" decoding="async" className="h-10 w-auto self-start object-contain" />}
-          <Heading className="type-card">
-            <a
-              href={url}
-              className="inline-flex items-center gap-1.5 text-fg-strong no-underline after:absolute after:inset-0 after:rounded-card hover:text-accent"
-            >
-              {name}
-              <ArrowUpRight className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            </a>
-          </Heading>
-          <p className="type-caption">
-            {region}
-            {' · '}
-            {offer}
-          </p>
+          {logo && <img src={logo} alt="" loading="lazy" decoding="async" className="h-10 w-auto object-contain" />}
+          <div>
+            <Heading className="type-card">{name}</Heading>
+            <p className="type-caption">{region}</p>
+          </div>
+          <p className="type-body">{offer}</p>
+          <Button href={url} className="mt-auto">
+            Shop at {name} <ArrowUpRight className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          </Button>
         </li>
       ))}
       <li className="flex flex-col items-start gap-4 rounded-card border border-dashed border-border-control p-6">
         <Heading className="type-card">Buy direct, or become a reseller</Heading>
         <p className="type-body">Contact us for filament or fiber, or to carry Tullomer yourself.</p>
-        <Button href="/contact">Contact us</Button>
+        <Button variant="outline" href="/contact" className="mt-auto">
+          Contact us
+        </Button>
       </li>
     </ul>
   );

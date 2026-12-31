@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router';
+import { ArrowUpRight } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Band from '@/components/Band';
+import Button from '@/components/shared/Button';
+import Unbroken from '@/components/shared/Unbroken';
 import NotFound from '@/pages/NotFound';
 import { formatDate, news } from '@/lib/news';
 
@@ -17,7 +20,9 @@ export default function NewsPost() {
           <Link to="/resources" className="tap-target font-display font-semibold">
             All posts
           </Link>
-          <h1 className="mt-6 [overflow-wrap:anywhere] text-3xl leading-tight font-semibold md:text-4xl">{post.title}</h1>
+          <h1 className="mt-6 [overflow-wrap:anywhere] text-3xl leading-tight font-semibold md:text-4xl">
+            <Unbroken>{post.title}</Unbroken>
+          </h1>
           <p className="type-caption mt-3">
             <time dateTime={post.date.toISOString().slice(0, 10)}>{formatDate(post.date)}</time>
           </p>
@@ -32,6 +37,11 @@ export default function NewsPost() {
                   {block}
                 </p>
               ),
+            )}
+            {post.link && (
+              <Button href={post.link.href} className="self-start">
+                {post.link.label} <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+              </Button>
             )}
           </div>
         </article>

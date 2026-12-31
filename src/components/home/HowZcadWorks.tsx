@@ -47,11 +47,11 @@ const figures: Record<string, ReactNode> = {
       <text x="156" y="40" className="fill-fg-strong" fontSize="12">
         TULLOMER
       </text>
-      <rect x="40" y="96" width="220" height="40" className={body} strokeWidth="1.5" />
-      <rect x="44" y="104" width="212" height="4" className={tullomer} />
-      <rect x="44" y="118" width="140" height="4" className={tullomer} />
-      <line x1="40" y1="148" x2="260" y2="148" className="stroke-fg-muted" strokeWidth="1" />
-      <text x="40" y="164" className="fill-fg-muted" fontSize="13">
+      <rect x="40" y="80" width="220" height="40" className={body} strokeWidth="1.5" />
+      <rect x="44" y="88" width="212" height="4" className={tullomer} />
+      <rect x="44" y="102" width="140" height="4" className={tullomer} />
+      <line x1="40" y1="128" x2="260" y2="128" className="stroke-fg-muted" strokeWidth="1" />
+      <text x="40" y="148" className="fill-fg-muted" fontSize="13">
         export 3MF · {nozzle}
       </text>
     </>
@@ -84,12 +84,10 @@ const steps = [
 
 export default function HowZcadWorks() {
   return (
-    <ol className="grid border-t border-border-control md:grid-cols-3">
-      {steps.map((s, i) => (
-        <li
-          key={s.n}
-          className={`flex min-w-0 flex-col gap-4 py-7 md:pr-7 ${i > 0 ? 'border-border max-md:border-t md:border-l md:pl-7' : ''}`}
-        >
+    <ol className="grid gap-x-8 border-t border-border-control max-md:divide-y max-md:divide-border md:grid-cols-3 md:grid-rows-[auto_auto_auto]">
+      {steps.map((s) => (
+        // Label, drawing and text share their rows, so the drawings line up when one label needs two lines.
+        <li key={s.n} className="grid min-w-0 gap-y-4 py-7 md:row-span-3 md:grid-rows-subgrid">
           <span className="type-label">
             {s.n} · {s.label}
           </span>

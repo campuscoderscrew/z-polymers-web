@@ -43,7 +43,7 @@ export default function OriginStory({ children }: { children?: ReactNode }) {
                   <GraduationCap className="size-10" strokeWidth={1.75} />
                 </span>
               )}
-              <span className="mt-1 font-semibold text-fg-strong">{name}</span>
+              <span className="mt-1 font-display font-semibold text-fg-strong">{name}</span>
               {note && <span className="type-caption">{note}</span>}
             </li>
           ))}

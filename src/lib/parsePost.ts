@@ -4,6 +4,8 @@ export type NewsPost = {
   date: Date;
   summary: string;
   body: string;
+  /** Where the rest of the story is, with the words for its button. */
+  link?: { href: string; label: string };
 };
 
 export function parsePost(path: string, raw: string): NewsPost {
@@ -21,11 +23,14 @@ export function parsePost(path: string, raw: string): NewsPost {
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== meta.date) {
     throw new Error(`News post ${path} has an invalid date "${meta.date}" (use YYYY-MM-DD)`);
   }
+  if (Boolean(meta.link) !== Boolean(meta.linkLabel)) throw new Error(`News post ${path} needs both "link" and "linkLabel", or neither`);
+  if (meta.link && !meta.link.startsWith('https://')) throw new Error(`News post ${path} has a link that doesn't start with https://`);
   return {
     slug: path.split(/[\\/]/).pop()!.replace(/\.md$/, ''),
     title: meta.title,
     date,
     summary: meta.summary,
     body: match[2].replace(/^## .*$/gm, '\n$&\n').trim(),
+    ...(meta.link && { link: { href: meta.link, label: meta.linkLabel } }),
   };
 }

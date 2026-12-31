@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import DownloadsList from '@/components/material/DownloadsList';
 import SectionHeading from '@/components/shared/SectionHeading';
+import Unbroken from '@/components/shared/Unbroken';
 import { formatDate, news } from '@/lib/news';
 
 export default function ResourcesList() {
@@ -29,7 +30,7 @@ export default function ResourcesList() {
                     to={`/news/f/${encodeURIComponent(post.slug)}`}
                     className="text-fg-strong no-underline after:absolute after:inset-0 after:rounded-card hover:text-accent"
                   >
-                    {post.title}
+                    <Unbroken>{post.title}</Unbroken>
                   </Link>
                 </h3>
                 <p className="type-body">{post.summary}</p>
