@@ -12,11 +12,20 @@ export default function Applications() {
         path="/applications"
       />
       <Band>
-        <PageHero
-          page="Applications"
-          title="Applications"
-          lede="Pure Tullomer parts print entirely in Tullomer and keep every property of the material. Multi-material parts use Z-CAD to place Tullomer reinforcement inside a second material."
-        />
+        <div className="grid items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <PageHero
+            page="Applications"
+            title="Applications"
+            lede="Pure Tullomer parts print entirely in Tullomer and keep every property of the material. Multi-material parts use Z-CAD to place Tullomer reinforcement inside a second material."
+          />
+          <img
+            src="/images/printed-parts.jpg"
+            alt="A spool of filament on a workbench among pale 3D printed parts: a gear, an impeller, wrenches, hooks and brackets"
+            width={1134}
+            height={882}
+            className="aspect-video w-full rounded-card object-cover"
+          />
+        </div>
       </Band>
       <Band tone="alt" heading={{
           title: 'Parts already in development',

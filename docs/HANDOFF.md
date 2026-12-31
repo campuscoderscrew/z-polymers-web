@@ -139,7 +139,9 @@ Waiting on Z-Polymers:
 - [ ] Confirm "1/6 the weight of steel". The data sheet's density works out to about 18%.
 - [ ] Minimum nozzle and bed temperatures for pure Tullomer. The product guide and data sheet differ.
 - [ ] Confirm which application photos show pure Tullomer: the wing section, and one gear on its own.
-- [ ] Original photos for the seven application cards without one, and a team or lab photo.
+- [ ] Original photos for the seven application cards without one.
+- [ ] Confirm the pictures taken from the current z-polymers.com, and send the originals, which are sharper: `lab-lowell.jpg` and `team-measuring-filament.jpg` (the people in them should agree too), `printed-parts.jpg`, and the AFFOA and UMass Lowell Innovation Hub logos in `public/images/partners/`.
+- [ ] A UMass Lowell logo that Z-Polymers may use. Until then an icon stands in for it.
 - [ ] Which data sheet to publish: Rev 1.8, or the one-page version.
 - [ ] Test data for the 100 GHz claim. It is not shown on the site.
 - [ ] Permission to repost the ASME and Textile Technology Source articles. Both are kept out of the repository and the site. Once approved, put each file in `src/content/news/`.

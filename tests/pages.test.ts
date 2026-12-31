@@ -107,6 +107,7 @@ const ASKED_FOR: [what: string, parts: string[], wanted: RegExp][] = [
   ['the reinforcement chart shows averages', ['ZCad'], /111 MPa.*140 MPa.*168 MPa.*137 MPa.*Average tensile strength/],
   ['the strength next to steel is about the fiber', ['Fiber'], /6 times stronger than common steel/],
   ['the founder and the Innovation Hub', ['Home', 'About'], /founded by Mike Zimmerman, PhD.*UMass Lowell Innovation Hub/],
+  ['the three partners', ['Home', 'About'], /Our partners in growth AFFOA Advanced Functional Fabrics of America UMass Lowell Innovation Hub UMass Lowell/],
   ['the address is Suite 103', ['Contact'], /110 Canal Street, Suite 103/],
 ];
 const LINKS_ASKED_FOR: [what: string, parts: string[], to: string][] = [

@@ -8,9 +8,8 @@ import { CONTACT_EMAIL, contactMessage, intentFor, intents, mailtoLink, sendCont
 // Set at build time (see docs/HANDOFF.md). Without it, the form hands over to the visitor's email app.
 const endpoint: string | undefined = import.meta.env.VITE_CONTACT_ENDPOINT;
 
-type Field = 'name' | 'jobTitle' | 'email' | 'interest';
+type Field = 'jobTitle' | 'email' | 'interest';
 const required: Record<Field, string> = {
-  name: 'Enter your name.',
   jobTitle: 'Enter your job title.',
   email: 'Enter an email address like name@company.com.',
   interest: "Tell us what you're working on.",
@@ -102,7 +101,12 @@ export default function ContactForm() {
       <fieldset disabled={sending} className="contents">
         <p className="type-caption">Fields marked * are required.</p>
         <div className="grid gap-6 sm:grid-cols-2">
-          {requiredField('name', 'Name', (p) => <input type="text" autoComplete="name" {...p} />)}
+          <div className="flex flex-col gap-2">
+            <label htmlFor={`${id}-name`} className={labelClass}>
+              Name
+            </label>
+            <input id={`${id}-name`} name="name" type="text" maxLength={200} autoComplete="name" className={fieldClass} />
+          </div>
           {requiredField('jobTitle', 'Job title', (p) => <input type="text" autoComplete="organization-title" {...p} />)}
           {requiredField('email', 'Email', (p) => <input type="email" autoComplete="email" {...p} />)}
           <div className="flex flex-col gap-2">
