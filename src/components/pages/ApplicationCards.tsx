@@ -52,7 +52,6 @@ const applications: Application[] = [
   {
     tag: 'Pure Tullomer',
     title: 'Drone bodies and electronics housings',
-    image: { src: '/images/applications/wing-section.jpg', alt: 'Cut end of a 3D printed wing section showing its internal ribs' },
     text: 'RF transparency and high stiffness in one printed part: non-conductive and low mass, with UL 94 V-0 expected.',
   },
   {

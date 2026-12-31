@@ -23,10 +23,16 @@ const numbers = [
   ['tullomer-tds-1.8.pdf', 'flexural modulus', /Flexural Modulus\s+D790\s+([\d.]+)/, filament.flexuralModulus],
   ['tullomer-tds-1.8.pdf', 'density', /Density\s+-\s+([\d.]+)/, filament.density],
   ['tullomer-tds-1.8.pdf', 'melting point', /Melting Point\s+([\d.]+)/, filament.meltingPoint],
-  ['tullomer-tds-1.8.pdf', 'lowest nozzle temperature', /Nozzle \(.C\)\s+(\d+)/, needs.nozzleTemp],
-  ['tullomer-tds-1.8.pdf', 'lowest bed temperature', /Bed \(.C\)\s+(\d+)/, needs.bedTemp],
-  ['tullomer-product-guide-v2.pdf', 'lowest nozzle temperature', /nozzle that reaches at least (\d+)/, needs.nozzleTemp],
-  ['tullomer-product-guide-v2.pdf', 'lowest bed temperature', /heated bed of at least (\d+)/, needs.bedTemp],
+  ['tullomer-tds-1.8.pdf', 'lowest nozzle temperature', /Nozzle \(.C\)\s+(\d+)/, needs.pure.nozzleTemp],
+  ['tullomer-tds-1.8.pdf', 'lowest bed temperature', /Bed \(.C\)\s+(\d+)/, needs.pure.bedTemp],
+  ['tullomer-product-guide-v2.pdf', 'lowest nozzle temperature', /nozzle that reaches at least (\d+)/, needs.reinforcement.nozzleTemp],
+  ['tullomer-product-guide-v2.pdf', 'lowest bed temperature', /heated bed of at least (\d+)/, needs.reinforcement.bedTemp],
+  // The guide's table: reinforcement first, then pure Tullomer on consumer printers.
+  ['tullomer-product-guide-v2.pdf', 'nozzle temperature for reinforcement', /Nozzle \(.C\)\s+(\d+)/, needs.reinforcement.nozzleTemp],
+  ['tullomer-product-guide-v2.pdf', 'nozzle temperature for pure Tullomer', /Nozzle \(.C\)\s+\d+\s+(\d+)/, needs.pure.nozzleTemp],
+  ['tullomer-product-guide-v2.pdf', 'highest nozzle temperature for pure Tullomer', /Nozzle \(.C\)\s+\d+\s+\d+.(\d+)/, needs.pure.nozzleTempHigh],
+  ['tullomer-product-guide-v2.pdf', 'bed temperature for reinforcement', /Bed \(.C\)\s+(\d+)/, needs.reinforcement.bedTemp],
+  ['tullomer-product-guide-v2.pdf', 'bed temperature for pure Tullomer', /Bed \(.C\)\s+\d+\s+(\d+)/, needs.pure.bedTemp],
 ];
 
 const folder = 'public/downloads';

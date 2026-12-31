@@ -17,9 +17,10 @@ const downloads: { name: string; type: string; revision: string; href?: string }
     href: '/downloads/tullomer-product-guide-v2.pdf',
   },
   {
-    name: 'Design and printing guide',
-    type: 'PDF',
-    revision: 'Updated edition',
+    name: 'Printing guides, print settings and printer profiles',
+    type: 'Web page',
+    revision: 'On z-cad.com, free account needed',
+    href: ZCAD_DOCS,
   },
   {
     name: 'Chemical resistance table',
@@ -48,7 +49,11 @@ export default function DownloadsList() {
               {type} · {revision}
             </span>
           </div>
-          {href ? (
+          {href?.startsWith('https://') ? (
+            <Button variant="outline" href={href} aria-label={`Open ${name}`}>
+              Open
+            </Button>
+          ) : href ? (
             <Button variant="download" href={href} aria-label={`Download ${name} (${type})`}>
               Download
             </Button>
@@ -61,9 +66,6 @@ export default function DownloadsList() {
       ))}
     </ul>
     <p className="type-caption mt-4">
-      Printer profiles, print settings and user guides are at <a href={ZCAD_DOCS} className="underline underline-offset-2">z-cad.com/docs</a>. You need a free Z-CAD account to open them.
-    </p>
-    <p className="type-caption mt-2">
       Outgassing study: A. Domingues, A. Martínez-Carboneres and S. Carlson, “Evaluation of 3D-printed plastics for
       Ultra-High Vacuum applications”,{' '}
       <a href="https://doi.org/10.1016/j.vacuum.2024.113970" className="underline underline-offset-2">Vacuum 233 (2025) 113970</a>.

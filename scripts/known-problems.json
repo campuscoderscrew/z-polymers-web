@@ -10,14 +10,11 @@
     "printer-fact | src/components/home/PureVsMmpCards.tsx | dual-nozzle",
     "printer-fact | src/components/material/PrintHelp.tsx | AMS",
     "printer-fact | src/components/material/PrinterChecker.tsx | enclosure, one nozzle, tool changer, two nozzles",
-    "printer-fact | src/components/pages/ApplicationCards.tsx | dual-nozzle",
-    "unconfirmed | src/components/home/HomeHero.tsx | filament.weightVsSteel",
-    "unconfirmed | src/components/shared/SpecRail.tsx | filament.weightVsSteel"
+    "printer-fact | src/components/pages/ApplicationCards.tsx | dual-nozzle"
   ],
   "files": [],
   "pdfs": [
     "marked | tullomer-chemical-resistance-v1.pdf | Confidential",
-    "mismatch | tullomer-tds-1.8.pdf | lowest bed temperature: 120 in the PDF, 110 on the site",
-    "mismatch | tullomer-tds-1.8.pdf | lowest nozzle temperature: 290 in the PDF, 300 on the site"
+    "mismatch | tullomer-tds-1.8.pdf | lowest nozzle temperature: 290 in the PDF, 325 on the site"
   ]
 }

@@ -115,11 +115,26 @@ test('chemicals are found by name and by formula', async ({ page }) => {
 test('the printer check follows the published limits', async ({ page }) => {
   await page.goto('/material');
   const form = page.getByRole('form', { name: 'Your printer' });
-  await form.getByLabel(/nozzle temperature/).fill('300');
-  await form.getByLabel(/bed temperature/).fill('110');
+  const nozzle = form.getByLabel(/nozzle temperature/);
+  const bed = form.getByLabel(/bed temperature/);
+  await expect(page.getByText(/Enter your nozzle and bed temperatures/)).toBeVisible();
+  await expect(page.getByText('· Not met'), 'nothing is entered, so nothing has failed').toHaveCount(0);
+
+  await nozzle.fill('325');
+  await expect(page.getByText('· Not met').first()).toBeVisible();
+  await bed.fill('120');
   await form.getByLabel('It has an enclosure').check();
   await expect(page.getByText('Your printer can print pure Tullomer.')).toBeVisible();
-  await form.getByLabel(/nozzle temperature/).fill('299');
+  await form.getByLabel('It has two nozzles or a tool changer').check();
+  await expect(page.getByText('Your printer can print pure Tullomer and multi-material parts.')).toBeVisible();
+
+  // Hot enough to reinforce a part, too cool for a pure one.
+  for (const [n, b] of [['324', '120'], ['325', '119'], ['300', '110']]) {
+    await nozzle.fill(n);
+    await bed.fill(b);
+    await expect(page.getByText(/can reinforce parts with Tullomer/), `${n}/${b}`).toBeVisible();
+  }
+  await nozzle.fill('299');
   await expect(page.getByText(/missing something Tullomer needs/)).toBeVisible();
 });
 
