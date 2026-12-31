@@ -40,7 +40,7 @@ export default function HomeHero() {
           ))}
         </ul>
       </div>
-      <ZcadPreview />
+      <ZcadPreview quiet />
     </div>
   );
 }
