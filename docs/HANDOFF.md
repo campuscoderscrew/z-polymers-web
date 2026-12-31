@@ -46,7 +46,7 @@ The numbers are from December 31, 2026, in Chrome with a simulated slow phone (1
 
 To send people to the full story, add two more lines to the block: `link: https://…` and `linkLabel: Listen at ASME`. They become a button under the post.
 
-A plain address that starts with `https://` becomes a link. Named links, lists, bold text and images inside a post are not supported yet. `npm run check` stops a post that uses them.
+To link words inside a paragraph, write `[the words](https://…)`. A bare address isn't allowed, because a long one breaks in the middle of a word on a phone. Lists, bold text and images inside a post are not supported yet. `npm run check` stops a post that uses them.
 
 ## Titles and link previews
 

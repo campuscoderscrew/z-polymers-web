@@ -84,11 +84,17 @@ const mistakes: Record<string, Mistake> = {
     to: Buffer.alloc(600_000),
   },
   'a component nobody uses': { script: 'files', expect: /unused \| src\/components\/OldCard\.tsx/, file: 'src/components/OldCard.tsx', to: 'export {}' },
-  'a link in a news post': {
+  'a bare address in a news post': {
     script: 'brand',
-    expect: /only have paragraphs/,
+    expect: /"https:\/\/a\.example\/long".*only have paragraphs/,
     file: 'src/content/news/new.md',
-    to: '---\ntitle: T\ndate: 2027-01-15\nsummary: S\n---\n\nRead [this](https://a.example).\n',
+    to: '---\ntitle: T\ndate: 2027-01-15\nsummary: S\n---\n\nSee [this](https://a.example) or https://a.example/long\n',
+  },
+  'a link without https in a news post': {
+    script: 'brand',
+    expect: /"\[this\]\(\/about\)".*only have paragraphs/,
+    file: 'src/content/news/new.md',
+    to: '---\ntitle: T\ndate: 2027-01-15\nsummary: S\n---\n\nSee [this](/about).\n',
   },
   'a list in a news post': {
     script: 'brand',

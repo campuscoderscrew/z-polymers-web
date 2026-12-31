@@ -33,7 +33,9 @@ export default function ResourcesList() {
                     <Unbroken>{post.title}</Unbroken>
                   </Link>
                 </h3>
-                <p className="type-body">{post.summary}</p>
+                <p className="type-body">
+                  <Unbroken>{post.summary}</Unbroken>
+                </p>
               </article>
             ))}
           </div>
