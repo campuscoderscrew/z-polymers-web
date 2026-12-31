@@ -106,11 +106,20 @@ for (const file of walk(join(root, 'src'))) {
   }
 }
 
-for (const doc of ['README.md', 'docs/HANDOFF.md']) {
+for (const doc of ['README.md', 'BRAND.md', 'docs/HANDOFF.md']) {
   const text = readFileSync(join(root, doc), 'utf8');
   for (const m of text.matchAll(/`((?:src|scripts|public|tests|e2e)\/[\w./-]+\.\w+)`/g)) {
     if (!m[1].includes('your-') && !existsSync(join(root, m[1]))) report(join(root, doc), lineOf(text, m.index), `${m[1]} does not exist`);
   }
+}
+
+// The brand guide lists the classes by name, so a class that is renamed has to be renamed there too.
+const styles = readFileSync(join(root, 'src/styles/global.css'), 'utf8');
+const guide = readFileSync(join(root, 'BRAND.md'), 'utf8');
+for (const match of guide.matchAll(/`(bg|text|border|rounded|type)-([\w-]+)`/g)) {
+  const [, kind, name] = match;
+  const definition = { type: `@utility type-${name} `, rounded: `--radius-${name}:` }[kind] ?? `--color-${name}:`;
+  if (!styles.includes(definition)) report(join(root, 'BRAND.md'), lineOf(guide, match.index), `${kind}-${name} is not in src/styles/global.css`);
 }
 
 if (errors.length) {

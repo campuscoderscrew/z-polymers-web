@@ -10,7 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { ESLint } from 'eslint';
 
-const PARTS = ['src', 'public', 'docs', 'README.md', 'index.html', 'vercel.json', 'vite.config.ts', 'scripts', 'tests', 'e2e'];
+const PARTS = ['src', 'public', 'docs', 'README.md', 'BRAND.md', 'index.html', 'vercel.json', 'vite.config.ts', 'scripts', 'tests', 'e2e'];
 const photo = 'public/images/sample-pack.jpg';
 
 type Mistake = { script: 'content' | 'files' | 'brand'; expect: RegExp; file: string; from?: string; to: string | Buffer };
@@ -21,6 +21,13 @@ const mistakes: Record<string, Mistake> = {
     file: 'src/pages/Fiber.tsx',
     from: "'Negligible",
     to: "'Up to 6 times stronger than common steel', 'Negligible",
+  },
+  'a brand guide class that was renamed': {
+    script: 'brand',
+    expect: /BRAND\.md:\d+.*type-lede is not in/,
+    file: 'src/styles/global.css',
+    from: '@utility type-lede ',
+    to: '@utility type-intro ',
   },
   'a script from another site': {
     script: 'content',
