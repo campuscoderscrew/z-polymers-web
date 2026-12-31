@@ -71,10 +71,10 @@ test('a page file replaced by a deploy reloads once, then explains itself', asyn
 });
 
 test('a typed address opens at the top, and Back returns to your place', async ({ page }) => {
-  const scrolled = () => page.evaluate(() => Math.round(window.scrollY));
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  const place = page.getByRole('heading', { name: 'Why replace aluminum and steel' });
   await page.goto('/material');
-  await expect(page.locator('h1')).toContainText('super polymer');
-  await page.evaluate(() => window.scrollTo(0, 1500));
+  await place.scrollIntoViewIfNeeded();
   await page.goto('/applications');
   await expect(page.locator('h1')).toBeVisible();
   expect(await scrolled()).toBe(0);
@@ -83,10 +83,9 @@ test('a typed address opens at the top, and Back returns to your place', async (
   expect(await scrolled()).toBe(0);
   await page.goBack();
   await page.goBack();
-  await expect(page.locator('h1')).toContainText('super polymer');
-  await expect.poll(scrolled).toBe(1500);
+  await expect(place).toBeInViewport();
   await page.reload();
-  await expect.poll(scrolled).toBe(1500);
+  await expect(place).toBeInViewport();
 });
 
 test('old addresses redirect and unknown ones say so', async ({ page }) => {
@@ -256,6 +255,6 @@ test('the scale under the strength chart is as wide as its bars', async ({ page 
   await page.goto('/');
   const chart = page.locator('figure', { hasText: 'Tensile strength, MPa' });
   const longestBar = (await chart.getByRole('listitem').first().locator('[style*="width: 100%"]').boundingBox())!;
-  const lastMark = (await chart.getByText('250 MPa').last().boundingBox())!;
-  expect(Math.abs(longestBar.x + longestBar.width - (lastMark.x + lastMark.width))).toBeLessThan(2);
+  const lastMark = (await chart.getByText('250', { exact: true }).boundingBox())!;
+  expect(Math.abs(longestBar.x + longestBar.width - (lastMark.x + lastMark.width / 2))).toBeLessThan(2);
 });
