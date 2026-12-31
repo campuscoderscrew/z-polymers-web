@@ -42,15 +42,14 @@ for (const [way, press] of Object.entries(ways)) {
   for (const path of ['/', '/material', '/resources']) {
     test(`videos on ${path} play in place with ${way}`, async ({ page }) => {
       await page.goto(path);
-      const buttons = page.getByRole('button', { name: /^Play video/ });
-      const videos = await buttons.count();
-      expect(videos).toBeGreaterThan(0);
-      for (let playing = 1; playing <= videos; playing++) {
-        const card = page.locator('article', { has: buttons.first() });
-        const title = await card.first().getByRole('heading').textContent();
-        const heading = page.getByRole('heading', { name: title!, exact: true });
-        await staysPut(page, heading, () => press(buttons.first()), () => expect(page.locator(`iframe[title="${title}"]`)).toBeVisible());
-        await expect(page.locator('iframe')).toHaveCount(playing);
+      const cards = page.locator('article', { has: page.getByRole('button', { name: /^Play video/ }) });
+      await expect(cards).not.toHaveCount(0);
+      const titles = await cards.getByRole('heading').allTextContents();
+      for (const [i, title] of titles.entries()) {
+        const card = page.locator('article', { has: page.getByRole('heading', { name: title, exact: true }) });
+        await staysPut(page, card, () => press(card.getByRole('button')), () => expect(card.locator('iframe')).toBeVisible());
+        // The ones that already play keep playing.
+        await expect(page.locator('iframe')).toHaveCount(i + 1);
       }
     });
   }
