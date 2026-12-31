@@ -3,7 +3,7 @@ import Button from '@/components/shared/Button';
 import { DATA_SHEET } from '@/lib/downloads';
 import { ZCAD_DOCS } from '@/lib/links';
 
-const downloads: { name: string; type: string; revision: string; href?: string }[] = [
+const downloads: { name: string; type: string; revision: string; href: string }[] = [
   {
     name: 'Tullomer™ technical data sheet',
     type: 'PDF',
@@ -49,17 +49,13 @@ export default function DownloadsList() {
               {type} · {revision}
             </span>
           </div>
-          {href?.startsWith('https://') ? (
+          {href.startsWith('https://') ? (
             <Button variant="outline" href={href} aria-label={`Open ${name}`}>
               Open
             </Button>
-          ) : href ? (
+          ) : (
             <Button variant="download" href={href} aria-label={`Download ${name} (${type})`}>
               Download
-            </Button>
-          ) : (
-            <Button variant="outline" disabled>
-              Coming soon
             </Button>
           )}
         </li>

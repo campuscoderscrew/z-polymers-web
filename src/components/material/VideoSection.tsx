@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Play } from 'lucide-react';
 import Band from '@/components/Band';
 
-const videos: { title: string; source: string; youtubeId?: string }[] = [
+type Video = { title: string; source: string; youtubeId?: string };
+
+const videos: Video[] = [
   { title: 'Unicorn filament? Tullomer from Z-Polymers', source: '3D Printing Nerd', youtubeId: 'ngPksruJKr4' },
   { title: '3D printed tow hook pulls a 3,000-pound car', source: 'Z-Polymers', youtubeId: '0WJ8tSQWYe4' },
   { title: 'Interlayer adhesion, old and new', source: 'Z-Polymers', youtubeId: '9NI4SUo3gNc' },
@@ -12,7 +14,7 @@ const videos: { title: string; source: string; youtubeId?: string }[] = [
 /** The play button goes away when the video starts, so the video takes over the keyboard. */
 const takeFocus = (frame: HTMLIFrameElement | null) => frame?.focus();
 
-function VideoCard({ title, source, youtubeId }: (typeof videos)[number]) {
+export function VideoCard({ title, source, youtubeId }: Video) {
   const [playing, setPlaying] = useState(false);
   return (
     <article className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">

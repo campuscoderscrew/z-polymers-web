@@ -107,6 +107,8 @@ const ASKED_FOR: [what: string, parts: string[], wanted: RegExp][] = [
   ['the reinforcement chart shows averages', ['ZCad'], /111 MPa.*140 MPa.*168 MPa.*137 MPa.*Average tensile strength/],
   ['the strength next to steel is about the fiber', ['Fiber'], /6 times stronger than common steel/],
   ['the founder and the Innovation Hub', ['Home', 'About'], /founded by Mike Zimmerman, PhD.*UMass Lowell Innovation Hub/],
+  ['the weight next to steel is "about" one sixth', ['Home'], /about 1\/6 the weight of steel/],
+  ['pure parts and reinforced parts need different printers', ['Home'], /325 °C to 350 °C and a bed at 120 °C.*300 °C nozzle and a 110 °C bed/],
   ['the address is Suite 103', ['Contact'], /110 Canal Street, Suite 103/],
 ];
 const LINKS_ASKED_FOR: [what: string, parts: string[], to: string][] = [
@@ -131,6 +133,7 @@ test('the site still says what Z-Polymers asked for', () => {
     if (!part.endsWith('/Fiber.tsx')) assert.doesNotMatch(plain(html), /times (?:stronger|the strength).{0,20}steel/i, `${part}: only the fiber is compared with steel this way`);
   }
   assert.ok(page('Resources').includes('/8T_hWH_OKig/'), 'Resources lost the 3D Printing Canada video');
+  assert.ok(page('Fiber').includes('/cSQTCAYllfw/'), 'Fiber lost the video that z-polymers.com shows under "Stronger than steel"');
 });
 
 test('text follows the sizes and spacing in the Z-Polymers brand guide', () => {
