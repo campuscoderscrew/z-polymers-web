@@ -150,7 +150,7 @@ export default function ContactForm() {
       </fieldset>
       <div role="status" ref={answer} tabIndex={-1}>
         {status === 'sent' && (
-          <p className="rounded-btn border border-border-control p-4 font-semibold text-fg-strong">
+          <p className="rounded-btn border border-border-control p-4 font-display font-semibold text-fg-strong">
             Message sent. Thank you.
           </p>
         )}

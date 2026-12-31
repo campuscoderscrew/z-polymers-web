@@ -35,7 +35,7 @@ export default function PropertyApplications() {
               </th>
               <td className="max-md:block md:px-6 md:py-4">{performance}</td>
               <td className="max-md:block md:px-6 md:py-4">
-                <span className="font-semibold md:hidden">Good for: </span>
+                <span className="font-display font-semibold md:hidden">Good for: </span>
                 {examples}
               </td>
             </tr>

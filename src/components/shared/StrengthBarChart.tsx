@@ -30,7 +30,7 @@ export default function StrengthBarChart() {
               role="listitem"
               className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 py-2.5"
             >
-              <span className={`type-caption text-right ${r.us ? 'font-semibold text-fg-strong' : ''}`}>{r.name}</span>
+              <span className={`type-caption text-right ${r.us ? 'font-display font-semibold text-fg-strong' : ''}`}>{r.name}</span>
               <div className="relative h-10 border-r border-border bg-[repeating-linear-gradient(90deg,var(--z-border)_0_1px,transparent_1px_20%)]">
                 <div
                   className={`absolute inset-y-1.5 left-0 origin-left rounded-r-btn motion-safe:animate-[grow_1.1s_cubic-bezier(.2,.7,.2,1)_both] ${
@@ -40,7 +40,7 @@ export default function StrengthBarChart() {
                 />
                 <span
                   className={`absolute top-1/2 -translate-y-1/2 text-sm tabular-nums ${
-                    r.us ? 'font-semibold text-bg' : 'text-fg-strong'
+                    r.us ? 'font-display font-semibold text-bg' : 'text-fg-strong'
                   }`}
                   style={
                     r.us || r.value > max * LONG_BAR
@@ -60,16 +60,15 @@ export default function StrengthBarChart() {
             {Array.from({ length: TICKS + 1 }, (_, i) => (
               <span
                 key={i}
-                className={`type-caption absolute whitespace-nowrap ${i === 0 ? '' : i === TICKS ? '-translate-x-full' : '-translate-x-1/2'}`}
+                className="type-caption absolute -translate-x-1/2 whitespace-nowrap"
                 style={{ left: `${(i / TICKS) * 100}%` }}
               >
                 {Math.round((max / TICKS) * i)}
-                {i === TICKS && ` ${others.unit}`}
               </span>
             ))}
           </div>
         </div>
-        <figcaption className="type-caption mt-4">
+        <figcaption className="type-caption mx-auto mt-4">
           Tensile strength, {others.unit}.{' '}
           {method ? `Tullomer: minimum value measured, tested to ${method}.` : 'Test method to be confirmed.'} Others:
           manufacturer data sheets, ISO 527. The test methods differ, so treat this as a guide.

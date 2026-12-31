@@ -70,6 +70,25 @@ test('a page file replaced by a deploy reloads once, then explains itself', asyn
   await expect(page.locator('h1')).toContainText('Material science');
 });
 
+test('a typed address opens at the top, and Back returns to your place', async ({ page }) => {
+  const scrolled = () => page.evaluate(() => Math.round(window.scrollY));
+  await page.goto('/material');
+  await expect(page.locator('h1')).toContainText('super polymer');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.goto('/applications');
+  await expect(page.locator('h1')).toBeVisible();
+  expect(await scrolled()).toBe(0);
+  await page.goto('/material');
+  await expect(page.locator('h1')).toContainText('super polymer');
+  expect(await scrolled()).toBe(0);
+  await page.goBack();
+  await page.goBack();
+  await expect(page.locator('h1')).toContainText('super polymer');
+  await expect.poll(scrolled).toBe(1500);
+  await page.reload();
+  await expect.poll(scrolled).toBe(1500);
+});
+
 test('old addresses redirect and unknown ones say so', async ({ page }) => {
   await page.goto('/product-info');
   await expect(page).toHaveURL('/material');

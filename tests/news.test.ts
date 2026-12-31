@@ -17,3 +17,11 @@ test('news posts survive common editor habits', () => {
   assert.deepEqual(body.split(/\s*\n\s*\n\s*/), ['## Heading', 'Text']);
   assert.equal(parsePost('a.md', post('2027-01-15', '"Strong" parts')).title, '"Strong" parts');
 });
+
+test('a news post can link to where the story is', () => {
+  const linked = (extra: string) => parsePost('a.md', post('2027-01-15', `T\n${extra}`));
+  assert.deepEqual(linked('link: https://example.com/a\nlinkLabel: Listen').link, { href: 'https://example.com/a', label: 'Listen' });
+  assert.equal(linked('').link, undefined);
+  assert.throws(() => linked('link: https://example.com/a'), /needs both/);
+  assert.throws(() => linked('link: http://example.com/a\nlinkLabel: Listen'), /https/);
+});

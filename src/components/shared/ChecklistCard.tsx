@@ -7,7 +7,7 @@ type Props = {
 
 export default function ChecklistCard({ label, title, items, bestFor }: Props) {
   return (
-    <article className="flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-6 md:p-8">
+    <article className="flex w-full min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-6 md:p-8">
       <p className="type-label">{label}</p>
       {title && <h3 className="type-card">{title}</h3>}
       <ul className="flex flex-col">

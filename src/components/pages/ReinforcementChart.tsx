@@ -13,13 +13,13 @@ export default function ReinforcementChart() {
             <div className="h-8">
               <div className="h-full rounded-r-btn bg-accent" style={{ width: `${(average / max) * 100}%` }} />
             </div>
-            <span className="text-sm font-semibold text-fg-strong tabular-nums">
+            <span className="font-display text-sm font-semibold text-fg-strong tabular-nums">
               {average} {unit}
             </span>
           </li>
         ))}
       </ul>
-      <figcaption className="type-caption mt-4">
+      <figcaption className="type-caption mx-auto mt-4">
         Average {metric.toLowerCase()} (XY) of multi-material parts, not pure Tullomer, by share of Tullomer in the part.
         Polycarbonate with no Tullomer averages {spec('reinforcement.baseline')}. {method}. Real-world parts may differ.
       </figcaption>
