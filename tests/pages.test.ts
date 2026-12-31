@@ -80,3 +80,11 @@ test('every video can be paused', () => {
   assert.ok(videos.length > 0);
   for (const { part, tag } of videos) assert.match(tag, /\scontrols(?:=|\s|>)/, `${part}: a video has no pause button. Add controls.`);
 });
+
+test('a page has one filled button for each place it sends people', () => {
+  for (const [part, html] of drawn) {
+    const filled = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => /\bbg-steel\b/.test(attribute(tag, 'class') ?? '')).map(([tag]) => attribute(tag, 'href'));
+    const twice = filled.filter((to, i) => filled.indexOf(to) !== i);
+    assert.deepEqual(twice, [], `${part}: two filled buttons open the same place, so neither stands out. Make one variant="outline".`);
+  }
+});

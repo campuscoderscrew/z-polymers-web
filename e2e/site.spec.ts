@@ -225,3 +225,9 @@ test('link previews get the right words without running the site', async ({ page
   await expect(page.locator('meta[name=description]')).toHaveCount(1);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'About | Z-Polymers');
 });
+
+test('playing a video keeps the keyboard where it was', async ({ page }) => {
+  await page.goto('/resources');
+  await page.getByRole('button', { name: /^Play video/ }).first().press('Enter');
+  await expect(page.locator('iframe')).toBeFocused();
+});
