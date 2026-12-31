@@ -102,20 +102,20 @@ const applications: Application[] = [
 
 function ApplicationCard({ tag, title, text, image }: Application) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">
-      {image ? (
-        <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
-      ) : (
-        <div className="grid aspect-[16/10] place-items-center bg-bg-alt text-fg-muted max-sm:hidden" aria-hidden="true">
-          <Box className="size-10" strokeWidth={1.75} />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col gap-2 p-6">
+    <article className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <div className="flex flex-col items-center gap-2 text-center">
+        {image ? (
+          <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="mb-2 size-48 rounded-full object-cover" />
+        ) : (
+          <div className="mb-2 grid size-48 place-items-center rounded-full bg-bg-alt text-fg-muted max-sm:hidden" aria-hidden="true">
+            <Box className="size-10" strokeWidth={1.75} />
+          </div>
+        )}
         {image?.caption && <p className="type-caption">{image.caption}</p>}
         <p className="type-label">{tag}</p>
         <h3 className="type-card">{title}</h3>
-        <p className="type-body">{text}</p>
       </div>
+      <p className="type-body">{text}</p>
     </article>
   );
 }

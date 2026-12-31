@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { pageFiles, pageHtml, readSeo } from '../scripts/page-files.ts';
+import { build, type Rollup } from 'vite';
+import { pageFiles, pageHtml, pageScripts, readSeo } from '../scripts/page-files.ts';
 import { SITE, seoTags } from '../src/lib/seo.ts';
 
 const files = pageFiles(process.cwd());
@@ -61,4 +62,18 @@ test('a page whose words are only known later is not guessed at', () => {
 test('a character written as code is refused, because a link preview would show the code', () => {
   assert.throws(() => readSeo('<Seo title="News &amp; resources" description="d" />'), /&amp;/);
   assert.equal(readSeo('<Seo title="News & resources" description="d" />')?.title, 'News & resources');
+});
+
+test('every page that loads its own script names it in the HTML, so the browser fetches both at once', async () => {
+  const { output } = (await build({ logLevel: 'error', build: { write: false } })) as Rollup.RollupOutput;
+  const bundle = Object.fromEntries(output.map((part) => [part.fileName, part]));
+  const loadedLate = [...router.matchAll(/import\('\.\/pages\/(\w+)'\)/g)].map(([, name]) => `src/pages/${name}.tsx`);
+  assert.ok(loadedLate.length > 5);
+  for (const { file, page, source } of files) {
+    const scripts = pageScripts(bundle, source);
+    assert.equal(scripts.length > 0, loadedLate.includes(source), `${file}: ${scripts.length} scripts found for ${source}`);
+    const html = pageHtml('<script src="/assets/main.js"></script></head>', page, [...scripts, 'assets/main.js']);
+    for (const script of scripts) assert.ok(html.includes(`<link rel="modulepreload" crossorigin href="/${script}" />`), `${file} doesn't name ${script}`);
+    assert.equal(html.split('assets/main.js').length, 2, 'a script the page already loads is not named twice');
+  }
 });

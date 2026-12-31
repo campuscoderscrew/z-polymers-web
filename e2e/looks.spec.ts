@@ -11,6 +11,8 @@ const MOUSE = 24;
 const SMALLEST_TEXT = 11;
 /** Past this many characters, the eye loses its place on the way back to the next line. */
 const LONGEST_LINE = 95;
+/** The brand guide's limit. Centered lines start in a different place each time, which is tiring in a long paragraph. */
+const CENTERED_LINES = 3;
 
 for (const path of paths) {
   test(`${path} is easy to read and tap`, async ({ page, hasTouch }, { project }) => {
@@ -19,7 +21,7 @@ for (const path of paths) {
     await expect(page.locator('h1')).toBeVisible();
 
     const problems = await page.evaluate(
-      async ({ smallest, longest, smallestText }) => {
+      async ({ smallest, longest, smallestText, centeredLines }) => {
         for (const image of document.images) image.loading = 'eager';
         await Promise.allSettled([...document.images].map((image) => image.decode()));
         await document.fonts.ready;
@@ -53,11 +55,16 @@ for (const path of paths) {
           .filter((element) => box(element).height > innerHeight / 5 && box(element).width > innerWidth / 2)
           .map((element) => `${Math.round(box(element).height)}px tall, above "${name(element.nextElementSibling ?? element)}"`);
 
-        const longLines = all('main p, main li, main figcaption')
+        const paragraphs = all('main p, main li, main figcaption')
           .filter(ownText)
-          .map((element) => ({ element, lines: Math.round(box(element).height / parseFloat(getComputedStyle(element).lineHeight)) }))
+          .map((element) => ({ element, lines: Math.round(box(element).height / parseFloat(getComputedStyle(element).lineHeight)) }));
+        const longLines = paragraphs
           .filter(({ element, lines }) => lines > 1 && element.innerText.length / lines > longest)
           .map(({ element, lines }) => `${name(element)}: ${Math.round(element.innerText.length / lines)} characters a line`);
+
+        const longCentered = paragraphs
+          .filter(({ element, lines }) => lines > centeredLines && getComputedStyle(element).textAlign === 'center')
+          .map(({ element, lines }) => `${name(element)}: ${lines} lines`);
 
         // Numbers side by side in a row start at the same height, however long the note under each one is.
         const valueTop = (stat: Element) => Math.round(box(stat.querySelector('dd')!).top);
@@ -67,15 +74,16 @@ for (const path of paths) {
           )
           .map((stat) => `${name(stat)} starts higher than its neighbor`);
 
-        return { hardToTap, cutOff, tinyText, emptyBoxes, longLines, uneven };
+        return { hardToTap, cutOff, tinyText, emptyBoxes, longLines, longCentered, uneven };
       },
-      { smallest: hasTouch ? THUMB : MOUSE, longest: LONGEST_LINE, smallestText: SMALLEST_TEXT },
+      { smallest: hasTouch ? THUMB : MOUSE, longest: LONGEST_LINE, smallestText: SMALLEST_TEXT, centeredLines: CENTERED_LINES },
     );
     expect.soft(problems.hardToTap, 'too small to tap').toEqual([]);
     expect.soft(problems.cutOff, 'hidden until you scroll sideways').toEqual([]);
     expect.soft(problems.tinyText, 'too small to read').toEqual([]);
     expect.soft(problems.emptyBoxes, 'fills the screen and shows nothing').toEqual([]);
     expect.soft(problems.longLines, 'lines too long to follow').toEqual([]);
+    expect.soft(problems.longCentered, 'too long to be centered').toEqual([]);
     expect.soft(problems.uneven, 'numbers in a row that don’t line up').toEqual([]);
 
     // A test can't tell whether a page looks good, so CI attaches these for people to look at.

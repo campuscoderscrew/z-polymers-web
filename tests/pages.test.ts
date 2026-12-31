@@ -151,3 +151,18 @@ test('text follows the sizes and spacing in the Z-Polymers brand guide', () => {
     for (const rule of rules) assert.ok(style.includes(rule), `${name} in global.css should have ${rule}, from page 3 of the brand guide`);
   }
 });
+
+test('the layout follows the Z-Polymers brand guide', () => {
+  for (const [part, html] of drawn) {
+    for (const [, tag, words] of html.matchAll(/(<h\d\b[^>]*\btype-section\b[^>]*>)(.*?)<\/h\d>/g)) {
+      assert.doesNotMatch(tag, /\btext-(?:left|right|start|end)\b/, `${part}: "${plain(words)}" should be centered, like every section heading (page 3)`);
+    }
+    for (const [tag] of html.matchAll(/<img\b[^>]*\/images\/(?:applications|partners)\/[^>]*>/g)) {
+      assert.match(tag, /\brounded-full\b/, `${part}: ${attribute(tag, 'src')} should be a circle. Add rounded-full (page 6)`);
+    }
+    // Buttons show capitals, which turns grams into G and meters into M.
+    for (const [, words] of html.matchAll(/<(?:a|button)\b[^>]*\buppercase\b[^>]*>([\s\S]*?)<\/(?:a|button)>/g)) {
+      assert.doesNotMatch(plain(words), /\d\s?(?:mm|cm|m|g|kg)\b/, `${part}: capitals change the unit in the button "${plain(words)}". Say it beside the button instead.`);
+    }
+  }
+});
