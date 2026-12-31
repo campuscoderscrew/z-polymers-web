@@ -7,7 +7,7 @@ import PathsCards from '@/components/home/PathsCards';
 import HowZcadWorks from '@/components/home/HowZcadWorks';
 import PureVsMmpCards from '@/components/home/PureVsMmpCards';
 import ProductCards from '@/components/home/ProductCards';
-import ApplicationCards from '@/components/pages/ApplicationCards';
+import { FeaturedApplications } from '@/components/pages/ApplicationCards';
 import ResellerList from '@/components/pages/ResellerList';
 import DownloadsList from '@/components/material/DownloadsList';
 import VideoSection from '@/components/material/VideoSection';
@@ -72,7 +72,7 @@ export default function Home() {
         }}
       >
         <div className="flex flex-col items-start gap-8">
-          <ApplicationCards featured />
+          <FeaturedApplications />
           <Button variant="outline" href="/applications">
             See all applications
           </Button>

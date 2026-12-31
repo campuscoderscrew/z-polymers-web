@@ -57,6 +57,13 @@ const mistakes: Record<string, Mistake> = {
     file: '.github/workflows/pages.yml',
     to: 'uses: actions/deploy-pages@v4',
   },
+  'an outside address typed in a second file': {
+    script: 'brand',
+    expect: /z-cad\.com is also in src.*links\.ts/,
+    file: 'src/components/home/HomeHero.tsx',
+    from: 'href={ZCAD_APP}',
+    to: 'href="https://z-cad.com"',
+  },
   'a photo with camera details': {
     script: 'files',
     expect: /photo \| public\/images\/sample-pack\.jpg \| hidden/,
@@ -124,6 +131,7 @@ test('the lint rules notice the mistake they are for', async () => {
   assert.match(await messages('src/lib/a.tsx', '/* eslint-disable */\nexport const A = () => <video autoPlay muted />;'), /way to pause/);
   assert.match(await messages('src/lib/a.tsx', 'export const A = () => <a href="https://a.example" target="_blank">A</a>;'), /same tab/);
   assert.match(await messages('src/lib/a.ts', "window.open('https://a.example');"), /new tab/);
+  assert.match(await messages('src/lib/a.tsx', 'export const A = () => <a href="/contact">A</a>;'), /SiteLink/);
   for (const off of ['skip', 'only', 'todo', 'fixme']) assert.match(await messages('tests/a.test.ts', `test.${off}('a', () => {});`), /switched-off/);
   assert.equal(await messages('tests/a.test.ts', "test('a', () => {});"), '');
 });

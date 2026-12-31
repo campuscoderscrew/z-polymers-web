@@ -16,6 +16,9 @@ export const intents = Object.values(topics);
 /** The choice for a link's topic. An unknown or missing topic gets the first one. */
 export const intentFor = (topic: string | null) => new Map(Object.entries(topics)).get(topic ?? '') ?? intents[0];
 
+/** How long to wait for the form service before telling the visitor it didn't work. */
+const GIVE_UP_AFTER_MS = 15_000;
+
 const fields = [
   ['name', 'Name'],
   ['jobTitle', 'Job title'],
@@ -54,7 +57,7 @@ export async function sendContact(endpoint: string, data: FormData, post: typeof
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ subject: subjectLine(data), ...answers, updates: data.has('updates') }),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(GIVE_UP_AFTER_MS),
     });
     if (!response.ok) return false;
     const reply: { success?: unknown; ok?: unknown } = await response.json();
